@@ -1,4 +1,4 @@
-# ![rez](media/rez_banner_256.png)
+[[media/rez_banner_256.png]]
 
 1. <a href="#what">What Is Rez?</a>
 1. <a href="#purpose">What Is Rez For?</a>
