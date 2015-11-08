@@ -1,5 +1,7 @@
 [[media/rez_banner_128.png]]
 
+***
+
 1. <a href="#what">What Is Rez?</a>
 1. <a href="#purpose">What Is Rez For?</a>
 1. <a href="#problem">What Problem Does Rez Solve?</a>
