@@ -107,6 +107,9 @@ and *my_py_utils* version 5.4 or greater, but less than 6:
 
     ]$ rez-env python-2.6+ my_py_utils-5.4+<6
 
+See the [Package Requests](https://github.com/nerdvegas/rez/wiki/Package-Requests) chapter for more
+details.
+
 
 TODO move this to dedicated chapter
 Here are some example package requests:
