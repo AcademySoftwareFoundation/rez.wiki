@@ -148,7 +148,7 @@ packages, that do not cause a conflict.
 Sometimes your request is impossible to fulfill. For example, the request ("foo-1.3", "bah-4") is
 not possible. In this case, the resolve will fail, and rez will inform you of the conflict.
 
-<a name="package_repositories" />
+<a name="package_repos" />
 ## Package Repositories
 
 Packages are installed into package repositories. A package repository is a directory on disk, with
@@ -177,7 +177,29 @@ right under the version directory for that package. Notice how the path for foo'
 binaries match what its package commands specified from earlier - "{root}/python" and "{root}/bin"
 will expand to these paths respectively.
 
+<a name="package_search_path" />
+## Package Search Path
 
+Rez finds packages using a search path in much the same way that python finds python modules using
+PYTHONPATH. You can find out what the searchpath is using the rez command line tool rez-config
+(which you can also use to find any other rez setting):
+
+    ]$ rez-config packages_path
+    /home/ajohns/packages:/packages/inhouse:/packages/vendor
+
+If the same package appears in two or more repositories on the search path, the earlier package is
+used in preference, and the later package is hidden. This happens at the version level - an earlier
+package "foo-1.0.0" will hide a later package "foo-1.0.0", but not "foo-1.2.0".
+
+The example searchpath shown is a typical setting. There are some central repositories later in the
+searchpath, where packages are released to so everyone can use them. But there is also a local
+package path at the front of the searchpath. This is where packages go that are being locally
+developed by a user. Having this at the start of the searchpath allows developers to resolve
+environments that pull in test packages in preference to released ones, so they can test a package
+before releasing it for general use.
+
+You can change the packages search path in several ways (rez configuration is beyond the scope of
+this article). A common way is to set the $REZ_PACKAGES_PATH environment variable.
 
 
 
