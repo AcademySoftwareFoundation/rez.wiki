@@ -83,7 +83,7 @@ about suites.
 
 This is a block of python code which tells rez how to update an environment so that this package can
 be used. There is a python API provided (see
-[here](https://github.com/nerdvegas/rez/wiki/Package-Commands-Syntax)
+[here](https://github.com/nerdvegas/rez/wiki/Package-Commands)
 for more details) that lets you do things such as:
 
 * set, unset, prepend and append environment variables;
