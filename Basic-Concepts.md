@@ -1,17 +1,99 @@
-1. <a href="#what">What Is Rez?</a>
 1. <a href="#packages">Packages</a>
-  1. name <a href="#name">name</a>
-  1. version<a href="#version">version</a>
-  1. description<a href="#description">description</a>
-  1. requires<a href="#requires">requires</a>
-  1. tools<a href="#tools">tools</a>
-  1. commands<a href="#commands">commands</a>
-1. Package Requests<a href="#package_requests">Package Requests</a>
-1. Dependency Resolving<a href="#dependency_resolving">Dependency Resolving</a>
-1. Package Repositories<a href="#package_repos">Package Repositories</a>
-1. Package Search Path<a href="#package_search_path">Package Search Path</a>
-1. Resolving An Environment<a href="#resolving_env">Resolving An Environment</a>
-  1. Putting It All Together<a href="#put_all_together">Putting It All Together</a>
+  1. <a href="#name">name</a>
+  1. <a href="#version">version</a>
+  1. <a href="#description">description</a>
+  1. <a href="#requires">requires</a>
+  1. <a href="#tools">tools</a>
+  1. <a href="#commands">commands</a>
+1. <a href="#package_requests">Package Requests</a>
+1. <a href="#dependency_resolving">Dependency Resolving</a>
+1. <a href="#package_repos">Package Repositories</a>
+1. <a href="#package_search_path">Package Search Path</a>
+1. <a href="#resolving_env">Resolving An Environment</a>
+  1. <a href="#put_all_together">Putting It All Together</a>
 
 ***
+
+<a name="packages" />
+## Packages
+
+A *package* is a versioned piece of software, that may have dependencies on other packages. Packages
+are self-contained - they have a single package definition file (typically *package.py*), which
+describes everything we need to know about the package in order to use it. Rez manages any kind of
+package, whether it be a python package, compiled package, or simply build code or configuration
+data.
+
+    Here is an example package definition file:
+
+    name: foo
+
+    version: 1.0.0
+
+    description: Something that does foo-like things.
+
+    requires:
+    - python-2.6
+    - utils-1.1+<2
+
+    tools:
+    - fooify
+
+    commands: |
+      env.PYTHONPATH.append("{root}/python")
+      env.PATH.append("{root}/bin")
+
+<a name="name" />
+### name
+
+This is the name of the package. Alphanumerics and underscores are allowed.
+
+<a name="version" />
+### version
+
+This is the version of the package. You can use as many or as little version tokens as you like.
+Here we have 3 - a major, minor and patch version. Version numbers allow alphanumerics and underscore.
+
+<a name="description" />
+### description
+
+This is a general description of the package. It should not mention details about a particular
+version of the package, just about the package in general.
+
+<a name="requires" />
+### requires
+
+This is a list of other packages that this package depends on. A rez package should list all the
+packages it needs - someone should be able to use your package without needing to know about how it
+works internally - and this includes needing to know its dependencies.
+
+Rez has a syntax for these package requests. For example, "python-2.6" is a package request which
+covers the range of all python packages starting with 2.6 - for example, "python-2.6.0",
+"python-2.6.4" (it is not simply a prefix - "python-2.65" is not within the request). When you
+request a package, you are asking rez for any version within this request, although rez will aim to
+give you the latest possible version.
+
+<a name="tools" />
+### tools
+
+This is a list of tools that the package provides. This entry is important later on when we talk
+about suites.
+
+<a name="commands" />
+### commands
+
+This is a block of python code which tells rez how to update an environment so that this package can
+be used. There is a special mini-API provided that lets you do things such as:
+
+* set, unset, prepend and append environment variables;
+* create aliases;
+* source scripts;
+* print messages.
+
+In this example, the 'foo' package is appending a path to $PYTHONPATH, and appending a path to $PATH.
+The special string "{root}" will expand out to the install location of the package. This is a fairly
+typical example.
+
+
+
+
 
