@@ -42,6 +42,10 @@ Here is an example package definition file:
       env.PYTHONPATH.append("{root}/python")
       env.PATH.append("{root}/bin")
 
+Following is a brief description of each entry in the package definition. For a comprehensive
+guide to every entry a package definition can have, see the
+[Package Definition Guide](https://github.com/nerdvegas/rez/wiki/Package-Definition-Guide).
+
 <a name="name" />
 ##### name
 
