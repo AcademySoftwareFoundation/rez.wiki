@@ -1,7 +1,15 @@
+
+<a href="#context">context</a> |
+<a href="#local_package_path">local package path</a> |
+
+***
+
+<a name="context" />
 ##### context
 An object containing everything about an environment resolve. Contexts can be stored in
   .rxt files, and used to reconstruct the same environment at a later date.
 
+<a name="local_packages_path" />
 ##### local package path
 Path to package repository where locally-developed packages are installed to. This path typically
 appears at the front of the packages search path.
