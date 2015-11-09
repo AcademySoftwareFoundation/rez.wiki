@@ -102,6 +102,13 @@ A *package request* is a string with a special syntax which matches a number of 
 versions. You use package requests in the requires section of a package definition file, and also
 when creating your own configured environment directly using tools such as *rez-env*.
 
+For example, here is a request to create an environment containing *python* version 2.6 or greater,
+and *my_py_utils* version 5.4 or greater, but less than 6:
+
+    ]$ rez-env python-2.6+ my_py_utils-5.4+<6
+
+
+TODO move this to dedicated chapter
 Here are some example package requests:
 
 package request | description                         | example versions within request
