@@ -2,9 +2,9 @@
 
 ***
 
-1. <a href="#what">What Is Rez?</a>
-1. <a href="#purpose">What Is Rez For?</a>
-1. <a href="#problem">What Problem Does Rez Solve?</a>
+* <a href="#what">What Is Rez?</a>
+* <a href="#purpose">What Is Rez For?</a>
+* <a href="#problem">What Problem Does Rez Solve?</a>
 
 <a name="what" />
 ## What Is Rez?
