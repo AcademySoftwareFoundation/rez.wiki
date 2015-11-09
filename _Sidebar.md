@@ -2,6 +2,7 @@
 * [Getting Started](https://github.com/nerdvegas/rez/wiki/Getting-Started)
 * [Basic Concepts](https://github.com/nerdvegas/rez/wiki/Basic-Concepts)
 * [How it Works](https://github.com/nerdvegas/rez/wiki/How-It-Works)
+* [Package Commands Syntax](https://github.com/nerdvegas/rez/wiki/Package-Commands-Syntax)
 * [Command Line Tools](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools)
 * [Glossary](https://github.com/nerdvegas/rez/wiki/Glossary)
 * [FAQ](https://github.com/nerdvegas/rez/wiki/FAQ)

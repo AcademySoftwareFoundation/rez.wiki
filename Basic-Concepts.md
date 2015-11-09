@@ -51,7 +51,7 @@ This is the name of the package. Alphanumerics and underscores are allowed.
 ##### version
 
 This is the version of the package. You can use as many or as little version tokens as you like.
-Here we have 3 - a major, minor and patch version. Version numbers allow alphanumerics and underscore.
+Here we have 3 - a major, minor and patch version. Alphanumerics and underscores are allowed.
 
 <a name="description" />
 ##### description
@@ -82,7 +82,9 @@ about suites.
 ##### commands
 
 This is a block of python code which tells rez how to update an environment so that this package can
-be used. There is a special mini-API provided that lets you do things such as:
+be used. There is a python API provided (see
+[here](https://github.com/nerdvegas/rez/wiki/Package-Commands-Syntax)
+for more details) that lets you do things such as:
 
 * set, unset, prepend and append environment variables;
 * create aliases;
