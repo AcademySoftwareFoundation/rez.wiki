@@ -112,8 +112,6 @@ foo-1+          | foo-1 or greater.                   | foo-1, foo-1.0, foo-1.2.
 foo-1.2+<2      | foo-1.2 or greater, but less than 2 | foo-1.2.0, foo-1.6.4, foo-1.99
 foo==2.0.0      | Only version 2.0.0 exactly          | foo-2.0.0
 
-Dependency Resolving
-
 <a name="dependency_resolving" />
 ## Dependency Resolving
 
@@ -150,6 +148,34 @@ packages, that do not cause a conflict.
 Sometimes your request is impossible to fulfill. For example, the request ("foo-1.3", "bah-4") is
 not possible. In this case, the resolve will fail, and rez will inform you of the conflict.
 
+<a name="package_repositories" />
+## Package Repositories
+
+Packages are installed into package repositories. A package repository is a directory on disk, with
+packages and their versions laid out in a known structure underneath. Going on with our (foo, bah,
+eek) example, here is how the package repository might look:
+
+    /packages/inhouse/foo/1.1
+    /packages/inhouse/foo/1.2
+    /packages/inhouse/foo/1.3
+    /packages/inhouse/bah/2
+    /packages/inhouse/bah/3
+    /packages/inhouse/bah/4
+    /packages/inhouse/eek/2.5
+    /packages/inhouse/eek/2.6
+    /packages/inhouse/eek/2.7
+
+    # more detailed example of foo-1.1
+    /packages/inhouse/foo/1.1/package.py
+                             /python/<PYTHON FILES>
+                             /bin/<EXECUTABLES>
+
+Here we have a package repository at /packages/inhouse. The actual package content (files,
+executables etc) is installed into each leaf-node version directory, as shown for foo-1.1. The
+package definition file, in this case 'package.py', is always stored at the root of the package -
+right under the version directory for that package. Notice how the path for foo's python files and
+binaries match what its package commands specified from earlier - "{root}/python" and "{root}/bin"
+will expand to these paths respectively.
 
 
 
