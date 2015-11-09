@@ -27,7 +27,7 @@ An object containing everything about an environment resolve. Contexts can be st
 <a name="local_packages_path" />
 ##### local package path
 Path to package repository where locally-developed packages are installed to. This path typically
-appears at the front of the packages search path.
+appears at the front of the packages search path. It is typically `~/packages`.
 
 <a name="package" />
 ##### package
