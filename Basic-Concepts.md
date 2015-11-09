@@ -95,6 +95,31 @@ In this example, the 'foo' package is appending a path to $PYTHONPATH, and appen
 The special string "{root}" will expand out to the install location of the package. This is a fairly
 typical example.
 
+<a name="package_requests" />
+## Package Requests
+
+A *package request* is a string with a special syntax which matches a number of possible package
+versions. You use package requests in the requires section of a package definition file, and also
+when creating your own configured environment directly using tools such as *rez-env*.
+
+Here are some example package requests:
+
+package request | description                         | example versions within request
+----------------|-------------------------------------|--------------------------------
+foo             | Any version of foo.                 | foo-1, foo-0.4, foo-5.0, foo-2.0.alpha
+foo-1           | Any version of foo-1[.x.x...x].     | foo-1, foo-1.0, foo-1.2.3
+foo-1+          | foo-1 or greater.                   | foo-1, foo-1.0, foo-1.2.3, foo-7.0.0
+foo-1.2+<2      | foo-1.2 or greater, but less than 2 | foo-1.2.0, foo-1.6.4, foo-1.99
+foo==2.0.0      | Only version 2.0.0 exactly          | foo-2.0.0
+
+
+
+
+
+
+
+
+
 
 
 
