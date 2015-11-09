@@ -251,5 +251,25 @@ The following packages are available:
 
 The next diagram shows what happens when the command *"rez-env mplugin-1.3.0"* is run:
 
+INSERT_DIAGRAM_HERE
+
+* Rez performs a resolve, using packages from the package repository (or repositories as is usually
+  the case), and the user's request
+* This results in a list of resolved packages. These are the packages that are used in the
+  configured environment.
+* The commands from each package are concatenated together and interpreted. This creates the
+  configured shell.
+
+The order of packages in the resolve is important. Packages that are dependencies have to come first,
+since the commands from dependent packages may expect certain environment variables to be set. For
+example, "maya" has to have its commands interpreted before "mplugin", since maya initialises
+MAYA_PLUGIN_PATH, and mplugin then appends to it. Rez will keep package order as close as possible
+to the original request, but this order is then trumped by the dependency order just described. In
+this example, both maya and lib are interpreted before mplugin, because mplugin depends on both of
+them.
+
+
+
+
 
 
