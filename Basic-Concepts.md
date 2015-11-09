@@ -112,9 +112,43 @@ foo-1+          | foo-1 or greater.                   | foo-1, foo-1.0, foo-1.2.
 foo-1.2+<2      | foo-1.2 or greater, but less than 2 | foo-1.2.0, foo-1.6.4, foo-1.99
 foo==2.0.0      | Only version 2.0.0 exactly          | foo-2.0.0
 
+Dependency Resolving
 
+<a name="dependency_resolving" />
+## Dependency Resolving
 
+Rez contains a solving algorithm that takes a *request* - a list of package requests - and produces
+a *resolve* - a final list of packages that satisfy the request. The algorithm avoids version
+conflicts - two or more different versions of the same package at once.
 
+When you submit a request to rez, it finds a solution for that request that aims to give you the
+latest possible version of each package. If this is not possible, it will give you the next latest
+version, and so on.
+
+Consider the following example (the arrows indicate dependencies):
+
+INSERT_DIAGRAM_HERE
+
+Here we have three packages - 'foo', 'bah' and 'eek', where both foo and bah have dependencies on
+eek. For example, package "bah-4" might have a package definition file that looks something like
+this (some entries skipped for succinctness):
+
+    name: bah
+
+    version: 4
+
+    requires:
+    - eek-2.6
+
+A request for "foo-1.3" is going to result in the resolve ("foo-1.3", "eek-2.7"). A request for
+"foo" will give the same result - we are asking for "any version of foo", but rez will prefer the
+latest. However, if we request ("foo", "bah"), we are not going to get the latest of both - they
+depend on different versions of eek, and that would cause a version conflict. Instead, our resolve
+is going to be ("foo-1.2", "bah-4", "eek-2.6"). Rez has given you the latest possible versions of
+packages, that do not cause a conflict.
+
+Sometimes your request is impossible to fulfill. For example, the request ("foo-1.3", "bah-4") is
+not possible. In this case, the resolve will fail, and rez will inform you of the conflict.
 
 
 
