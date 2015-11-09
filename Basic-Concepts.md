@@ -213,7 +213,8 @@ rez-env, assuming that the package repository is from our earlier (foo, bah, eek
 
     You are now in a rez-configured environment.
 
-    resolved by ajohns@14jun01.methodstudios.com, on Wed Oct 22 12:44:00 2014, using Rez v2.0.rc1.10
+    resolved by ajohns@14jun01.methodstudios.com, on Wed Oct 22 12:44:00 2014,
+    using Rez v2.0.rc1.10
 
     requested packages:
     foo
@@ -228,10 +229,27 @@ rez-env, assuming that the package repository is from our earlier (foo, bah, eek
 
 The output of rez-env shows the original request, along with the matching resolve. It's the resolve
 that tells you what actual package versions are present in the newly resolved environment. Notice
-the **>** character in the prompt - this is a visual cue telling you that you have been placed into
-a rez-resolved environment.
+the '**>**' character in the prompt - this is a visual cue telling you that you have been placed
+into a rez-resolved environment.
 
+<a name="put_all_together" />
+### Putting It All Together
 
+Let's go through what happens when an environment is resolved, using a new (and slightly more
+realistic) example. Let us assume that we have the following package repository. Once again the
+arrows show dependencies:
+
+INSERT_DIAGRAM_HERE
+
+The following packages are available:
+
+* maya-2014.sp2;
+* nuke-8.0v3;
+* 3 versions of a maya plugin "mplugin";
+* 2 versions of a nuke plugin "nplugin";
+* 3 versions of a common base library "lib".
+
+The next diagram shows what happens when the command *"rez-env mplugin-1.3.0"* is run:
 
 
 
