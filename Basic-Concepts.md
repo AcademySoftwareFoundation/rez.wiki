@@ -43,7 +43,7 @@ Here is an example package definition file:
       env.PATH.append("{root}/bin")
 
 <a name="name" />
-#### name
+##### name
 
 This is the name of the package. Alphanumerics and underscores are allowed.
 
