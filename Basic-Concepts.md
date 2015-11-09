@@ -181,26 +181,55 @@ will expand to these paths respectively.
 ## Package Search Path
 
 Rez finds packages using a search path in much the same way that python finds python modules using
-PYTHONPATH. You can find out what the searchpath is using the rez command line tool rez-config
+PYTHONPATH. You can find out what the search path is, using the rez command line tool rez-config
 (which you can also use to find any other rez setting):
 
     ]$ rez-config packages_path
     /home/ajohns/packages:/packages/inhouse:/packages/vendor
 
 If the same package appears in two or more repositories on the search path, the earlier package is
-used in preference, and the later package is hidden. This happens at the version level - an earlier
-package "foo-1.0.0" will hide a later package "foo-1.0.0", but not "foo-1.2.0".
+used in preference. This happens at the version level - an earlier package "foo-1.0.0" will hide a
+later package "foo-1.0.0", but not "foo-1.2.0".
 
-The example searchpath shown is a typical setting. There are some central repositories later in the
-searchpath, where packages are released to so everyone can use them. But there is also a local
-package path at the front of the searchpath. This is where packages go that are being locally
+The example search path shown is a typical setting. There are some central repositories later in the
+search path, where packages are released to so everyone can use them. But there is also a local
+package path at the front of the search path. This is where packages go that are being locally
 developed by a user. Having this at the start of the searchpath allows developers to resolve
 environments that pull in test packages in preference to released ones, so they can test a package
 before releasing it for general use.
 
 You can change the packages search path in several ways (rez configuration is beyond the scope of
-this article). A common way is to set the $REZ_PACKAGES_PATH environment variable.
+this article). A common way is to set the REZ_PACKAGES_PATH environment variable.
 
+<a name="resolving_env" />
+## Resolving An Environment
+
+A user can create a resolved environment using the command line tool *rez-env* (also via the API -
+practically everything in rez can be done in python). When you create the environment, the current
+environment is not changed - you are placed into a sub-shell instead. Here is an example of using
+rez-env, assuming that the package repository is from our earlier (foo, bah, eek) example:
+
+    ]$ rez-env foo bah
+
+    You are now in a rez-configured environment.
+
+    resolved by ajohns@14jun01.methodstudios.com, on Wed Oct 22 12:44:00 2014, using Rez v2.0.rc1.10
+
+    requested packages:
+    foo
+    bah
+
+    resolved packages:
+    eek-2.6   /packages/inhouse/eek/2.6
+    foo-1.2   /packages/inhouse/foo/1.2
+    bah-4     /packages/inhouse/bah/4
+
+    > ]$ _
+
+The output of rez-env shows the original request, along with the matching resolve. It's the resolve
+that tells you what actual package versions are present in the newly resolved environment. Notice
+the **>** character in the prompt - this is a visual cue telling you that you have been placed into
+a rez-resolved environment.
 
 
 
