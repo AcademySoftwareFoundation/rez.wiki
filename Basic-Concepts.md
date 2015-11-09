@@ -23,7 +23,7 @@ describes everything we need to know about the package in order to use it. Rez m
 package, whether it be a python package, compiled package, or simply build code or configuration
 data.
 
-    Here is an example package definition file:
+Here is an example package definition file:
 
     name: foo
 
@@ -43,7 +43,7 @@ data.
       env.PATH.append("{root}/bin")
 
 <a name="name" />
-### name
+#### name
 
 This is the name of the package. Alphanumerics and underscores are allowed.
 
