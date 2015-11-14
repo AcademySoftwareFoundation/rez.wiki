@@ -212,8 +212,9 @@ developed by a user. Having this at the start of the searchpath allows developer
 environments that pull in test packages in preference to released ones, so they can test a package
 before releasing it for general use.
 
-You can change the packages search path in several ways (rez configuration is beyond the scope of
-this article). A common way is to set the REZ_PACKAGES_PATH environment variable.
+You can change the packages search path in several ways. A common way is to set the REZ_PACKAGES_PATH
+environment variable; see [Configuring Rez](https://github.com/nerdvegas/rez/wiki/Configuring-Rez)
+for more configuration options.
 
 <a name="resolving_env" />
 ## Resolving An Environment
@@ -269,12 +270,15 @@ The next diagram shows what happens when the command *"rez-env mplugin-1.3.0"* i
 
 The digram shows the following operations occurring:
 
-* Rez performs a resolve, using packages from the package repository (or repositories as is usually
-  the case), and the user's request;
+* Rez takes the user's request, and runs it through the dependency solver. The solver reads packages
+  from the package repositories in order to complete the solve;
 * This results in a list of resolved packages. These are the packages that are used in the
   configured environment;
-* The commands from each package are concatenated together and interpreted. This creates the
-  configured shell.
+* The commands from each package are concatenated together;
+* This master list of commands is then translated into the target shell language (in this example
+  that is *bash*);
+* A sub-shell is created and the translated command code is sourced within this environment,
+  creating the final configured environment.
 
 The order of packages in the resolve is important. Packages that are dependencies have to come first,
 since the commands from dependent packages may expect certain environment variables to be set. For
