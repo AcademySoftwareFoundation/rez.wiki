@@ -265,7 +265,7 @@ The following packages are available:
 
 The next diagram shows what happens when the command *"rez-env mplugin-1.3.0"* is run:
 
-INSERT_DIAGRAM_HERE
+![](https://github.com/nerdvegas/rez/wiki/media/rez_env.png)
 
 The digram shows the following operations occurring:
 
