@@ -1,10 +1,4 @@
 1. <a href="#packages">Packages</a>
-  1. <a href="#name">name</a>
-  1. <a href="#version">version</a>
-  1. <a href="#description">description</a>
-  1. <a href="#requires">requires</a>
-  1. <a href="#tools">tools</a>
-  1. <a href="#commands">commands</a>
 1. <a href="#package_requests">Package Requests</a>
 1. <a href="#dependency_resolving">Dependency Resolving</a>
 1. <a href="#package_repos">Package Repositories</a>
