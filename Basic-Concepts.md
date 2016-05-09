@@ -119,13 +119,8 @@ when creating your own configured environment directly using tools such as *rez-
 For example, here is a request (using *rez-env*) to create an environment containing *python*
 version 2.6 or greater, and *my_py_utils* version 5.4 or greater, but less than 6:
 
-    ]$ rez-env python-2.6+ my_py_utils-5.4+<6
+    ]$ rez-env 'python-2.6+' 'my_py_utils-5.4+<6'
 
-See the [Package Requests](https://github.com/nerdvegas/rez/wiki/Package-Requests) chapter for more
-details.
-
-
-TODO move this to dedicated chapter
 Here are some example package requests:
 
 package request | description                         | example versions within request
