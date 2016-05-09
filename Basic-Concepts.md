@@ -1,3 +1,4 @@
+1. <a href="#overview">Overview</a>
 1. <a href="#packages">Packages</a>
 1. <a href="#package_requests">Package Requests</a>
 1. <a href="#dependency_resolving">Dependency Resolving</a>
@@ -7,6 +8,21 @@
   1. <a href="#put_all_together">Putting It All Together</a>
 
 ***
+
+<a name="overview" />
+## Overview
+
+Rez manages packages. You request a list of packages from rez-config, and it resolves this request, if possible. If the resolution is not possible, the system can supply you with the relevant information to determine why this is so. You typically want to resolve a list of packages because you want to create an environment in which you can use them in combination, without conflicts occurring. A conflict occurs when there is a request for two or more different versions of the same package - a version clash.
+
+Rez lets you describe the environment you want in a natural way. For example, you can say:
+“I want an environment with...”
+
+* “...the latest version of houdini”
+* “...maya-2009.1”
+* “...the latest rv and the latest maya and houdini-11.something”
+* “...rv-3.something or greater”
+* “...the latest houdini which works with boost-1.37.0”
+* “...PyQt-2.2 or greater, but less than PyQt-4.5.3”
 
 <a name="packages" />
 ## Packages
