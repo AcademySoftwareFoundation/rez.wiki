@@ -62,7 +62,9 @@ alpha         | bob
 3             | 3a
 beta3         | 3beta
 
+Versions are compared by their token lists. The token delimiter (usually dot, but can also be dash) is ignored for comparison purposes - thus the versions '1.0.0' and '1-0.0' are equivalent. If two versions share the same token list prefix, the longer version is greater - thus '1.0.0' is a higher version than '1.0'.
 
+Note that no special importance is given to specific characters or letters in Rez version numbers - the terms 'alpha' and 'beta' for example have no special meaning. Similarly, the number of tokens in a version number doesn't matter, you can have as many as you like. While you are encouraged to use semantic versioning (see <a href="http://semver.org/">here</a>), it is not enforced.
 
 <a name="packages" />
 ## Packages
@@ -330,7 +332,6 @@ MAYA_PLUGIN_PATH, and mplugin then appends to it. Rez will keep package order as
 to the original request, but this order is then trumped by the dependency order just described. In
 this example, both *maya* and *lib* are interpreted before *mplugin*, because *mplugin* depends on
 both of them.
-
 
 
 
