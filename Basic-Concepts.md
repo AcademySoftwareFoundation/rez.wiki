@@ -38,6 +38,15 @@ Rez version numbers are alphanumeric - they support any combination of numbers, 
 * 4.rc1
 * 10a-5
 
+Version number tokens follow a strict ordering schema and are case sensitive. Underscore is the smallest character, followed by letters (a-z and A-Z), followed by numbers. The ordering rules are like so:
+
+* Underscore before everything else;
+* Letters alphabetical, and before numbers;
+* Zero-padded numbers before equivalent non-padded (or less padded) number ('01' is < '1');
+* If a token contains a combination of numbers and letters, it is internally split into groups containing only numbers or only letters, and the resulting list is compared using the same rules as above.
+
+The following table shows some example version token comparisons:
+
 
 
 <a name="packages" />
