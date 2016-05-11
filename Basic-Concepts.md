@@ -1,4 +1,5 @@
 1. <a href="#overview">Overview</a>
+1. <a href="#versions">Versions</a>
 1. <a href="#packages">Packages</a>
 1. <a href="#package_requests">Package Requests</a>
 1. <a href="#dependency_resolving">Dependency Resolving</a>
@@ -25,6 +26,19 @@ Rez lets you describe the environment you want in a natural way. For example, yo
 * “...PyQt-2.2 or greater, but less than PyQt-4.5.3”
 
 In many examples in this documentation we will use the *rez-env* command line tool. This tool takes a list of package requests and creates the resulting configured environment. It places you in a subshell - simply exit the shell to return to a non-configured environment.
+
+<a name="versions" />
+## Versions
+
+Rez version numbers are alphanumeric - they support any combination of numbers, letters and underscores. A version number is a set of *tokens*, separated by either dot or dash. For example, here is a list of valid package version numbers:
+
+* 1
+* 1.0.0
+* 3.2.build_13
+* 4.rc1
+* 10a-5
+
+
 
 <a name="packages" />
 ## Packages
