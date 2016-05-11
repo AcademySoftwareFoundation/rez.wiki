@@ -47,7 +47,9 @@ Version number tokens follow a strict ordering schema and are case sensitive. Un
 
 The following table shows some example version token comparisons:
 
-
+smaller token | larger token
+--------------|-------------
+0             | 1
 
 <a name="packages" />
 ## Packages
@@ -315,7 +317,6 @@ MAYA_PLUGIN_PATH, and mplugin then appends to it. Rez will keep package order as
 to the original request, but this order is then trumped by the dependency order just described. In
 this example, both *maya* and *lib* are interpreted before *mplugin*, because *mplugin* depends on
 both of them.
-
 
 
 
