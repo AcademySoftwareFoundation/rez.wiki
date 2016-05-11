@@ -42,6 +42,7 @@ Version number tokens follow a strict ordering schema and are case sensitive. Un
 
 * Underscore before everything else;
 * Letters alphabetical, and before numbers;
+* Lowercase letters before uppercase;
 * Zero-padded numbers before equivalent non-padded (or less padded) number ('01' is < '1');
 * If a token contains a combination of numbers and letters, it is internally split into groups containing only numbers or only letters, and the resulting list is compared using the same rules as above.
 
@@ -50,6 +51,18 @@ The following table shows some example version token comparisons:
 smaller token | larger token
 --------------|-------------
 0             | 1
+a             | b
+a             | A
+a             | 3
+alpha         | beta
+alpha         | bob
+02            | 2
+002           | 02
+13            | 043
+3             | 3a
+beta3         | 3beta
+
+
 
 <a name="packages" />
 ## Packages
