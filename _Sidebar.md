@@ -1,7 +1,6 @@
 * [Home](https://github.com/nerdvegas/rez/wiki)
 * [Getting Started](https://github.com/nerdvegas/rez/wiki/Getting-Started)
 * [Basic Concepts](https://github.com/nerdvegas/rez/wiki/Basic-Concepts)
-* [Package Requests](https://github.com/nerdvegas/rez/wiki/Package-Requests)
 * [Package Commands](https://github.com/nerdvegas/rez/wiki/Package-Commands)
 * [Variants](https://github.com/nerdvegas/rez/wiki/Variants)
 * [Contexts](https://github.com/nerdvegas/rez/wiki/Contexts)
