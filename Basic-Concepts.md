@@ -260,12 +260,8 @@ into a rez-resolved environment.
 ### Putting It All Together
 
 Let's go through what happens when an environment is resolved, using a new (and slightly more
-realistic) example. Let us assume that we have the following package repository. Once again the
-arrows show dependencies:
-
-INSERT_DIAGRAM_HERE
-
-The following packages are available:
+realistic) example.
+Let us assume that the following packages are available:
 
 * maya-2014.sp2;
 * nuke-8.0v3;
@@ -273,7 +269,7 @@ The following packages are available:
 * 2 versions of a nuke plugin "nplugin";
 * 3 versions of a common base library "lib".
 
-The next diagram shows what happens when the command *"rez-env mplugin-1.3.0"* is run:
+The following diagram shows what happens when the command *"rez-env mplugin-1.3.0"* is run:
 
 ![](https://github.com/nerdvegas/rez/wiki/media/rez_env.png)
 
