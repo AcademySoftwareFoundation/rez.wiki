@@ -8,6 +8,7 @@ Following is a list, in alphabetical order, of every attribute that can be found
 
 ### authors
 *List of string*
+
 Package authors. Should be in order, starting with the major contributor.
 
 ### name
