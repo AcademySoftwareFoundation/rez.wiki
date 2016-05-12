@@ -21,7 +21,7 @@ Package authors. Should be in order, starting with the major contributor.
         "doxygen"
     ]
 
-This is the same as 'requires', except that these dependencies are only included during a build.
+This is the same as *requires*, except that these dependencies are only included during a build.
 
 ### commands
 *Function*
@@ -57,6 +57,16 @@ version of the package, just about the package in general.
     name = "maya_utils"
 
 This is the name of the package. Alphanumerics and underscores are allowed. Name is case sensitive.
+
+### private_build_requires
+*List of string*
+
+    private_build_requires = [
+        "cmake-2.8",
+        "doxygen"
+    ]
+
+This is the same as *build_requires*, except that these dependencies are only included if this package is being built. Contrast this with *build_requires*, whose dependencies are included if a build is occurring - regardless of whether this package specifically is being built, or whether this package is a dependency of the package being built.
 
 ### requires
 *List of string*
