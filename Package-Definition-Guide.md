@@ -60,6 +60,5 @@ about suites.
 ### version
 *String*
 
-This is the version of the package. You can use as many or as little version tokens as you like.
-Here we have 3 - a major, minor and patch version. Alphanumerics and underscores are allowed.
+This is the version of the package, eg "1.0.0". See here for further details on valid package versions.
 
