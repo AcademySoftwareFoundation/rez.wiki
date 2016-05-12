@@ -124,6 +124,17 @@ give you the latest possible version.
 This is a list of tools that the package provides. This entry is important later on when we talk
 about suites.
 
+### uuid
+*String*
+
+    uuid = "489ad32867494baab7e5be3e462473c6"
+
+This string should uniquely identify this *package family* - in other words, all the versions of a particular package, such as 'maya'. It is used to detect the case where two unrelated packages that happen to have the same name are attempted to be released. If rez detects a uuid mismatch, it will abort the release.
+
+You should set the uuid on a new package once, and not change it from then on. The format of the string doesn't actually matter, but you'd typically use a true UUID, and you can generate one like so:
+
+    ]$ python -c 'import uuid; print uuid.uuid4().hex'
+
 ### version
 *String*
 
