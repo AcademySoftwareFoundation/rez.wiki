@@ -14,9 +14,9 @@ Package authors. Should be in order, starting with the major contributor.
 ### commands
 *Function*
 
-  def commands():
-    env.PYTHONPATH.append("{root}/python")
-    env.PATH.append("{root}/bin")
+    def commands():
+        env.PYTHONPATH.append("{root}/python")
+        env.PATH.append("{root}/bin")
 
 This is a block of python code which tells rez how to update an environment so that this package can
 be used. There is a python API provided (see
