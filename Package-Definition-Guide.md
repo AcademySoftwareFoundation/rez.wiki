@@ -4,7 +4,7 @@ Packages are defined by a *package definition file*. This is typically a file na
 
 ## Package Attributes
 
-Following is a list, in alphabetical order, of every attribute that can be found in a package definition file.
+Following is a list, in alphabetical order, of every attribute that can be found in a package definition file. Each entry specifies the data type, and includes a code snippet.
 
 ### authors
 *List of string*
@@ -13,6 +13,10 @@ Package authors. Should be in order, starting with the major contributor.
 
 ### commands
 *Function*
+
+def commands():
+  env.PYTHONPATH.append("{root}/python")
+  env.PATH.append("{root}/bin")
 
 This is a block of python code which tells rez how to update an environment so that this package can
 be used. There is a python API provided (see
@@ -61,4 +65,3 @@ about suites.
 *String*
 
 This is the version of the package, eg "1.0.0". See [here](https://github.com/nerdvegas/rez/wiki/Basic-Concepts#versions) for further details on valid package versions.
-
