@@ -79,20 +79,22 @@ data.
 
 Here is an example package definition file (see the [Package Definition Guide](https://github.com/nerdvegas/rez/wiki/Package-Definition-Guide) for further details of each attribute):
 
-    name: foo
+    name = "foo"
 
-    version: 1.0.0
+    version = "1.0.0"
 
-    description: Something that does foo-like things.
+    description = "Something that does foo-like things."
 
-    requires:
-    - python-2.6
-    - utils-1.1+<2
+    requires = [
+      "python-2.6",
+      "utils-1.1+<2"
+    ]
 
-    tools:
-    - fooify
+    tools = [
+      "fooify"
+    ]
 
-    commands: |
+    def commands():
       env.PYTHONPATH.append("{root}/python")
       env.PATH.append("{root}/bin")
 
