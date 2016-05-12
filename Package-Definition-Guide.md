@@ -11,22 +11,32 @@ Following is a list, in alphabetical order, of every attribute that can be found
 
 Package authors. Should be in order, starting with the major contributor.
 
+### commands
+*Function*
+
+This is a block of python code which tells rez how to update an environment so that this package can
+be used. There is a python API provided (see
+[here](https://github.com/nerdvegas/rez/wiki/Package-Commands)
+for more details) that lets you do things such as:
+
+* set, unset, prepend and append environment variables;
+* create aliases;
+* source scripts;
+* print messages.
+
+In this example, the 'foo' package is appending a path to $PYTHONPATH, and appending a path to $PATH.
+The special string "{root}" will expand out to the install location of the package. This is a fairly
+typical example.
+
+### description
+*String*
+
+This is a general description of the package. It should not mention details about a particular
+version of the package, just about the package in general.
 ### name
 *String*
 
 This is the name of the package. Alphanumerics and underscores are allowed. Name is case sensitive.
-
-### version
-*String*
-
-This is the version of the package. You can use as many or as little version tokens as you like.
-Here we have 3 - a major, minor and patch version. Alphanumerics and underscores are allowed.
-
-### description
-*string*
-
-This is a general description of the package. It should not mention details about a particular
-version of the package, just about the package in general.
 
 ### requires
 *List of string*
@@ -47,19 +57,9 @@ give you the latest possible version.
 This is a list of tools that the package provides. This entry is important later on when we talk
 about suites.
 
-### commands
-*Function*
+### version
+*String*
 
-This is a block of python code which tells rez how to update an environment so that this package can
-be used. There is a python API provided (see
-[here](https://github.com/nerdvegas/rez/wiki/Package-Commands)
-for more details) that lets you do things such as:
+This is the version of the package. You can use as many or as little version tokens as you like.
+Here we have 3 - a major, minor and patch version. Alphanumerics and underscores are allowed.
 
-* set, unset, prepend and append environment variables;
-* create aliases;
-* source scripts;
-* print messages.
-
-In this example, the 'foo' package is appending a path to $PYTHONPATH, and appending a path to $PATH.
-The special string "{root}" will expand out to the install location of the package. This is a fairly
-typical example.
