@@ -4,7 +4,7 @@ Packages are defined by a *package definition file*. This is typically a file na
 
 ## Package Attributes
 
-Following is a list, in alphabetical order, of every attribute that can be found in a package definition file. Each entry specifies the data type, and includes a code snippet.
+Following is a list, in alphabetical order, of every attribute that a user can define in a package definition file. Each entry specifies the data type, and includes a code snippet.
 
 ### authors
 *List of string*
