@@ -196,7 +196,9 @@ PYTHONPATH. You can find out what the search path is, using the rez command line
 (which you can also use to find any other rez setting):
 
     ]$ rez-config packages_path
-    /home/ajohns/packages:/packages/inhouse:/packages/vendor
+    - /home/ajohns/packages
+    - /packages/inhouse
+    - /packages/vendor
 
 If the same package appears in two or more repositories on the search path, the earlier package is
 used in preference. This happens at the version level - an earlier package "foo-1.0.0" will hide a
