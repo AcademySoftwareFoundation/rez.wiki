@@ -44,6 +44,8 @@ version of the package, just about the package in general.
 ### name
 *String*
 
+    name = "maya_utils"
+
 This is the name of the package. Alphanumerics and underscores are allowed. Name is case sensitive.
 
 ### requires
