@@ -6,26 +6,18 @@ Packages are defined by a *package definition file*. This is typically a file na
 
 Following is a list, in alphabetical order, of every attribute that can be found in a package definition file.
 
-<a name="name" />
-##### name
-
+### name
 This is the name of the package. Alphanumerics and underscores are allowed.
 
-<a name="version" />
-##### version
-
+### version
 This is the version of the package. You can use as many or as little version tokens as you like.
 Here we have 3 - a major, minor and patch version. Alphanumerics and underscores are allowed.
 
-<a name="description" />
-##### description
-
+### description
 This is a general description of the package. It should not mention details about a particular
 version of the package, just about the package in general.
 
-<a name="requires" />
-##### requires
-
+### requires
 This is a list of other packages that this package depends on. A rez package should list all the
 packages it needs - someone should be able to use your package without needing to know about how it
 works internally - and this includes needing to know its dependencies.
@@ -36,15 +28,11 @@ covers the range of all python packages starting with 2.6 - for example, "python
 request a package, you are asking rez for any version within this request, although rez will aim to
 give you the latest possible version.
 
-<a name="tools" />
-##### tools
-
+### tools
 This is a list of tools that the package provides. This entry is important later on when we talk
 about suites.
 
-<a name="commands" />
-##### commands
-
+### commands
 This is a block of python code which tells rez how to update an environment so that this package can
 be used. There is a python API provided (see
 [here](https://github.com/nerdvegas/rez/wiki/Package-Commands)
