@@ -54,6 +54,8 @@ smaller token | larger token
 a             | b
 a             | A
 a             | 3
+_5            | 2
+ham           | hamster
 alpha         | beta
 alpha         | bob
 02            | 2
