@@ -121,4 +121,4 @@ about suites.
 
     version = "1.0.0"
 
-This is the version of the package, eg "1.0.0". See [here](https://github.com/nerdvegas/rez/wiki/Basic-Concepts#versions) for further details on valid package versions.
+This is the version of the package. See [here](https://github.com/nerdvegas/rez/wiki/Basic-Concepts#versions) for further details on valid package versions.
