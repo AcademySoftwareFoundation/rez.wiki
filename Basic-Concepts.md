@@ -139,12 +139,13 @@ Here we have three packages - 'foo', 'bah' and 'eek', where both foo and bah hav
 eek. For example, package "bah-4" might have a package definition file that looks something like
 this (some entries skipped for succinctness):
 
-    name: bah
+    name = "bah"
 
-    version: 4
+    version = "4"
 
-    requires:
-    - eek-2.6
+    requires = [
+      "eek-2.6"
+    ]
 
 A request for "foo-1.3" is going to result in the resolve ("foo-1.3", "eek-2.7"). A request for
 "foo" will give the same result - we are asking for "any version of foo", but rez will prefer the
