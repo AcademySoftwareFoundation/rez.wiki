@@ -1,4 +1,4 @@
-{"gitdown": "contents"}
+{"gitdown": "contents", "headingNesting.enabled": false}
 
 ## Overview
 
