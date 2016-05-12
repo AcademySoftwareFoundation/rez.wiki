@@ -13,6 +13,16 @@ Following is a list, in alphabetical order, of every attribute that a user can d
 
 Package authors. Should be in order, starting with the major contributor.
 
+### build_requires
+*List of string*
+
+    build_requires = [
+        "cmake-2.8",
+        "doxygen"
+    ]
+
+This is the same as 'requires', except that these dependencies are only included during a build.
+
 ### commands
 *Function*
 
