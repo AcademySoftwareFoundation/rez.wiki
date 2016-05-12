@@ -9,6 +9,8 @@ Following is a list, in alphabetical order, of every attribute that can be found
 ### authors
 *List of string*
 
+    authors = ["jchrist", "sclaus"]
+
 Package authors. Should be in order, starting with the major contributor.
 
 ### commands
@@ -35,6 +37,8 @@ typical example.
 ### description
 *String*
 
+    description = "Library for communicating with the dead."
+
 This is a general description of the package. It should not mention details about a particular
 version of the package, just about the package in general.
 ### name
@@ -44,6 +48,12 @@ This is the name of the package. Alphanumerics and underscores are allowed. Name
 
 ### requires
 *List of string*
+
+    requires = [
+        "python-2",
+        "maya-2016",
+        "maya_utils-3.4+<4"
+    ]
 
 This is a list of other packages that this package depends on. A rez package should list all the
 packages it needs - someone should be able to use your package without needing to know about how it
@@ -58,10 +68,18 @@ give you the latest possible version.
 ### tools
 *List of string*
 
+    tools = [
+        "houdini",
+        "hescape",
+        "hython"
+    ]
+
 This is a list of tools that the package provides. This entry is important later on when we talk
 about suites.
 
 ### version
 *String*
+
+    version = "1.0.0"
 
 This is the version of the package, eg "1.0.0". See [here](https://github.com/nerdvegas/rez/wiki/Basic-Concepts#versions) for further details on valid package versions.
