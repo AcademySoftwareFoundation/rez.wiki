@@ -1,3 +1,20 @@
+* [Overview](#overview)
+* [Package Attributes](#package-attributes)
+    * [authors](#package-attributes-authors)
+    * [build_requires](#package-attributes-build_requires)
+    * [commands](#package-attributes-commands)
+    * [description](#package-attributes-description)
+    * [name](#package-attributes-name)
+    * [help](#package-attributes-help)
+    * [post_commands](#package-attributes-post_commands)
+    * [pre_commands](#package-attributes-pre_commands)
+    * [private_build_requires](#package-attributes-private_build_requires)
+    * [requires](#package-attributes-requires)
+    * [tools](#package-attributes-tools)
+    * [uuid](#package-attributes-uuid)
+    * [version](#package-attributes-version)
+
+
 <h2 id="overview">Overview</h2>
 
 Packages are defined by a *package definition file*. This is typically a file named *package.py* 

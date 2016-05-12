@@ -1,3 +1,5 @@
+{"gitdown": "contents"}
+
 ## Overview
 
 Packages are defined by a *package definition file*. This is typically a file named *package.py* 
