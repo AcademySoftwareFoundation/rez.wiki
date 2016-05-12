@@ -58,6 +58,14 @@ version of the package, just about the package in general.
 
 This is the name of the package. Alphanumerics and underscores are allowed. Name is case sensitive.
 
+### help
+
+*String*
+
+    help = "https://github.com/nerdvegas/rez/wiki"
+
+URL for package webpage, or, if a string containing spaces, a command to run. You can show the help for a package using the *rez-help* command line tool.
+
 ### post_commands
 *Function*
 
