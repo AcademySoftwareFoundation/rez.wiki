@@ -58,6 +58,23 @@ version of the package, just about the package in general.
 
 This is the name of the package. Alphanumerics and underscores are allowed. Name is case sensitive.
 
+### post_commands
+*Function*
+
+    def post_commands():
+        env.FOO_PLUGIN_PATH.append("@")
+
+Similar to *pre_commands*, but runs in a final phase rather than the first. See that attribute for further details.
+
+### pre_commands
+*Function*
+
+    def pre_commands():
+        import os.path
+        env.FOO_PLUGIN_PATH = os.path.join(this.root, "plugins")
+
+This is the same as *commands*, except that all packages' *pre_commands* are executed in a first pass; then, all *commands* are run in a second; and lastly, *post_commands* are all run in a third phase. It is sometimes useful to ensure that some of a package's commands are run before, or after all others, and using pre/post_commands is a way of doing that.
+
 ### private_build_requires
 *List of string*
 
