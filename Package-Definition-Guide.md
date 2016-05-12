@@ -6,8 +6,11 @@ Packages are defined by a *package definition file*. This is typically a file na
 
 Following is a list, in alphabetical order, of every attribute that can be found in a package definition file.
 
+### authors
+Package authors. Should be in order, starting with the major contributor.
+
 ### name
-This is the name of the package. Alphanumerics and underscores are allowed.
+This is the name of the package. Alphanumerics and underscores are allowed. Name is case sensitive.
 
 ### version
 This is the version of the package. You can use as many or as little version tokens as you like.
