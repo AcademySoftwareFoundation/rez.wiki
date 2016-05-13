@@ -1,7 +1,3 @@
-- [What Is Rez?](#what-is-rez)
-- [What Is Rez For?](#what-is-rez-for)
-- [What Problem Does Rez Solve?](#what-problem-does-rez-solve)
-
 [[media/rez_banner_128.png]]
 
 ***
