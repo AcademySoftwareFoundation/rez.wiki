@@ -17,14 +17,14 @@
 
 ## Overview
 
-Packages are defined by a *package definition file*. This is typically a file named *package.py* 
-that is located in the root directory of each package install. For example, given package 
-repository location */packages/inhouse*, the package definition file for package "foo-1.0.0" would 
+Packages are defined by a *package definition file*. This is typically a file named *package.py*
+that is located in the root directory of each package install. For example, given package
+repository location */packages/inhouse*, the package definition file for package "foo-1.0.0" would
 be */packages/inhouse/foo/1.0.0/package.py*.
 
 ## Package Attributes
 
-Following is a list, in alphabetical order, of every attribute that a user can define in a package 
+Following is a list, in alphabetical order, of every attribute that a user can define in a package
 definition file. Each entry specifies the data type, and includes a code snippet.
 
 ### authors
@@ -85,7 +85,7 @@ This is the name of the package. Alphanumerics and underscores are allowed. Name
 
     help = "https://github.com/nerdvegas/rez/wiki"
 
-URL for package webpage, or, if a string containing spaces, a command to run. You can show the help 
+URL for package webpage, or, if a string containing spaces, a command to run. You can show the help
 for a package using the *rez-help* command line tool.
 
 ### post_commands
@@ -94,7 +94,7 @@ for a package using the *rez-help* command line tool.
     def post_commands():
         env.FOO_PLUGIN_PATH.append("@")
 
-Similar to *pre_commands*, but runs in a final phase rather than the first. See that attribute for 
+Similar to *pre_commands*, but runs in a final phase rather than the first. See that attribute for
 further details.
 
 ### pre_commands
@@ -104,9 +104,9 @@ further details.
         import os.path
         env.FOO_PLUGIN_PATH = os.path.join(this.root, "plugins")
 
-This is the same as *commands*, except that all packages' *pre_commands* are executed in a first 
-pass; then, all *commands* are run in a second; and lastly, *post_commands* are all run in a third 
-phase. It is sometimes useful to ensure that some of a package's commands are run before, or after 
+This is the same as *commands*, except that all packages' *pre_commands* are executed in a first
+pass; then, all *commands* are run in a second; and lastly, *post_commands* are all run in a third
+phase. It is sometimes useful to ensure that some of a package's commands are run before, or after
 all others, and using pre/post_commands is a way of doing that.
 
 ### private_build_requires
@@ -117,9 +117,9 @@ all others, and using pre/post_commands is a way of doing that.
         "doxygen"
     ]
 
-This is the same as *build_requires*, except that these dependencies are only included if this 
-package is being built. Contrast this with *build_requires*, whose dependencies are included if a 
-build is occurring - regardless of whether this package specifically is being built, or whether 
+This is the same as *build_requires*, except that these dependencies are only included if this
+package is being built. Contrast this with *build_requires*, whose dependencies are included if a
+build is occurring - regardless of whether this package specifically is being built, or whether
 this package is a dependency of the package being built.
 
 ### requires
@@ -158,13 +158,13 @@ about suites.
 
     uuid = "489ad32867494baab7e5be3e462473c6"
 
-This string should uniquely identify this *package family* - in other words, all the versions of a 
-particular package, such as 'maya'. It is used to detect the case where two unrelated packages that 
-happen to have the same name are attempted to be released. If rez detects a uuid mismatch, it will 
+This string should uniquely identify this *package family* - in other words, all the versions of a
+particular package, such as 'maya'. It is used to detect the case where two unrelated packages that
+happen to have the same name are attempted to be released. If rez detects a uuid mismatch, it will
 abort the release.
 
-You should set the uuid on a new package once, and not change it from then on. The format of the 
-string doesn't actually matter, but you'd typically use a true UUID, and you can generate one 
+You should set the uuid on a new package once, and not change it from then on. The format of the
+string doesn't actually matter, but you'd typically use a true UUID, and you can generate one
 like so:
 
     ]$ python -c 'import uuid; print uuid.uuid4().hex'
@@ -174,6 +174,6 @@ like so:
 
     version = "1.0.0"
 
-This is the version of the package. See 
-[here](https://github.com/nerdvegas/rez/wiki/Basic-Concepts#versions) for further details on valid 
+This is the version of the package. See
+[here](https://github.com/nerdvegas/rez/wiki/Basic-Concepts#versions) for further details on valid
 package versions.

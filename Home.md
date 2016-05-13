@@ -1,3 +1,8 @@
+# Table of Contents
+- [What Is Rez?](#what-is-rez)
+- [What Is Rez For?](#what-is-rez-for)
+- [What Problem Does Rez Solve?](#what-problem-does-rez-solve)
+
 [[media/rez_banner_128.png]]
 
 ***
@@ -78,13 +83,3 @@ single environment, what set of packages, environment variables etc do I actuall
 
 Whereas *production management* answers the question, “What set of packages do I need in this area
 of production, and how do I manage adding new packages, and updating versions?”
-
-
-
-
-
-
-
-
-
-

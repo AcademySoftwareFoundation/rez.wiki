@@ -1,16 +1,14 @@
-1. <a href="#overview">Overview</a>
-1. <a href="#versions">Versions</a>
-1. <a href="#packages">Packages</a>
-1. <a href="#package_requests">Package Requests</a>
-1. <a href="#dependency_resolving">Dependency Resolving</a>
-1. <a href="#package_repos">Package Repositories</a>
-1. <a href="#package_search_path">Package Search Path</a>
-1. <a href="#resolving_env">Resolving An Environment</a>
-  1. <a href="#put_all_together">Putting It All Together</a>
+# Table of Contents
+- [Overview](#overview)
+- [Versions](#versions)
+- [Packages](#packages)
+- [Package Requests](#package-requests)
+- [Dependency Resolving](#dependency-resolving)
+- [Package Repositories](#package-repositories)
+- [Package Search Path](#package-search-path)
+- [Resolving An Environment](#resolving-an-environment)
+    - [Putting It All Together](#putting-it-all-together)
 
-***
-
-<a name="overview" />
 ## Overview
 
 Rez manages packages. You request a list of packages from rez, and it resolves this request, if possible. If the resolution is not possible, the system supplies you with the relevant information to determine why this is so. You typically want to resolve a list of packages because you want to create an environment in which you can use them in combination, without conflicts occurring. A conflict occurs when there is a request for two or more different versions of the same package - a version clash.
@@ -27,7 +25,6 @@ Rez lets you describe the environment you want in a natural way. For example, yo
 
 In many examples in this documentation we will use the *rez-env* command line tool. This tool takes a list of package requests and creates the resulting configured environment. It places you in a subshell - simply exit the shell to return to a non-configured environment.
 
-<a name="versions" />
 ## Versions
 
 Rez version numbers are alphanumeric - they support any combination of numbers, letters and underscores. A version number is a set of *tokens*, separated by either dot or dash. For example, here is a list of valid package version numbers:
@@ -68,7 +65,6 @@ Versions are compared by their token lists. The token delimiter (usually dot, bu
 
 Note that no special importance is given to specific characters or letters in Rez version numbers - the terms 'alpha' and 'beta' for example have no special meaning. Similarly, the number of tokens in a version number doesn't matter, you can have as many as you like. While you are encouraged to use semantic versioning (see <a href="http://semver.org/">here</a>), it is not enforced.
 
-<a name="packages" />
 ## Packages
 
 A *package* is a versioned piece of software, that may have dependencies on other packages. Packages
@@ -98,7 +94,6 @@ Here is an example package definition file (see the [Package Definition Guide](h
       env.PYTHONPATH.append("{root}/python")
       env.PATH.append("{root}/bin")
 
-<a name="package_requests" />
 ## Package Requests
 
 A *package request* is a string with a special syntax which matches a number of possible package
@@ -120,7 +115,6 @@ foo-1+          | foo-1 or greater.                   | foo-1, foo-1.0, foo-1.2.
 foo-1.2+<2      | foo-1.2 or greater, but less than 2 | foo-1.2.0, foo-1.6.4, foo-1.99
 foo==2.0.0      | Only version 2.0.0 exactly          | foo-2.0.0
 
-<a name="dependency_resolving" />
 ## Dependency Resolving
 
 Rez contains a solving algorithm that takes a *request* - a list of package requests - and produces
@@ -157,7 +151,6 @@ packages, that do not cause a conflict.
 Sometimes your request is impossible to fulfill. For example, the request ("foo-1.3", "bah-4") is
 not possible. In this case, the resolve will fail, and rez will inform you of the conflict.
 
-<a name="package_repos" />
 ## Package Repositories
 
 Packages are installed into package repositories. A package repository is a directory on disk, with
@@ -174,7 +167,6 @@ eek) example, here is how the package repository might look:
     /packages/inhouse/eek/2.6
     /packages/inhouse/eek/2.7
 
-    # more detailed example of foo-1.1
     /packages/inhouse/foo/1.1/package.py
                              /python/<PYTHON FILES>
                              /bin/<EXECUTABLES>
@@ -188,7 +180,6 @@ Re only requires that the package's *package.py* file is at the root of the pack
 binaries match what its package commands specified from earlier - "{root}/python" and "{root}/bin"
 will expand to these paths respectively.
 
-<a name="package_search_path" />
 ## Package Search Path
 
 Rez finds packages using a search path in much the same way that python finds python modules using
@@ -215,7 +206,6 @@ You can change the packages search path in several ways. A common way is to set 
 environment variable; see [Configuring Rez](https://github.com/nerdvegas/rez/wiki/Configuring-Rez)
 for more configuration options.
 
-<a name="resolving_env" />
 ## Resolving An Environment
 
 A user can create a resolved environment using the command line tool *rez-env* (also via the API -
@@ -246,7 +236,6 @@ that tells you what actual package versions are present in the newly resolved en
 the '**>**' character in the prompt - this is a visual cue telling you that you have been placed
 into a rez-resolved environment.
 
-<a name="put_all_together" />
 ### Putting It All Together
 
 Let's go through what happens when an environment is resolved, using a new (and slightly more
@@ -282,6 +271,3 @@ MAYA_PLUGIN_PATH, and mplugin then appends to it. Rez will keep package order as
 to the original request, but this order is then trumped by the dependency order just described. In
 this example, both *maya* and *lib* are interpreted before *mplugin*, because *mplugin* depends on
 both of them.
-
-
-
