@@ -17,9 +17,6 @@
     - [uuid](#uuid)
     - [version](#version)
 
-{"gitdown": "contents"}
-{"gitdown": "headingNesting.enabled": false}
-
 <a class="mk-toclify" id="overview"></a>
 ## Overview
 
@@ -38,7 +35,9 @@ definition file. Each entry specifies the data type, and includes a code snippet
 ### authors
 *List of string*
 
+```
 authors = ["jchrist", "sclaus"]
+```
 
 Package authors. Should be in order, starting with the major contributor.
 
