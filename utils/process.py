@@ -310,5 +310,6 @@ if __name__ == '__main__':
         dest = os.path.join(destpath, name)
 
         cont = markdown_toclify(input_file=src,
-                                output_file=dest)
-
+                                #output_file=dest,
+                                github=True)
+        print cont
