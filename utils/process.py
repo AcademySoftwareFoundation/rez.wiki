@@ -282,19 +282,6 @@ def markdown_toclify(input_file, output_file=None, github=False,
     return cont
 
 
-"""
-    cont = markdown_toclify(input_file=args.InputFile,
-                            output_file=args.output,
-                            github=args.github,
-                            back_to_top=args.back_to_top,
-                            nolink=args.nolink,
-                            no_toc_header=args.no_toc_header,
-                            spacer=args.spacer,
-                            placeholder=args.placeholder,
-                            exclude_h=exclude_h)
-"""
-
-
 if __name__ == '__main__':
     path = os.path.dirname(os.path.abspath(__file__))
     destpath = os.path.dirname(path)
@@ -311,4 +298,5 @@ if __name__ == '__main__':
 
         markdown_toclify(input_file=src,
                          output_file=dest,
+                         no_toc_header=True,
                          github=True)

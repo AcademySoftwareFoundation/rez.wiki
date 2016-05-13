@@ -1,4 +1,3 @@
-# Table of Contents
 - [Overview](#overview)
 - [Package Attributes](#package-attributes)
     - [authors](#authors)

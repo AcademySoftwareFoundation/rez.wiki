@@ -1,4 +1,3 @@
-# Table of Contents
 - [What Is Rez?](#what-is-rez)
 - [What Is Rez For?](#what-is-rez-for)
 - [What Problem Does Rez Solve?](#what-problem-does-rez-solve)

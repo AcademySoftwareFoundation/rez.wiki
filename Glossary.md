@@ -1,4 +1,3 @@
-# Table of Contents
             - [context](#context)
             - [local package path](#local-package-path)
             - [package](#package)
