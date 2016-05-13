@@ -1,0 +1,8 @@
+To update this wiki:
+
+* If a page is present under pages/, edit the markdown file in there, NOT the
+  equivalent markdown in the root dir;
+* Otherwise, edit the root dir markdown;
+* When finished editing, run ./utils/process.py. This generates TOCs for all
+  pages and copies them into the root directory.
+* Then run ./utils/update.sh, this does the git add/commit/push to Github.
