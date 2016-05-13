@@ -1,18 +1,9 @@
 [[media/rez_banner_128.png]]
 
-***
-
 - [What Is Rez?](#what-is-rez)
 - [What Is Rez For?](#what-is-rez-for)
 - [What Problem Does Rez Solve?](#what-problem-does-rez-solve)
 
-1. <a href="#what">What Is Rez?</a>
-1. <a href="#purpose">What Is Rez For?</a>
-1. <a href="#problem">What Problem Does Rez Solve?</a>
-
-***
-
-<a name="what" />
 ## What Is Rez?
 
 Rez is a cross-platform software package management API and set of tools. Rez can build and install
@@ -43,7 +34,6 @@ The main tools are:
 To see a listing of all the command line tools that rez provides, see
 [here](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools).
 
-<a name="purpose" />
 ## What Is Rez For?
 
 Rez was primarily designed to quickly construct configured environments from a large number of
@@ -59,7 +49,6 @@ all users can consume them.
 Rez is aimed at companies or individuals who create and manage package versions, and need a way to
 switch between environments that use different versions of these packages.
 
-<a name="problem" />
 ## What Problem Does Rez Solve?
 
 Rez was written primarily to service the visual effects (VFX) industry, but in theory could be used
