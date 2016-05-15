@@ -17,6 +17,14 @@
     - [uuid](#uuid)
     - [variants](#variants)
     - [version](#version)
+- [Automatically Generated Package Attributes](#automatically-generated-package-attributes)
+    - [changelog](#changelog)
+    - [previous_revision](#previous_revision)
+    - [previous_version](#previous_version)
+    - [release_message](#release_message)
+    - [revision](#revision)
+    - [timestamp](#timestamp)
+    - [vcs](#vcs)
 
 ## Overview
 
@@ -218,3 +226,76 @@ but with differing dependencies. See the
 This is the version of the package. See
 [here](https://github.com/nerdvegas/rez/wiki/Basic-Concepts#versions) for further details on valid
 package versions.
+
+## Automatically Generated Package Attributes
+
+The following package attributes are created for you by Rez when your package is released via the
+*rez-release* tool. If you look at the released *package.py* file you will notice that some or all
+of these attributes have been added.
+
+### changelog
+*String*
+
+    changelog = \
+        """
+        commit 22abe31541ceebced8d4e209e3f6c44d8d0bea1c
+        Author: allan johns <nerdvegas at gee mail dot com>
+        Date:   Sun May 15 15:39:10 2016 -0700
+
+            first commit
+        """
+
+Change log containing all commits since the last released package. If the previous release was from
+a different branch, the changelog given will go back to the last common commit ancestor. The syntax
+of this changelog depends on the version control system; the example here is from a *git*-based
+package.
+
+### previous_revision
+*Type varies*
+
+Revision information of the previously released package, if any (see *revision* for code example -
+the code for this attribute is the same).
+
+### previous_version
+*String*
+
+    previous_version = "1.0.1"
+
+The version of the package previously released, if any.
+
+### release_message
+*String*
+
+    release_message = "Fixed the flickering thingo"
+
+The package release message. This is supplied either via the *rez-release* tool's *--message*
+option, or was entered in a text editor on release if rez is configured to do this (see the config
+setting 'TODO_ADD_THIS'). A package may not have a release message.
+
+### revision
+*Type varies*
+
+    revision = \
+        {'branch': 'master',
+         'commit': '22abe31541ceebced8d4e209e3f6c44d8d0bea1c',
+         'fetch_url': 'git@github.com:nerdvegas/dummy.git',
+         'push_url': 'git@github.com:nerdvegas/dummy.git',
+         'tracking_branch': 'origin/master'}
+
+Information about the source control revision containing the source code that was released. The
+data type is determined by the version control system plugin that was used. The example code shown
+here is the revision dict from a *git*-based package.
+
+### timestamp
+*Integer*
+
+    timestamp = 1463350552
+
+Epoch time at which the package was released.
+
+### vcs
+*String*
+
+    vcs = "git"
+
+Name of the version control system this package is using.

@@ -1,6 +1,11 @@
 ## Overview
 
-Rez manages packages. You request a list of packages from rez, and it resolves this request, if possible. If the resolution is not possible, the system supplies you with the relevant information to determine why this is so. You typically want to resolve a list of packages because you want to create an environment in which you can use them in combination, without conflicts occurring. A conflict occurs when there is a request for two or more different versions of the same package - a version clash.
+Rez manages packages. You request a list of packages from rez, and it resolves this request, if
+possible. If the resolution is not possible, the system supplies you with the relevant information
+to determine why this is so. You typically want to resolve a list of packages because you want to
+create an environment in which you can use them in combination, without conflicts occurring. A
+conflict occurs when there is a request for two or more different versions of the same package - a
+version clash.
 
 Rez lets you describe the environment you want in a natural way. For example, you can say:
 “I want an environment with...”
@@ -12,11 +17,15 @@ Rez lets you describe the environment you want in a natural way. For example, yo
 * “...the latest houdini which works with boost-1.37.0”
 * “...PyQt-2.2 or greater, but less than PyQt-4.5.3”
 
-In many examples in this documentation we will use the *rez-env* command line tool. This tool takes a list of package requests and creates the resulting configured environment. It places you in a subshell - simply exit the shell to return to a non-configured environment.
+In many examples in this documentation we will use the *rez-env* command line tool. This tool takes
+a list of package requests and creates the resulting configured environment. It places you in a
+subshell - simply exit the shell to return to a non-configured environment.
 
 ## Versions
 
-Rez version numbers are alphanumeric - they support any combination of numbers, letters and underscores. A version number is a set of *tokens*, separated by either dot or dash. For example, here is a list of valid package version numbers:
+Rez version numbers are alphanumeric - they support any combination of numbers, letters and
+underscores. A version number is a set of *tokens*, separated by either dot or dash. For example,
+here is a list of valid package version numbers:
 
 * 1
 * 1.0.0
@@ -24,13 +33,17 @@ Rez version numbers are alphanumeric - they support any combination of numbers, 
 * 4.rc1
 * 10a-5
 
-Version number tokens follow a strict ordering schema and are case sensitive. Underscore is the smallest character, followed by letters (a-z and A-Z), followed by numbers. The ordering rules are like so:
+Version number tokens follow a strict ordering schema and are case sensitive. Underscore is the
+smallest character, followed by letters (a-z and A-Z), followed by numbers. The ordering rules are
+like so:
 
 * Underscore before everything else;
 * Letters alphabetical, and before numbers;
 * Lowercase letters before uppercase;
 * Zero-padded numbers before equivalent non-padded (or less padded) number ('01' is < '1');
-* If a token contains a combination of numbers and letters, it is internally split into groups containing only numbers or only letters, and the resulting list is compared using the same rules as above.
+* If a token contains a combination of numbers and letters, it is internally split into groups
+containing only numbers or only letters, and the resulting list is compared using the same rules
+as above.
 
 The following table shows some example version token comparisons:
 
@@ -50,9 +63,15 @@ alpha         | bob
 3             | 3a
 beta3         | 3beta
 
-Versions are compared by their token lists. The token delimiter (usually dot, but can also be dash) is ignored for comparison purposes - thus the versions '1.0.0' and '1-0.0' are equivalent. If two versions share the same token list prefix, the longer version is greater - thus '1.0.0' is a higher version than '1.0'.
+Versions are compared by their token lists. The token delimiter (usually dot, but can also be dash)
+is ignored for comparison purposes - thus the versions '1.0.0' and '1-0.0' are equivalent. If two
+versions share the same token list prefix, the longer version is greater - thus '1.0.0' is a higher
+version than '1.0'.
 
-Note that no special importance is given to specific characters or letters in Rez version numbers - the terms 'alpha' and 'beta' for example have no special meaning. Similarly, the number of tokens in a version number doesn't matter, you can have as many as you like. While you are encouraged to use semantic versioning (see <a href="http://semver.org/">here</a>), it is not enforced.
+Note that no special importance is given to specific characters or letters in Rez version numbers -
+the terms 'alpha' and 'beta' for example have no special meaning. Similarly, the number of tokens in
+a version number doesn't matter, you can have as many as you like. While you are encouraged to use
+semantic versioning (see <a href="http://semver.org/">here</a>), it is not enforced.
 
 ## Packages
 
@@ -62,7 +81,9 @@ describes everything we need to know about the package in order to use it. Rez m
 package, whether it be a python package, compiled package, or simply build code or configuration
 data.
 
-Here is an example package definition file (see the [Package Definition Guide](https://github.com/nerdvegas/rez/wiki/Package-Definition-Guide) for further details of each attribute):
+Here is an example package definition file (see the
+[Package Definition Guide](https://github.com/nerdvegas/rez/wiki/Package-Definition-Guide) for
+further details of each attribute):
 
     name = "foo"
 
@@ -95,8 +116,8 @@ A *package request* is a string with a special syntax which matches a number of 
 versions. You use package requests in the requires section of a package definition file, and also
 when creating your own configured environment directly using tools such as *rez-env*.
 
-For example, here is a request (using the *rez-env* tool) to create an environment containing *python*
-version 2.6 or greater, and *my_py_utils* version 5.4 or greater, but less than 6:
+For example, here is a request (using the *rez-env* tool) to create an environment containing
+*python* version 2.6 or greater, and *my_py_utils* version 5.4 or greater, but less than 6:
 
     ]$ rez-env 'python-2.6+' 'my_py_utils-5.4+<6'
 
@@ -167,12 +188,15 @@ eek) example, here is how the package repository might look:
                              /python/<PYTHON FILES>
                              /bin/<EXECUTABLES>
 
-Here we have a package repository under the directory /packages/inhouse. The actual package content (files,
-executables etc) is installed into each leaf-node version directory, as shown for foo-1.1. The
-package definition file, in this case 'package.py', is always stored at the root of the package -
+Here we have a package repository under the directory /packages/inhouse. The actual package content
+(files, executables etc) is installed into each leaf-node version directory, as shown for foo-1.1.
+The package definition file, in this case 'package.py', is always stored at the root of the package -
 right under the version directory for that package.
 
-Re only requires that the package's *package.py* file is at the root of the package installation. The layout of the rest of the package - for example, the *python* and *bin* directories - is completely up to the package's own build to determine. You should expect to see a package's *commands* section match up with its installation though. For example, notice how the path for foo's python files and
+Re only requires that the package's *package.py* file is at the root of the package installation. The
+layout of the rest of the package - for example, the *python* and *bin* directories - is completely
+up to the package's own build to determine. You should expect to see a package's *commands* section
+match up with its installation though. For example, notice how the path for foo's python files and
 binaries match what its package commands specified from earlier - "{root}/python" and "{root}/bin"
 will expand to these paths respectively.
 
