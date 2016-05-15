@@ -49,6 +49,15 @@ In this example, the 'foo' package is appending a path to $PYTHONPATH, and appen
 The special string "{root}" will expand out to the install location of the package. This is a fairly
 typical example.
 
+### config
+
+    with scope("config"):
+        release_packages_path = "/software/packages/apps"
+
+Packages are able to override rez configuration settings. This is useful in some cases; for example,
+we may want a package to release to a different directory than the default (as this example shows).
+See [here](https://github.com/nerdvegas/rez/wiki/Configuring-Rez) for more details.
+
 ### description
 *String*
 
@@ -57,12 +66,13 @@ typical example.
 This is a general description of the package. It should not mention details about a particular
 version of the package, just about the package in general.
 
-### name
-*String*
+### has_plugins
+*Boolean*
 
-    name = "maya_utils"
+    has_plugins = True
 
-This is the name of the package. Alphanumerics and underscores are allowed. Name is case sensitive.
+Indicates that the package is an application that may have plugins. These plugins are often made
+available as rez packages also.
 
 ### help
 *String*
@@ -71,6 +81,20 @@ This is the name of the package. Alphanumerics and underscores are allowed. Name
 
 URL for package webpage, or, if a string containing spaces, a command to run. You can show the help
 for a package using the *rez-help* command line tool.
+
+### name
+*String*
+
+    name = "maya_utils"
+
+This is the name of the package. Alphanumerics and underscores are allowed. Name is case sensitive.
+
+### plugin_for
+*String*
+
+    plugin_for = "maya"
+
+Provided if this package is a plugin of another package. For example, this might be a maya plugin.
 
 ### post_commands
 *Function*
@@ -154,7 +178,7 @@ like so:
     ]$ python -c 'import uuid; print uuid.uuid4().hex'
 
 ### variants
-*List*
+*List of list of string*
 
     variants = [
         ["maya-2015.3"],
