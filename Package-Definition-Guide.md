@@ -12,6 +12,7 @@
     - [requires](#requires)
     - [tools](#tools)
     - [uuid](#uuid)
+    - [variants](#variants)
     - [version](#version)
 
 ## Overview
@@ -41,7 +42,8 @@ Package authors. Should be in order, starting with the major contributor.
         "doxygen"
     ]
 
-This is the same as *requires*, except that these dependencies are only included during a build.
+This is the same as *requires*, except that these dependencies are only included during a build
+(typically invoked using the *rez-build* tool).
 
 ### commands
 *Function*
@@ -167,6 +169,19 @@ string doesn't actually matter, but you'd typically use a true UUID, and you can
 like so:
 
     ]$ python -c 'import uuid; print uuid.uuid4().hex'
+
+### variants
+*List*
+
+    variants = [
+        ["maya-2015.3"],
+        ["maya-2016.1"],
+        ["maya-2016.7"]
+    ]
+
+A package can contain *variants* - think of them as different flavors of the same package version,
+but with differing dependencies. See the
+[variants chapter](https://github.com/nerdvegas/rez/wiki/Variants) for further details.
 
 ### version
 *String*
