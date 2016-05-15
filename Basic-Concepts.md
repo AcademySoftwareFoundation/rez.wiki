@@ -93,6 +93,12 @@ Here is an example package definition file (see the [Package Definition Guide](h
       env.PYTHONPATH.append("{root}/python")
       env.PATH.append("{root}/bin")
 
+Of particular note is the *commands* section of the package definition. This function determines
+what the package does in order to configure the enviroment using it. This is a typical example,
+where a package adds its source path to PYTHONPATH, and its tools to PATH. See
+[here](https://github.com/nerdvegas/rez/wiki/Package-Commands) for details on what can be done with
+the *commands* section.
+
 ## Package Requests
 
 A *package request* is a string with a special syntax which matches a number of possible package
