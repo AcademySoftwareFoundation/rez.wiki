@@ -305,7 +305,7 @@ def convert_rezconfig_src_to_md(txt):
 
         start_defn = i
         end_defn = i
-        while lines[end_defn] and not lines[end_defn].startswith('#'):
+        while lines[end_defn].strip() and not lines[end_defn].startswith('#'):
             end_defn += 1
 
         defn_lines = lines[start_defn:end_defn]

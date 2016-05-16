@@ -45,6 +45,7 @@ prevents unconfigured software from being used within the resolved environment.
 For example, if PYTHONPATH were to be appended to and not overwritten, then
 python modules from the parent environment would be (incorrectly) accessible
 within the Rez environment.
+
 "Parent variables" override this behaviour - they are appended/prepended to,
 rather than being overwritten. If you set "all_parent_variables" to true, then
 all variables are considered parent variables, and the value of "parent_variables"
@@ -436,6 +437,7 @@ prevents unconfigured software from being used within the resolved environment.
 For example, if PYTHONPATH were to be appended to and not overwritten, then
 python modules from the parent environment would be (incorrectly) accessible
 within the Rez environment.
+
 "Parent variables" override this behaviour - they are appended/prepended to,
 rather than being overwritten. If you set "all_parent_variables" to true, then
 all variables are considered parent variables, and the value of "parent_variables"
