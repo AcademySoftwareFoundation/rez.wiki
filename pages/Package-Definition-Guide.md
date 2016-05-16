@@ -270,4 +270,4 @@ Epoch time at which the package was released.
 
     vcs = "git"
 
-Name of the version control system this package is using.
+Name of the version control system this package was released from.

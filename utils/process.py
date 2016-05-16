@@ -1,19 +1,14 @@
 #!/usr/bin/env python
-
-#
-# Ripped from:
-# https://github.com/rasbt/markdown-toclify
-#
-
 import re
 import os
 import os.path
 
 
-__version__ = '1.7.1'
+################################################################################
+# https://github.com/rasbt/markdown-toclify
+################################################################################
 
 VALIDS = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-&'
-
 
 def read_lines(in_file):
     """Returns a list of lines from a input markdown file."""
@@ -281,6 +276,10 @@ def markdown_toclify(input_file, output_file=None, github=False,
         output_markdown(cont, output_file)
     return cont
 
+
+################################################################################
+# Main
+################################################################################
 
 if __name__ == '__main__':
     path = os.path.dirname(os.path.abspath(__file__))
