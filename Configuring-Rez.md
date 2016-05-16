@@ -631,6 +631,7 @@ of unlimited size. The size refers to the number of entries, not byte count.
 If True, Rez will continue to generate the given CMake variables at build and
 release time, even though their use has been deprecated in Rez-2.  The
 variables in question, and their Rez-2 equivalent (if any) are:
+
 REZ-1   | REZ-2
 --------|---------------
 CENTRAL | REZ_BUILD_TYPE
@@ -642,6 +643,7 @@ CENTRAL | REZ_BUILD_TYPE
 If True, Rez will continue to generate the given environment variables in
 resolved environments, even though their use has been deprecated in Rez-2.
 The variables in question, and their Rez-2 equivalent (if any) are:
+
 REZ-1              | REZ-2
 -------------------|-----------------
 REZ_REQUEST        | REZ_USED_REQUEST
