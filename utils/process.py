@@ -283,7 +283,64 @@ def markdown_toclify(input_file, output_file=None, github=False,
 ################################################################################
 
 def convert_rezconfig_src_to_md(txt):
-    return "DUUUUUUUUDE"
+    lines = txt.split('\n')
+
+    start = None
+    end = None
+    for i, line in enumerate(lines):
+        if "__DOC_START__" in line:
+            start = i
+        elif "__DOC_END__" in line:
+            end = i
+
+    lines = lines[start:end + 1]
+    assign_regex = re.compile("^([a-z_]+) =")
+    settings = {}
+
+    # parse out settings and their comment
+    for i, line in enumerate(lines):
+        m = assign_regex.match(line)
+        if not m:
+            continue
+
+        start_defn = i
+        end_defn = i
+        while lines[end_defn] and not lines[end_defn].startswith('#'):
+            end_defn += 1
+
+        defn_lines = lines[start_defn:end_defn]
+        defn_lines = [("    " + x) for x in defn_lines]  # turn into code block
+        defn = '\n'.join(defn_lines)
+
+        end_comment = i
+        while not lines[end_comment].startswith('#'):
+            end_comment -= 1
+
+        start_comment = end_comment
+        while lines[start_comment].startswith('#'):
+            start_comment -= 1
+        start_comment += 1
+
+        comments = lines[start_comment:end_comment + 1]
+        comments = [x[2:] for x in comments]  # drop leading '# '
+        comment = '\n'.join(comments)
+
+        varname = m.groups()[0]
+        settings[varname] = (defn, comment)
+
+    # generate md text
+    md = []
+
+    for varname, (defn, comment) in sorted(settings.items()):
+        md.append("### %s" % varname)
+        md.append("")
+        md.append(defn)
+        md.append("")
+        md.append(comment)
+        md.append("")
+
+    md = '\n'.join(md)
+    return md
 
 
 ################################################################################
