@@ -20,3 +20,20 @@ Settings are determined in the following way:
 It is fairly typical to provide your site-specific rez settings in a file that the environment
 variable *REZ_CONFIG_FILE* is then set to for all your users. Note that you do not need to provide
 a copy of all settings in this file - just provide those that are changed from the defaults.
+
+You can use the *rez-config* command line tool to see what the current configured settings are.
+Called with no arguments, it prints all settings; if you specify an argument, it prints out just
+that setting:
+
+	]$ rez-config packages_path
+	- /home/sclaus/packages
+	- /home/sclaus/.rez/packages/int
+	- /home/sclaus/.rez/packages/ext
+
+## Configuration Settings
+
+Following is an alphabetical list of rez settings. Note that this has been generated automatically
+from the *rezconfig.py* file in the rez source, so you can also refer to that file for the same
+information.
+
+__REZCONFIG_MD__
