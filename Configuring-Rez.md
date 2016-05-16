@@ -24,10 +24,12 @@
     - [debug_resources](#debug_resources)
     - [default_shell](#default_shell)
     - [difftool](#difftool)
+    - [disable_rez_1_compatibility](#disable_rez_1_compatibility)
     - [documentation_url](#documentation_url)
     - [dot_image_format](#dot_image_format)
     - [editor](#editor)
     - [env_var_separators](#env_var_separators)
+    - [error_commands2](#error_commands2)
     - [error_nonstring_version](#error_nonstring_version)
     - [error_old_commands](#error_old_commands)
     - [error_package_name_mismatch](#error_package_name_mismatch)
@@ -55,6 +57,8 @@
     - [resetting_variables](#resetting_variables)
     - [resolve_caching](#resolve_caching)
     - [resource_caching_maxsize](#resource_caching_maxsize)
+    - [rez_1_cmake_variables](#rez_1_cmake_variables)
+    - [rez_1_environment_variables](#rez_1_environment_variables)
     - [rez_tools_visibility](#rez_tools_visibility)
     - [rxt_as_yaml](#rxt_as_yaml)
     - [set_prompt](#set_prompt)
@@ -65,6 +69,7 @@
     - [tmpdir](#tmpdir)
     - [variant_select_mode](#variant_select_mode)
     - [warn_all](#warn_all)
+    - [warn_commands2](#warn_commands2)
     - [warn_none](#warn_none)
     - [warn_nonstring_version](#warn_nonstring_version)
     - [warn_old_commands](#warn_old_commands)
@@ -297,6 +302,19 @@ current shell is used (for eg, "bash").
 The viewer used to view file diffs. On osx, set this to "open -a <your-app>"
 if you want to use a specific app.
 
+### disable_rez_1_compatibility
+
+    disable_rez_1_compatibility = False
+
+If True, override all compatibility-related settings so that Rez-1 support is
+deprecated. This means that:
+* All warn/error settings in this section of the config will be set to
+  warn=False, error=True;
+* rez_1_environment_variables will be set to False.
+* rez_1_cmake_variables will be set to False.
+You should aim to do this - it will mean your packages are more strictly
+validated, and you can more easily use future versions of Rez.
+
 ### documentation_url
 
     documentation_url = " http://nerdvegas.github.io/rez/"
@@ -327,6 +345,18 @@ This setting can be used to override the separator used for environment
 variables that represent a list of items. By default, the value of os.pathsep
 will be used, unless the environment variable is list here, in which case the
 configured separator will be used.
+
+### error_commands2
+
+    error_commands2 = False
+
+Warn or disallow an extra commands entry called "commands2". This is provided
+as a temporary measure for porting packages to rez-based commands without
+breaking compatibility with Rez-1. If "commands2" is present, it is used
+instead of "commands". Unlike "commands", "commands2" only allows new rex-
+style commands. Once you have fully deprecated Rez-1, you should stop using
+"commands2".
+TODO DEPRECATE
 
 ### error_nonstring_version
 
@@ -483,13 +513,15 @@ exclude all packages after a certain date, except for foo.
 
 Following are examples of all the possible rules:
 
-* glob(*.beta)          Matches packages matching the glob pattern.
-* regex(.*-\\.beta)     Matches packages matching re-style regex.
-* requirement(foo-5+)   Matches packages within the given requirement.
-* before(1429830188)    Matches packages released before the given date.
-* after(1429830188)     Matches packages released after the given date.
-* *.beta                Same as glob(*.beta)
-* foo-5+                Same as range(foo-5+)
+example             | description
+--------------------|----------------------------------------------------
+glob(*.beta)        | Matches packages matching the glob pattern.
+regex(.*-\\.beta)   | Matches packages matching re-style regex.
+requirement(foo-5+) | Matches packages within the given requirement.
+before(1429830188)  | Matches packages released before the given date.
+after(1429830188)   | Matches packages released after the given date.
+*.beta              | Same as glob(*.beta)
+foo-5+              | Same as range(foo-5+)
 
 ### packages_path
 
@@ -592,6 +624,34 @@ The size of the local (in-process) resource cache. Resources include package
 families, packages and variants. A value of 0 disables caching; -1 sets a cache
 of unlimited size. The size refers to the number of entries, not byte count.
 
+### rez_1_cmake_variables
+
+    rez_1_cmake_variables = True
+
+If True, Rez will continue to generate the given CMake variables at build and
+release time, even though their use has been deprecated in Rez-2.  The
+variables in question, and their Rez-2 equivalent (if any) are:
+  REZ-1               REZ-2
+  -----               -----
+  CENTRAL             REZ_BUILD_TYPE
+
+### rez_1_environment_variables
+
+    rez_1_environment_variables = True
+
+If True, Rez will continue to generate the given environment variables in
+resolved environments, even though their use has been deprecated in Rez-2.
+The variables in question, and their Rez-2 equivalent (if any) are:
+  REZ-1               REZ-2
+  -----               -----
+  REZ_REQUEST         REZ_USED_REQUEST
+  REZ_RESOLVE         REZ_USED_RESOLVE
+  REZ_VERSION         REZ_USED_VERSION
+  REZ_PATH            REZ_USED
+  REZ_RESOLVE_MODE    not set
+  REZ_RAW_REQUEST     not set
+  REZ_IN_REZ_RELEASE  not set
+
 ### rez_tools_visibility
 
     rez_tools_visibility = "append"
@@ -681,6 +741,19 @@ during a solve. Valid options are:
     warn_all = False
 
 Turn on all warnings
+
+### warn_commands2
+
+    warn_commands2 = False
+    error_commands2 = False
+
+Warn or disallow an extra commands entry called "commands2". This is provided
+as a temporary measure for porting packages to rez-based commands without
+breaking compatibility with Rez-1. If "commands2" is present, it is used
+instead of "commands". Unlike "commands", "commands2" only allows new rex-
+style commands. Once you have fully deprecated Rez-1, you should stop using
+"commands2".
+TODO DEPRECATE
 
 ### warn_none
 

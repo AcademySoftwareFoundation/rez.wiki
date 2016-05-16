@@ -294,7 +294,7 @@ def convert_rezconfig_src_to_md(txt):
             end = i
 
     lines = lines[start:end + 1]
-    assign_regex = re.compile("^([a-z_]+) =")
+    assign_regex = re.compile("^([a-z0-9_]+) =")
     settings = {}
 
     # parse out settings and their comment
