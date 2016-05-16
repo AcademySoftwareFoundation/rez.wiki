@@ -36,4 +36,4 @@ Following is an alphabetical list of rez settings. Note that this has been gener
 from the *rezconfig.py* file in the rez source, so you can also refer to that file for the same
 information.
 
-__REZCONFIG_MD__
+DUUUUUUUUDE

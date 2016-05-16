@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 import re
 import os
+import sys
 import os.path
 
 
@@ -278,22 +279,57 @@ def markdown_toclify(input_file, output_file=None, github=False,
 
 
 ################################################################################
+# convert_rezconfig_src_to_md
+################################################################################
+
+def convert_rezconfig_src_to_md(txt):
+    return "DUUUUUUUUDE"
+
+
+################################################################################
 # Main
 ################################################################################
 
 if __name__ == '__main__':
     path = os.path.dirname(os.path.abspath(__file__))
-    destpath = os.path.dirname(path)
-    srcpath = os.path.join(destpath, "pages")
+    rootpath = os.path.dirname(path)
+    pagespath = os.path.join(rootpath, "pages")
 
-    for name in os.listdir(srcpath):
+    srcpath = os.getenv("REZ_SOURCE_DIR")
+    if not srcpath:
+        print >> sys.stderr, \
+            "Must provide REZ_SOURCE_DIR which points at root of rez source clone"
+        sys.exit(1)
+
+    # generate markdown from rezconfig.py, add to _Configuring-Rez.md and write
+    # out to Configuring-Rez.md
+    #
+    filepath = os.path.join(srcpath, "src", "rez", "rezconfig.py")
+    with open(filepath) as f:
+        txt = f.read()
+
+    md = convert_rezconfig_src_to_md(txt)
+
+    filepath = os.path.join(pagespath, "_Configuring-Rez.md")
+    with open(filepath) as f:
+        txt = f.read()
+
+    txt = txt.replace("__REZCONFIG_MD__", md)
+
+    filepath = os.path.join(pagespath, "Configuring-Rez.md")
+    with open(filepath, 'w') as f:
+        f.write(txt)
+
+    # process each md file, this adds TOC and copies to the root dir.
+    #
+    for name in os.listdir(pagespath):
         if not name.endswith(".md"):
             continue
 
         print "Processing %s..." % name
 
-        src = os.path.join(srcpath, name)
-        dest = os.path.join(destpath, name)
+        src = os.path.join(pagespath, name)
+        dest = os.path.join(rootpath, name)
 
         markdown_toclify(input_file=src,
                          output_file=dest,
