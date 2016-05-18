@@ -129,7 +129,8 @@ Consider this commands example:
 
 This is a typical example, where a package adds its source path to PYTHONPATH, and its tools to
 PATH. See [here](https://github.com/nerdvegas/rez/wiki/Package-Commands) for details on what can
-be done within the *commands* section.
+be done within the *commands* section, as well as details on what order package commands are
+executed in.
 
 ## Package Requests
 
