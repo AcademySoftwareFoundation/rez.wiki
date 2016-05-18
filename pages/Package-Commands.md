@@ -95,6 +95,9 @@ version (such as major version number and so on), as this code snippet demonstra
 
     env.FOO_MAJOR = this.version.major  # or, this.version[0]
 
+The available token references are *this.version.major*, *this.version.minor* and
+*this.version.patch*, but you can also use a standard list index to reference any version token.
+
 ## Order Of Command Execution
 
 TODO
