@@ -148,8 +148,7 @@ and for all variables, by setting "all_resetting_variables" to true.
 
     bind_module_path = []
 
-Search path for bind modules. The *rez-bind* tool uses these modules to create
-rez packages that reference existing software already installed on the system.
+Search path for bind modules
 
 ### browser
 
@@ -182,17 +181,13 @@ during builds.
 
     cache_listdir = True
 
-Cache directory traversals to memcached, if enabled. Updated directory entries
-will still be read correctly (ie, the cache invalidates when the filesystem
-changes).
+Cache directory traversals
 
 ### cache_package_files
 
     cache_package_files = True
 
-Cache package file reads to memcached, if enabled. Updated package files will
-still be read correctly (ie, the cache invalidates when the filesystem
-changes).
+Cache package file reads
 
 ### catch_rex_errors
 
@@ -561,7 +556,7 @@ incorrect behaviour within a resolved environment.
 
     plugin_path = []
 
-Search path for rez plugins.
+Search path for plugins
 
 ### prefix_prompt
 
@@ -619,9 +614,7 @@ and for all variables, by setting "all_resetting_variables" to true.
 
     resolve_caching = True
 
-Cache resolves to memcached, if enabled. Note that these cache entries will be
-correctly invalidated if, for example, a newer package version is released that
-would change the result of an existing resolve.
+Use available caching mechanisms to speed up resolves when applicable.
 
 ### resource_caching_maxsize
 
