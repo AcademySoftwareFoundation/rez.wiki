@@ -43,15 +43,14 @@ The *env* object also provides the following functions:
 #### env.append
 
 Appends a value to an environment variable. By default this will use the *os.pathsep* delimiter
-between list items, but this can be overridden using the config setting *env_var_separators*.
-
-
+between list items, but this can be overridden using the config setting *env_var_separators*. See
+[here](#variable-prepending-and-appending) for further information on the behavior of this function.
 
 ## Order Of Command Execution
 
 TODO
 
-## Variable Prepending and Appending Behavior
+## Variable Prepending and Appending
 
 TODO
 
