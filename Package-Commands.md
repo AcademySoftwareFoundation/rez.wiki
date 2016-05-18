@@ -1,7 +1,14 @@
 - [Overview](#overview)
 - [Objects](#objects)
+    - [building](#building)
     - [env](#env)
         - [env.append](#envappend)
+        - [env.prepend](#envprepend)
+    - [root](#root)
+    - [this](#this)
+        - [this.name](#thisname)
+        - [this.root](#thisroot)
+        - [this.version](#thisversion)
 - [Order Of Command Execution](#order-of-command-execution)
 - [Variable Prepending and Appending](#variable-prepending-and-appending)
 - [String Expansion](#string-expansion)
@@ -34,6 +41,16 @@ environment.
 
 Following is a list of the objects and functions available.
 
+### building
+*Boolean*
+
+    if building:
+        env.FOO_INCLUDE_PATH = "{root}/include"
+
+This boolean variable is *True* if a build is occurring (typically done via the *rez-build* tool),
+and *False* otherwise. Typically a package will use this variable to set environment variables that
+are only useful during a build - C++ header include paths are a good example.
+
 ### env
 *Dict-like object*
 
@@ -49,10 +66,49 @@ it will be visible only via *env*, not *os*.
 The *env* object also provides the following functions:
 
 #### env.append
+*Function*
 
 Appends a value to an environment variable. By default this will use the *os.pathsep* delimiter
 between list items, but this can be overridden using the config setting *env_var_separators*. See
 [here](#variable-prepending-and-appending) for further information on the behavior of this function.
+
+#### env.prepend
+*Function*
+
+like *env.append*, but prepends the environment variable instead.
+
+### root
+*String*
+
+This variable is equivalent to *this.root*.
+
+### this
+*Package object*
+
+    import os.path
+    env.PATH.append(os.path.join(this.root, "bin"))
+
+The *this* object represents the current package. The following attributes are most commonly used
+in a *commands* section:
+
+#### this.name
+*String*
+
+The name of the package, eg 'houdini'.
+
+#### this.root
+*String*
+
+The installation directory of the package. If the package contains variants, this path will include
+the variant subpath. This is the directory that contains the installed package payload.
+
+#### this.version
+*Version object*
+
+The package version. It can be used as a string, however you can also access specific tokens in the
+version (such as major version number and so on), as this code snippet demonstrates:
+
+    env.FOO_MAJOR = this.version.major  # or, this.version[0]
 
 ## Order Of Command Execution
 
