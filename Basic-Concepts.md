@@ -1,6 +1,7 @@
 - [Overview](#overview)
 - [Versions](#versions)
 - [Packages](#packages)
+- [Package Commands](#package-commands)
 - [Package Requests](#package-requests)
 - [Dependency Resolving](#dependency-resolving)
 - [Package Repositories](#package-repositories)
@@ -114,11 +115,21 @@ further details of each attribute):
       env.PYTHONPATH.append("{root}/python")
       env.PATH.append("{root}/bin")
 
-Of particular note is the *commands* section of the package definition. This function determines
-what the package does in order to configure the enviroment using it. This is a typical example,
-where a package adds its source path to PYTHONPATH, and its tools to PATH. See
-[here](https://github.com/nerdvegas/rez/wiki/Package-Commands) for details on what can be done with
-the *commands* section.
+## Package Commands
+
+The *commands* section of the package definition determines how the environment is configured in
+order to use it. It is a python function, but note that if any imports are used, they must appear
+within the body of this function.
+
+Consider this commands example:
+
+    def commands():
+      env.PYTHONPATH.append("{root}/python")
+      env.PATH.append("{root}/bin")
+
+This is a typical example, where a package adds its source path to PYTHONPATH, and its tools to
+PATH. See [here](https://github.com/nerdvegas/rez/wiki/Package-Commands) for details on what can
+be done within the *commands* section.
 
 ## Package Requests
 
