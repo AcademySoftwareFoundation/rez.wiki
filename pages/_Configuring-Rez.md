@@ -30,6 +30,14 @@ that setting:
 	- /home/sclaus/.rez/packages/int
 	- /home/sclaus/.rez/packages/ext
 
+Here is an example showing how to override settings using your own configuration file:
+
+    ]$ echo 'packages_path = ["~/packages", "/packages"]' > myrezconfig.py
+    ]$ export REZ_CONFIG_FILE=${PWD}/myrezconfig.py
+    ]$ rez-config packages_path
+    - /home/sclaus/packages
+    - /packages
+
 ## Configuration Settings
 
 Following is an alphabetical list of rez settings. Note that this has been generated automatically
