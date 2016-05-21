@@ -61,13 +61,10 @@ Following is a list of the objects and functions available.
 
 Create a command alias.
 
-> Note: In *bash*, aliases are implemented as bash functions.
-
-<table bgcolor="#FFFFAA">
-<tr><td>
+<table><tr><td>
 [[media/icons/info.png]]
-</tr></td>
-</table>
+In *bash*, aliases are implemented as bash functions.
+</tr></td></table>
 
 
 ### base
