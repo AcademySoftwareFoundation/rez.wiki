@@ -63,7 +63,7 @@ Create a command alias.
 
 > Note: In *bash*, aliases are implemented as bash functions.
 
-<table>
+<table bgcolor="#FFFFAA">
 <tr><td>
 This is a test
 </tr></td>
