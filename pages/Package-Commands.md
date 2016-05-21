@@ -38,7 +38,7 @@ Create a command alias.
 
 <table bgcolor="#FFFFAA">
 <tr><td>
-This is a test
+[[media/icons/info.png]]
 </tr></td>
 </table>
 
