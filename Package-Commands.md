@@ -10,8 +10,11 @@
     - [error](#error)
     - [getenv](#getenv)
     - [info](#info)
+    - [request](#request)
+    - [resolve](#resolve)
     - [root](#root)
     - [setenv](#setenv)
+    - [source](#source)
     - [this](#this)
         - [this.base](#thisbase)
         - [this.name](#thisname)
@@ -147,10 +150,38 @@ Gets the value of an environment variable, or returns None if the environment va
 
 Prints to standard out.
 
+### request
+*Dict-like object*
+
+    if "maya" in request:
+        info("maya was asked for!")
+
+A dict representing the list of package requests. Each item is a request string keyed by the
+package name. For example, consider the package request:
+
+    ]$ rez-env maya-2015 maya_utils-1.2+<2 !corelib-1.4.4
+
+This request would yield the following *request* object:
+
+    {
+        "maya": "maya-2015",
+        "maya_utils": "maya_utils-1.2+<2",
+        "corelib": "!corelib-1.4.4"
+    }
+
+Note that if multiple requests are present that refer to the same package, the request is combined
+ahead of time. In other words, if requests *foo-4+* and *foo-<6* were both present, the single
+request *foo-4+<6* would be present in the *request* object.
+
+### resolve
+*Dict-like object*
+
+
+
 ### root
 *String*
 
-See *this.root*.
+See [here](#thisroot).
 
 ### setenv
 *Function*
@@ -158,6 +189,16 @@ See *this.root*.
     setenv("FOO_PLUGIN_PATH", "{root}/plugins")
 
 This function is equivalent to setting a variable via the *env* object (eg, "env.FOO = 'BAH'").
+
+### source
+*Function*
+
+    source("{root}/scripts/init.sh")
+
+Source a shell script. Note that, similarly to *commands*, this function cannot return a value, and
+any sife effects that the script sourcing has is not visible to any packages. For example, if the
+*init.sh* script above contained *"export FOO=BAH"*, a subsequent test for this variable on the
+*env* object would yield nothing.
 
 ### this
 *Package object*
