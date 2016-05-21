@@ -34,12 +34,7 @@ Following is a list of the objects and functions available.
 
 Create a command alias.
 
------------------------ ------------------------------------
-Testing Header Thing\ Table multiline text bla bla bla bla
-                        bla bla bla bla bla bla bla ... the
-                        blank line below is important
-
-----------------------------------------------------------------
+> Note: In *bash*, aliases are implemented as bash functions.
 
 ### base
 *String*
