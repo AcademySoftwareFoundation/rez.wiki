@@ -150,7 +150,12 @@ request *foo-4+<6* would be present in the *request* object.
 ### resolve
 *Dict-like object*
 
+    if "maya" in resolve:
+        info("Maya version is %s", resolve.maya.version)  # or resolve["maya"].version
 
+A dict representing the list of packages in the resolved environment. Each item is a
+[Package](https://github.com/nerdvegas/rez/wiki/Package-Definition-Guide) object, keyed by the
+package name.
 
 ### root
 *String*
