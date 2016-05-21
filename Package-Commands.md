@@ -63,8 +63,11 @@ Create a command alias.
 
 > Note: In *bash*, aliases are implemented as bash functions.
 
-| ------------- |
-| this is a tst |
+<table>
+<tr><td>
+This is a test
+</tr></td>
+</table>
 
 
 ### base
