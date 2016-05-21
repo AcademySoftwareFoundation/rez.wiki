@@ -36,6 +36,10 @@ Create a command alias.
 
 > Note: In *bash*, aliases are implemented as bash functions.
 
+| ------------- |
+| this is a tst |
+
+
 ### base
 *String*
 
