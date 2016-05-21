@@ -1,5 +1,6 @@
 - [Overview](#overview)
 - [Objects](#objects)
+    - [base](#base)
     - [building](#building)
     - [command](#command)
     - [defined](#defined)
@@ -12,6 +13,7 @@
     - [root](#root)
     - [setenv](#setenv)
     - [this](#this)
+        - [this.base](#thisbase)
         - [this.name](#thisname)
         - [this.root](#thisroot)
         - [this.version](#thisversion)
@@ -47,6 +49,11 @@ environment. The API that provides these objects and functions is called *rex* (
 language). It is an API for performing shell operations in a shell-agnostic way.
 
 Following is a list of the objects and functions available.
+
+### base
+*String*
+
+See *this.base*.
 
 ### building
 *Boolean*
@@ -143,7 +150,7 @@ Prints to standard out.
 ### root
 *String*
 
-This variable is equivalent to *this.root*.
+See *this.root*.
 
 ### setenv
 *Function*
@@ -159,7 +166,16 @@ This function is equivalent to setting a variable via the *env* object (eg, "env
     env.PATH.append(os.path.join(this.root, "bin"))
 
 The *this* object represents the current package. The following attributes are most commonly used
-in a *commands* section:
+in a *commands* section (though you have access to all package attributes - see
+[here](https://github.com/nerdvegas/rez/wiki/Package-Definition-Guide)):
+
+#### this.base
+*String*
+
+Similar to *this.root*, but does not include the variant subpath, if there is one. Different
+variants of the same package share the same *base* directory. See
+[here](https://github.com/nerdvegas/rez/wiki/Variants) for more information on package structure in
+relation to variants.
 
 #### this.name
 *String*
@@ -170,7 +186,9 @@ The name of the package, eg 'houdini'.
 *String*
 
 The installation directory of the package. If the package contains variants, this path will include
-the variant subpath. This is the directory that contains the installed package payload.
+the variant subpath. This is the directory that contains the installed package payload. See
+[here](https://github.com/nerdvegas/rez/wiki/Variants) for more information on package structure in
+relation to variants.
 
 #### this.version
 *Version object*
