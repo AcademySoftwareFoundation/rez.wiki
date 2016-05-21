@@ -1,6 +1,7 @@
 - [Overview](#overview)
 - [Objects](#objects)
     - [building](#building)
+    - [command](#command)
     - [defined](#defined)
     - [env](#env)
         - [env.append](#envappend)
@@ -57,6 +58,27 @@ This boolean variable is *True* if a build is occurring (typically done via the 
 and *False* otherwise. Typically a package will use this variable to set environment variables that
 are only useful during a build - C++ header include paths are a good example.
 
+### command
+*Function*
+
+    command("rm -rf ~/.foo_plugin")
+
+Run an arbitrary shell command. Note that you cannot return a value from this function call, because
+*the command has not yet run*. All of the packages in a resolve only have their commands executed
+after all packages have been interpreted and converted to the target shell language. Therefore any
+value returned from the command, or any side effect the command has, is not visible to any package.
+
+You should prefer to perform simple operations (such as file manipulations and so on) in python
+where possible instead. Not only does that take effect immediately, but it's also more cross
+platform. For example, instead of running the command above, we could have done this:
+
+    def commands():
+        import shutil
+        import os.path
+        path = os.path.expanduser("~/.foo_plugin")
+        if os.path.exists(path):
+            shutil.rmtree(path)
+
 ### defined
 *Function*
 
@@ -68,8 +90,6 @@ Use this boolean function to determine whether or not an environment variable is
 ### env
 *Dict-like object*
 
-    env.PATH.append("{root}/bin")
-    env.PYTHONPATH.prepend("{root}/python")
     env.FOO_DEBUG = 1
     env["BAH_LICENSE"] = "/lic/bah.lic"
 
@@ -84,12 +104,18 @@ The *env* object also provides the following functions:
 #### env.append
 *Function*
 
+    env.PATH.append("{root}/bin")
+
 Appends a value to an environment variable. By default this will use the *os.pathsep* delimiter
 between list items, but this can be overridden using the config setting *env_var_separators*. See
 [here](#variable-prepending-and-appending) for further information on the behavior of this function.
 
 #### env.prepend
 *Function*
+
+    env.PYTHONPATH.prepend("{root}/python")
+
+like *env.append*, but prepends the environment variable instead.
 
 ### error
 *Function*
@@ -98,8 +124,6 @@ between list items, but this can be overridden using the config setting *env_var
         error("The floob package has problems running in combo with PyQt")
 
 Prints to standard error.
-
-like *env.append*, but prepends the environment variable instead.
 
 ### getenv
 *Function*
