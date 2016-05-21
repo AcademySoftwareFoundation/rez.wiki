@@ -56,7 +56,7 @@ Following is a list of the objects and functions available.
 ### base
 *String*
 
-See *this.base*.
+See [this.base](#thisbase).
 
 ### building
 *Boolean*
@@ -181,7 +181,7 @@ request *foo-4+<6* would be present in the *request* object.
 ### root
 *String*
 
-See [here](#thisroot).
+See [this.root](#thisroot).
 
 ### setenv
 *Function*
