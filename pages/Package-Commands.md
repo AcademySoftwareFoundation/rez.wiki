@@ -27,6 +27,20 @@ language). It is an API for performing shell operations in a shell-agnostic way.
 
 Following is a list of the objects and functions available.
 
+### alias
+*Function*
+
+    alias("nukex", "Nuke -x")
+
+Create a command alias.
+
+----------------------- ------------------------------------
+Testing Header Thing\ Table multiline text bla bla bla bla
+                        bla bla bla bla bla bla bla ... the
+                        blank line below is important
+
+----------------------------------------------------------------
+
 ### base
 *String*
 
@@ -151,7 +165,8 @@ request *foo-4+<6* would be present in the *request* object.
 *Dict-like object*
 
     if "maya" in resolve:
-        info("Maya version is %s", resolve.maya.version)  # or resolve["maya"].version
+        info("Maya version is %s", resolve.maya.version)
+        # ..or resolve["maya"].version
 
 A dict representing the list of packages in the resolved environment. Each item is a
 [Package](https://github.com/nerdvegas/rez/wiki/Package-Definition-Guide) object, keyed by the
