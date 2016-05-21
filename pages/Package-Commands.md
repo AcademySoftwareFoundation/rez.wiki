@@ -20,9 +20,10 @@ command *rez-context --interpet* prints it.
 
 ## Objects
 
-Various objects and functions are available to add *commands* functions. For example, *env* is
+Various objects and functions are available to use in the *commands* function. For example, *env* is
 a dict-like object that represents all the environment variables being constructed in the target
-environment.
+environment. The API that provides these objects and functions is called *rex* (Rez EXecution
+language). It is an API for performing shell operations in a shell-agnostic way.
 
 Following is a list of the objects and functions available.
 
@@ -36,17 +37,27 @@ This boolean variable is *True* if a build is occurring (typically done via the 
 and *False* otherwise. Typically a package will use this variable to set environment variables that
 are only useful during a build - C++ header include paths are a good example.
 
+### defined
+*Function*
+
+    if defined("REZ_MAYA_VERSION"):
+        env.FOO_MAYA = 1
+
+Use this boolean function to determine whether or not an environment variable is set.
+
 ### env
 *Dict-like object*
 
     env.PATH.append("{root}/bin")
     env.PYTHONPATH.prepend("{root}/python")
     env.FOO_DEBUG = 1
+    env["BAH_LICENSE"] = "/lic/bah.lic"
 
 The *env* object represents the environment dict of the configured environment. Note that this is
 different from the standard python *os.environ* dict, which represents the current environment,
 not the one being configured. If a prior package's *commands* set a variable via the *env* object,
-it will be visible only via *env*, not *os*.
+it will be visible only via *env*, not *os*. The *os* dict hasn't been updated because the target
+configured environment does not yet exist!
 
 The *env* object also provides the following functions:
 
@@ -60,12 +71,42 @@ between list items, but this can be overridden using the config setting *env_var
 #### env.prepend
 *Function*
 
+### error
+*Function*
+
+    if "PyQt" in resolve:
+        error("The floob package has problems running in combo with PyQt")
+
+Prints to standard error.
+
 like *env.append*, but prepends the environment variable instead.
+
+### getenv
+*Function*
+
+    if getenv("REZ_MAYA_VERSION") == "2016.sp1":
+        pass
+
+Gets the value of an environment variable, or returns None if the environment variable is not set.
+
+### info
+*Function*
+
+    info("floob version is %s", resolve.floob.version)
+
+Prints to standard out.
 
 ### root
 *String*
 
 This variable is equivalent to *this.root*.
+
+### setenv
+*Function*
+
+    setenv("FOO_PLUGIN_PATH", "{root}/plugins")
+
+This function is equivalent to setting a variable via the *env* object (eg, "env.FOO = 'BAH'").
 
 ### this
 *Package object*
