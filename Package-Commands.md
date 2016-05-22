@@ -66,6 +66,8 @@ Create a command alias.
 In *bash*, aliases are implemented as bash functions.
 </tr></td></table>
 
+> [[media/icons/info.png]] Gah! This is fucked
+
 
 ### base
 *String*
