@@ -61,7 +61,7 @@ Following is a list of the objects and functions available.
 
 Create a command alias.
 
-<table><tr><td valign="middle">
+<table width="100%"><tr><td>
 [[media/icons/info.png]]
 In *bash*, aliases are implemented as bash functions.
 </tr></td></table>
