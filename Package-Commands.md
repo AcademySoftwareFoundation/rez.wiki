@@ -29,6 +29,7 @@
 - [Order Of Command Execution](#order-of-command-execution)
 - [Variable Prepending and Appending](#variable-prepending-and-appending)
 - [String Expansion](#string-expansion)
+    - [Pre- And Post- Commands](#pre-and-post-commands)
 
 ## Overview
 
@@ -315,5 +316,9 @@ TODO
 TODO
 
 ## String Expansion
+
+TODO
+
+### Pre- And Post- Commands
 
 TODO
