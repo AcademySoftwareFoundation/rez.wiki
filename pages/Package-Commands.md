@@ -287,7 +287,7 @@ TODO
 
 TODO
 
-## Pre- And Post- Commands
+## Pre And Post Commands
 
 Occasionally it's useful for a package to run commands either before or after all other packages,
 regardless of the command execution order rules. This can be achieved by defining a *pre_commands*

@@ -29,7 +29,7 @@
 - [Order Of Command Execution](#order-of-command-execution)
 - [Variable Prepending and Appending](#variable-prepending-and-appending)
 - [String Expansion](#string-expansion)
-- [Pre- And Post- Commands](#pre-and-post-commands)
+- [Pre And Post Commands](#pre-and-post-commands)
 
 ## Overview
 
@@ -319,7 +319,7 @@ TODO
 
 TODO
 
-## Pre- And Post- Commands
+## Pre And Post Commands
 
 Occasionally it's useful for a package to run commands either before or after all other packages,
 regardless of the command execution order rules. This can be achieved by defining a *pre_commands*
