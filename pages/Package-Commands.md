@@ -287,6 +287,15 @@ TODO
 
 TODO
 
-### Pre- And Post- Commands
+## Pre- And Post- Commands
 
-TODO
+Occasionally it's useful for a package to run commands either before or after all other packages,
+regardless of the command execution order rules. This can be achieved by defining a *pre_commands*
+or *post_commands* function. A package can have any, all or none of *pre_commands*, *commands* and
+*post_commands* defined, although it is very common for a package to define just *commands*.
+
+The order of command execution is:
+
+* All package *pre_commands* are executed, in standard execution order;
+* All package *commands* are executed, in standard execution order;
+* All package *post_commands* are executed, in standard execution order.
