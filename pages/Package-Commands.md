@@ -138,6 +138,17 @@ Prints to standard error.
 
 Gets the value of an environment variable, or returns None if the environment variable is not set.
 
+### implicits
+*Dict-like object*
+
+    if "platform" in implicits:
+        pass
+
+This is similar to the [request](#request) object, but it contains only the package requests as
+defined by the
+[implicit_packages](https://github.com/nerdvegas/rez/wiki/Configuring-Rez#implicit_packages)
+configuration setting.
+
 ### info
 *Function*
 
