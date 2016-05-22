@@ -34,15 +34,7 @@ Following is a list of the objects and functions available.
 
 Create a command alias.
 
-<table width="100%"><tr><td>
-[[media/icons/info.png]]
-In *bash*, aliases are implemented as bash functions.
-</tr></td></table>
-
-> [[media/icons/info.png]] Gah! This is fucked dfjhgdh dfghkj kjgkjdgh djk dgjhgdfjk dgd dfgfdgdfg
-dfgfd dfgdfg dfhkg  fdjkdfh g fdhk hg gdfkh fgkdhjdfjgkdfjhg dfhkg kdfg  hkdhdfkhg gdfh hjfgkjgfd
-
-
+> [[media/icons/info.png]] In *bash*, aliases are implemented as bash functions.
 
 ### base
 *String*
