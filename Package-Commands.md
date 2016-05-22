@@ -189,6 +189,9 @@ like *env.append*, but prepends the environment variable instead.
 
 Prints to standard error.
 
+> [[media/icons/info.png]] This function just prints the error, it does not prevent the target
+environment from being constructed.
+
 ### getenv
 *Function*
 
