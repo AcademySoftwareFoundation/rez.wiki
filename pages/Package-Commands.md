@@ -42,6 +42,7 @@ In *bash*, aliases are implemented as bash functions.
 > [[media/icons/info.png]] Gah! This is fucked
 
 
+
 ### base
 *String*
 
