@@ -4,6 +4,7 @@
     - [base](#base)
     - [building](#building)
     - [command](#command)
+    - [comment](#comment)
     - [defined](#defined)
     - [env](#env)
         - [env.append](#envappend)
@@ -21,6 +22,9 @@
         - [this.name](#thisname)
         - [this.root](#thisroot)
         - [this.version](#thisversion)
+    - [undefined](#undefined)
+    - [unsetenv](#unsetenv)
+    - [version](#version)
 - [Order Of Command Execution](#order-of-command-execution)
 - [Variable Prepending and Appending](#variable-prepending-and-appending)
 - [String Expansion](#string-expansion)
@@ -98,6 +102,18 @@ platform. For example, instead of running the command above, we could have done 
         path = os.path.expanduser("~/.foo_plugin")
         if os.path.exists(path):
             shutil.rmtree(path)
+
+### comment
+*Function*
+
+    if "nuke" in resolve:
+        comment("note: taking over 'nuke' binary!")
+        alias("nuke", "foo_nuke_replacer")
+
+Creates a comment line in the converted shell script code. This is only visible if the user views
+the current shell's code using the command *"rez-context --interpret"* or looks at the file
+referenced by the environment variable *REZ_CONTEXT_FILE*. You would create a comment for debugging
+purposes.
 
 ### defined
 *Function*
@@ -256,6 +272,27 @@ version (such as major version number and so on), as this code snippet demonstra
 
 The available token references are *this.version.major*, *this.version.minor* and
 *this.version.patch*, but you can also use a standard list index to reference any version token.
+
+### undefined
+*Function*
+
+    if undefined("REZ_MAYA_VERSION"):
+        info("maya is not present")
+
+Use this boolean function to determine whether or not an environment variable is set. This is the
+opposite of [defined](#defined).
+
+### unsetenv
+*Function*
+
+    unsetenv("FOO_LIC_SERVER")
+
+Unsets an environment variable. This function does nothing if the environment variable was not set.
+
+### version
+*Version object*
+
+See [this.version](#thisversion).
 
 ## Order Of Command Execution
 
