@@ -237,9 +237,9 @@ This request would yield the following *request* object:
         "corelib": "!corelib-1.4.4"
     }
 
-Note that if multiple requests are present that refer to the same package, the request is combined
-ahead of time. In other words, if requests *foo-4+* and *foo-<6* were both present, the single
-request *foo-4+<6* would be present in the *request* object.
+> [[media/icons/info.png]] If multiple requests are present that refer to the same package, the
+request is combined ahead of time. In other words, if requests *foo-4+* and *foo-<6* were both
+present, the single request *foo-4+<6* would be present in the *request* object.
 
 ### resolve
 *Dict-like object*
