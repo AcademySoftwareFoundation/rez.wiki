@@ -45,10 +45,11 @@ The order of command execution is:
 
 ## Objects
 
-Various objects and functions are available to use in the *commands* function. For example, *env* is
-a dict-like object that represents all the environment variables being constructed in the target
-environment. The API that provides these objects and functions is called *rex* (Rez EXecution
-language). It is an API for performing shell operations in a shell-agnostic way.
+Various objects and functions are available to use in the *commands* function (as well as
+*pre_commands* and *post_commands*). For example, *env* is a dict-like object that represents all
+the environment variables being constructed in the target environment. The API that provides these
+objects and functions is called *rex* (Rez EXecution language). It is an API for performing shell
+operations in a shell-agnostic way.
 
 Following is a list of the objects and functions available.
 
