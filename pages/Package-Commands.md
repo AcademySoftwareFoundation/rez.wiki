@@ -91,6 +91,47 @@ The order of command execution is:
 * Then, all package *commands* are executed, in standard execution order;
 * Then, all package *post_commands* are executed, in standard execution order.
 
+## A Largish Example
+
+Here is an example of a package definition with a fairly lengthy *commands* section:
+
+    name = "foo"
+
+    version = "1.0.0"
+
+    requires = [
+        "python-2.7",
+        "~maya-2015"
+    ]
+
+    def commands():
+        import os.path
+
+        # add python module, executables
+        env.PYTHONPATH.append("{this.root}/python")
+        env.PATH.append("{this.root}/bin")
+
+        # show include path if a build is occurring
+        if building:
+            env.FOO_INCLUDE_PATH = "{this.root}/include"
+
+        # debug support to point at local config
+        if defined("DEBUG_FOO"):
+            conf_file = os.path.expanduser("~/.foo/config")
+        else:
+            conf_file = "{this.root}/config"
+        env.FOO_CONFIG_FILE = conf_file
+
+        # if maya is in use then include the maya plugin part of this package
+        if "maya" in resolve:
+            env.MAYA_PLUG_IN_PATH.append("{this.root}/maya/plugins")
+
+            if resolve.maya.version.minor == "sp3":
+                error("known issue with GL renderer in service pack 3, beware")
+
+        # license file per major version
+        env.FOO_LIC = "/lic/foo_{this.version.major}.lic"
+
 ## Objects
 
 Various objects and functions are available to use in the *commands* function (as well as

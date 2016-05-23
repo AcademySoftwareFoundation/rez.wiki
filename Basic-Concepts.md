@@ -3,6 +3,8 @@
 - [Packages](#packages)
 - [Package Commands](#package-commands)
 - [Package Requests](#package-requests)
+    - [Conflict Requests](#conflict-requests)
+    - [Weak Package References](#weak-package-references)
 - [Dependency Resolving](#dependency-resolving)
 - [Package Repositories](#package-repositories)
 - [Package Search Path](#package-search-path)
@@ -152,6 +154,14 @@ foo-1           | Any version of foo-1[.x.x...x].     | foo-1, foo-1.0, foo-1.2.
 foo-1+          | foo-1 or greater.                   | foo-1, foo-1.0, foo-1.2.3, foo-7.0.0
 foo-1.2+<2      | foo-1.2 or greater, but less than 2 | foo-1.2.0, foo-1.6.4, foo-1.99
 foo==2.0.0      | Only version 2.0.0 exactly          | foo-2.0.0
+
+### Conflict Requests
+
+TODO
+
+### Weak Package References
+
+TODO
 
 ## Dependency Resolving
 
