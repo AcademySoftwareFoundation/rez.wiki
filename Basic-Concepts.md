@@ -215,6 +215,7 @@ eek) example, here is how the package repository might look:
     /packages/inhouse/eek/2.6
     /packages/inhouse/eek/2.7
 
+    # more detailed example of foo-1.1
     /packages/inhouse/foo/1.1/package.py
                              /python/<PYTHON FILES>
                              /bin/<EXECUTABLES>

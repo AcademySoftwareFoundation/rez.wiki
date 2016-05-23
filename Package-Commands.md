@@ -141,25 +141,29 @@ Here is an example of a package definition with a fairly lengthy *commands* sect
     def commands():
         import os.path
 
-        -# add python module, executables
+        # add python module, executables
         env.PYTHONPATH.append("{this.root}/python")
         env.PATH.append("{this.root}/bin")
 
+        # show include path if a build is occurring
         if building:
             env.FOO_INCLUDE_PATH = "{this.root}/include"
 
+        # debug support to point at local config
         if defined("DEBUG_FOO"):
             conf_file = os.path.expanduser("~/.foo/config")
         else:
             conf_file = "{this.root}/config"
         env.FOO_CONFIG_FILE = conf_file
 
+        # if maya is in use then include the maya plugin part of this package
         if "maya" in resolve:
             env.MAYA_PLUG_IN_PATH.append("{this.root}/maya/plugins")
 
             if resolve.maya.version.minor == "sp3":
                 error("known issue with GL renderer in service pack 3, beware")
 
+        # license file per major version
         env.FOO_LIC = "/lic/foo_{this.version.major}.lic"
 
 ## Objects
@@ -330,6 +334,7 @@ present, the single request *foo-4+<6* would be present in the *request* object.
 
     if "maya" in resolve:
         info("Maya version is %s", resolve.maya.version)
+        # ..or resolve["maya"].version
 
 A dict representing the list of packages in the resolved environment. Each item is a
 [Package](https://github.com/nerdvegas/rez/wiki/Package-Definition-Guide) object, keyed by the

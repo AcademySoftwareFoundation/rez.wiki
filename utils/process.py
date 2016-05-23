@@ -95,7 +95,7 @@ def tag_and_collect(lines, id_tag=True, back_links=False, exclude_h=None):
 
         orig_len = len(l)
 
-        if l.lstrip().startswith(('# ', '## ', '### ', '#### ', '##### ', '###### ')):
+        if l.startswith(('# ', '## ', '### ', '#### ', '##### ', '###### ')):
             l = l.lstrip()
 
             # comply with new markdown standards
