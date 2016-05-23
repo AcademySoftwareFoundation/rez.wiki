@@ -57,13 +57,26 @@ TODO
 ## String Expansion
 
 Any of the objects available to you in a *commands* section can be referred to in formatted strings
-that are passed to rex functions such as *setenv* and so on. This is provided as a convenience. For
-example, consider the code:
+that are passed to rex functions such as *setenv* and so on. For example, consider the code:
 
     appendenv("PATH", "{root}/bin")
 
 Here, "{root}" will expand out to the value of [root](#root), which is the installation path of the
 package ("this.root" could also have been used).
+
+You don't *have* to use this feature; it is provided as a convenience. For example, the following
+code is equivalent to the previous example, and is just as valid (but more verbose):
+
+    import os.path
+    appendenv("PATH", os.path.join(root, "bin"))
+
+Object string expansion is also supported when setting an environment variable via the *env* object:
+
+    env.FOO_LIC = "{this.root}/lic"
+
+> [[media/icons/info.png]] Object string expansion only occurs when a string is passed to a rex
+function, or to the *env* object. For example the simple statement *var = "{root}/bin"* would not
+expand "{root}" into *var*.
 
 ## Pre And Post Commands
 
