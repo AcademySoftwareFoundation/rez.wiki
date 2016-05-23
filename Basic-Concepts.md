@@ -307,5 +307,5 @@ The digram shows the following operations occurring:
 
 The order of package command execution depends on package dependencies, and the order that packages
 were requested in. See
-[here](https://github.com/nerdvegas/rez/wiki/Package-Commands#Order-Of-Command-Execution) for
+[here](https://github.com/nerdvegas/rez/wiki/Package-Commands#order-of-command-execution) for
 more details.
