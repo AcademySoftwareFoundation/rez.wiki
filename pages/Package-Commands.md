@@ -50,7 +50,7 @@ resulting *commands* execution order would be:
 * python;
 * PyYAML.
 
-## Variable Prepending and Appending
+## Variable Appending And Prepending
 
 TODO
 
@@ -105,7 +105,7 @@ Here is an example of a package definition with a fairly lengthy *commands* sect
     ]
 
     def commands():
-        import os.path
+        import os.path  # imports MUST be inline to the function
 
         # add python module, executables
         env.PYTHONPATH.append("{this.root}/python")

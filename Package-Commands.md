@@ -1,6 +1,6 @@
 - [Overview](#overview)
 - [Order Of Command Execution](#order-of-command-execution)
-- [Variable Prepending and Appending](#variable-prepending-and-appending)
+- [Variable Appending And Prepending](#variable-appending-and-prepending)
 - [String Expansion](#string-expansion)
 - [Pre And Post Commands](#pre-and-post-commands)
 - [A Largish Example](#a-largish-example)
@@ -84,7 +84,7 @@ resulting *commands* execution order would be:
 * python;
 * PyYAML.
 
-## Variable Prepending and Appending
+## Variable Appending And Prepending
 
 TODO
 
@@ -139,7 +139,7 @@ Here is an example of a package definition with a fairly lengthy *commands* sect
     ]
 
     def commands():
-        import os.path
+        import os.path  # imports MUST be inline to the function
 
         # add python module, executables
         env.PYTHONPATH.append("{this.root}/python")
