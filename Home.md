@@ -22,15 +22,17 @@ The main tools are:
   shell containing a set of requested packages. Supports *bash*, *tcsh* and *cmd* (Windows), and can
   be extended to other shells.
 
-* **rez-build**: Builds a package of any type (python, C++ etc), and installs it locally for testing.
-  Supports *cmake*, and can be extended to other build systems.
+* [rez-build](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools#rez-build): Builds a package
+  of any type (python, C++ etc), and installs it locally for testing. Supports *cmake*, and can be
+  extended to other build systems.
 
-* **rez-release**: Builds and centrally deploys a package, and updates the associated source control
-  repository (creating tags etc). Supports *git*, *mercurial* and *svn*, and can be extended to other
-  repository types.
+* [rez-release](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools#rez-release): Builds and
+  centrally deploys a package, and updates the associated source control repository (creating tags
+  etc). Supports *git*, *mercurial* and *svn*, and can be extended to other repository types.
 
-* **rez-gui**: A fully fledged graphical interface for creating resolved environments, launching
-  tools and comparing different environments.
+* [rez-gui](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools#rez-gui): A fully fledged
+  graphical interface for creating resolved environments, launching tools and comparing different
+  environments.
 
 To see a listing of all the command line tools that rez provides, see
 [here](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools).
