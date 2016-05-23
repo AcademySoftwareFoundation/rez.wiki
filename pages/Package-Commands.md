@@ -56,7 +56,14 @@ TODO
 
 ## String Expansion
 
-TODO
+Any of the objects available to you in a *commands* section can be referred to in formatted strings
+that are passed to rex functions such as *setenv* and so on. This is provided as a convenience. For
+example, consider the code:
+
+    appendenv("PATH", "{root}/bin")
+
+Here, "{root}" will expand out to the value of [root](#root), which is the installation path of the
+package ("this.root" could also have been used).
 
 ## Pre And Post Commands
 
