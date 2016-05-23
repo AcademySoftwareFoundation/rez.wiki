@@ -10,15 +10,19 @@ Consider the simple example:
       env.PATH.append("{root}/bin")
 
 This is a typical case, where a package adds its source path to PYTHONPATH, and its tools to
-PATH. The "{root}" string expands to the installation directory of the package. The python API that
-you use in the *commands* section is called *rex* (Rez EXecution language). It is an API for
-performing shell operations in a shell-agnostic way.
+PATH. The "{root}" string expands to the installation directory of the package.
 
 When a rez environment is configured, every package in the resolve list has its *commands* section
 interpreted and converted into shell code (the language - bash or other - depends on the platform
 and is extensible). The resulting shell code is sourced, and this configures the environment.
 Within a configured environment, the variable *REZ_CONTEXT_FILE* points at this shell code, and the
 command *rez-context --interpet* prints it.
+
+The python API that you use in the *commands* section is called *rex* (Rez EXecution language). It
+is an API for performing shell operations in a shell-agnostic way.
+
+> [[media/icons/info.png]] If you need to import any python modules to use in a *commands* section,
+the import statements **must** appear inline to that function.
 
 ## Order Of Command Execution
 
@@ -251,7 +255,8 @@ See [this.root](#thisroot).
 
     setenv("FOO_PLUGIN_PATH", "{root}/plugins")
 
-This function is equivalent to setting a variable via the *env* object (eg, "env.FOO = 'BAH'").
+This function sets an environment variable to the given value. It is equivalent to setting a
+variable via the *env* object (eg, "env.FOO = 'BAH'").
 
 ### source
 *Function*
@@ -259,7 +264,7 @@ This function is equivalent to setting a variable via the *env* object (eg, "env
     source("{root}/scripts/init.sh")
 
 Source a shell script. Note that, similarly to *commands*, this function cannot return a value, and
-any sife effects that the script sourcing has is not visible to any packages. For example, if the
+any side effects that the script sourcing has is not visible to any packages. For example, if the
 *init.sh* script above contained *"export FOO=BAH"*, a subsequent test for this variable on the
 *env* object would yield nothing.
 
