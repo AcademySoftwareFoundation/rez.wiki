@@ -18,8 +18,9 @@ that the user can run a command in, or open an interative shell in.
 
 The main tools are:
 
-* **rez-env**: Creates a configured shell containing a set of requested packages. Supports *bash*,
-  *tcsh* and *cmd* (Windows), and can be extended to other shells.
+* [rez-env](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools#rez-env): Creates a configured
+  shell containing a set of requested packages. Supports *bash*, *tcsh* and *cmd* (Windows), and can
+  be extended to other shells.
 
 * **rez-build**: Builds a package of any type (python, C++ etc), and installs it locally for testing.
   Supports *cmake*, and can be extended to other build systems.
