@@ -295,10 +295,7 @@ The digram shows the following operations occurring:
 * A sub-shell is created and the translated command code is sourced within this environment,
   creating the final configured environment.
 
-The order of packages in the resolve is important. Packages that are dependencies have to come first,
-since the commands from dependent packages may expect certain environment variables to be set. For
-example, "maya" has to have its commands interpreted before "mplugin", since maya initialises
-MAYA_PLUGIN_PATH, and mplugin then appends to it. Rez will keep package order as close as possible
-to the original request, but this order is then trumped by the dependency order just described. In
-this example, both *maya* and *lib* are interpreted before *mplugin*, because *mplugin* depends on
-both of them.
+The order of package command execution depends on package dependencies, and the order that packages
+were requested in. See
+[here](https://github.com/nerdvegas/rez/wiki/Package-Commands#Order-Of-Command-Execution) for
+more details.

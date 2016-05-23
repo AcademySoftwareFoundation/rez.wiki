@@ -20,7 +20,29 @@ command *rez-context --interpet* prints it.
 
 ## Order Of Command Execution
 
-TODO
+The order in which package commands are interpreted depends on two factors - the order in which
+the packages were requested, and dependencies between packages. This order can be defined as:
+
+* If package *A* was requested before package *B*, then *A*'s commands are interpreted before *B*'s;
+* Unless package *A* requires (depends on) *B*, in which case *B* will be interpreted before *A*.
+
+Consider a package *maya_anim_tool*. Let us say this is a maya plugin. Naturally it has a dependency
+on *maya*, therefore *maya*'s commands will be interpreted first. This is because the maya plugin
+may depend on certain environment variables that *maya* sets. For example, *maya* might initialize
+the *MAYA_PLUG_IN_PATH* environment variable, and *maya_anim_tool* may then append to this
+variable.
+
+For example, consider the request:
+
+    ]$ rez-env maya_anim_tool-1.3+ PyYAML-3.10 maya-2015
+
+Assuming that *PyYAML* depends on *python*, and *maya_anim_tool* depends on *maya*, then the
+resulting *commands* execution order would be:
+
+* maya;
+* maya_anim_tool;
+* python;
+* PyYAML.
 
 ## Variable Prepending and Appending
 
@@ -40,8 +62,8 @@ or *post_commands* function. A package can have any, all or none of *pre_command
 The order of command execution is:
 
 * All package *pre_commands* are executed, in standard execution order;
-* All package *commands* are executed, in standard execution order;
-* All package *post_commands* are executed, in standard execution order.
+* Then, all package *commands* are executed, in standard execution order;
+* Then, all package *post_commands* are executed, in standard execution order.
 
 ## Objects
 
