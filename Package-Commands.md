@@ -43,7 +43,9 @@ Consider the simple example:
       env.PATH.append("{root}/bin")
 
 This is a typical case, where a package adds its source path to PYTHONPATH, and its tools to
-PATH. The "{root}" string expands to the installation directory of the package.
+PATH. The "{root}" string expands to the installation directory of the package. The python API that
+you use in the *commands* section is called *rex* (Rez EXecution language). It is an API for
+performing shell operations in a shell-agnostic way.
 
 When a rez environment is configured, every package in the resolve list has its *commands* section
 interpreted and converted into shell code (the language - bash or other - depends on the platform
@@ -102,9 +104,7 @@ The order of command execution is:
 
 Various objects and functions are available to use in the *commands* function (as well as
 *pre_commands* and *post_commands*). For example, *env* is a dict-like object that represents all
-the environment variables being constructed in the target environment. The API that provides these
-objects and functions is called *rex* (Rez EXecution language). It is an API for performing shell
-operations in a shell-agnostic way.
+the environment variables being constructed in the target environment.
 
 Following is a list of the objects and functions available.
 
