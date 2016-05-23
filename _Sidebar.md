@@ -21,3 +21,4 @@
 * [Glossary](https://github.com/nerdvegas/rez/wiki/Glossary)
 * [Troubleshooting](https://github.com/nerdvegas/rez/wiki/Troubleshooting)
 * [FAQ](https://github.com/nerdvegas/rez/wiki/FAQ)
+* [Credits](https://github.com/nerdvegas/rez/wiki/Credits)
