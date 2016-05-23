@@ -107,7 +107,7 @@ Here is an example of a package definition with a fairly lengthy *commands* sect
     def commands():
         import os.path
 
-        # add python module, executables
+        -# add python module, executables
         env.PYTHONPATH.append("{this.root}/python")
         env.PATH.append("{this.root}/bin")
 
