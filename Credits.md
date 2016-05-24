@@ -1,14 +1,6 @@
-- [Contributors](#contributors)
-- [Other](#other)
-
 # Contributors
 
 Thank you to the following contributors (by approximate LOC contribution):
-
-<p align="center"><i>
-Joe Bloggs<br>
-Arj Barker
-</i></p>
 
 * Allan Johns
 * Chad Dombrova

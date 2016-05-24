@@ -2,6 +2,7 @@
 import re
 import os
 import sys
+import shutil
 import os.path
 import subprocess
 
@@ -401,6 +402,11 @@ def create_contributors_md(srcpath):
 ################################################################################
 
 if __name__ == '__main__':
+
+    no_toc = [
+        "Credits.md"
+    ]
+
     path = os.path.dirname(os.path.abspath(__file__))
     rootpath = os.path.dirname(path)
     pagespath = os.path.join(rootpath, "pages")
@@ -448,6 +454,10 @@ if __name__ == '__main__':
 
         src = os.path.join(pagespath, name)
         dest = os.path.join(rootpath, name)
+
+        if name in no_toc:
+            shutil.copyfile(src, dest)
+            continue
 
         markdown_toclify(input_file=src,
                          output_file=dest,
