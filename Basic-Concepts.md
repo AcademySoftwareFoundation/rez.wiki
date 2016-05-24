@@ -304,7 +304,7 @@ The following diagram shows what happens when the command *"rez-env mplugin-1.3.
 
 
 <p align="center">
-<a href="https://github.com/nerdvegas/rez/wiki/media/rez_env.png">
+<a href="https://github.com/nerdvegas/rez/wiki/media/rez_env.png" target="_blank">
 <img src="https://github.com/nerdvegas/rez/wiki/media/rez_env.png">
 </a>
 </p>
