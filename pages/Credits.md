@@ -1,27 +1,27 @@
-# Contributors
 
 <p align="center">
+
 <b>Contributors</b><br>
+Allan Johns<br>
+Chad Dombrova<br>
+Mark Streatfield<br>
+Murali Anagani<br>
+Paul Molodowitch<br>
+Mylene Pepe<br>
+Morné Chamberlain<br>
+Benjamin Sergeant<br>
+Fabio Piparo<br>
+Federico Naum<br>
+Philip Hunter<br>
+Robert Minsk<br>
+Dugan Chen<br>
+Sebastian Elsner<br>
+Fabien Castan<br>
 
-* Allan Johns
-* Chad Dombrova
-* Mark Streatfield
-* Murali Anagani
-* Paul Molodowitch
-* Mylene Pepe
-* Morné Chamberlain
-* Benjamin Sergeant
-* Fabio Piparo
-* Federico Naum
-* Philip Hunter
-* Robert Minsk
-* Dugan Chen
-* Sebastian Elsner
-* Fabien Castan
-</p>
-
-# Other
+<b>Other</b><br>
 
 [[media/icons/info.png]]
 [[media/icons/warning.png]]
 Icons made by [Freepik](www.flaticon.com).
+
+</p>

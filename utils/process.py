@@ -391,7 +391,7 @@ def create_contributors_md(srcpath):
     md = []
 
     for name, num in sorted(contributors.items(), key=lambda x: x[1], reverse=True):
-        line = "* %s" % name
+        line = "%s<br>" % name
         md.append(line)
 
     return '\n'.join(md)
