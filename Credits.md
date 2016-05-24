@@ -7,6 +7,10 @@ Thank you to the following contributors (by approximate LOC contribution):
 
 <center>Allan Johns</center>
 
+|| <!-- empty table header -->
+|:--:| <!-- table header/body separator with center formatting -->
+| I'm centered! |
+
 * Chad Dombrova
 * Mark Streatfield
 * Murali Anagani
