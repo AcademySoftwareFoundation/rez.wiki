@@ -1,7 +1,7 @@
 
 <p align="center">
 
-<b>Contributors</b><br>
+<b>Contributors</b><br><br>
 Allan Johns<br>
 Chad Dombrova<br>
 Mark Streatfield<br>
@@ -18,7 +18,7 @@ Dugan Chen<br>
 Sebastian Elsner<br>
 Fabien Castan<br>
 
-<b>Other</b><br>
+<br><b>Other</b><br><br>
 
 [[media/icons/info.png]]
 [[media/icons/warning.png]]
