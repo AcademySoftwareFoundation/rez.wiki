@@ -1,7 +1,7 @@
 # Contributors
 
 <p align="center">
-Thank you to the following contributors (by approximate LOC contribution):
+<b>Contributors</b><br>
 
 __CONTRIBUTORS_MD__
 </p>
