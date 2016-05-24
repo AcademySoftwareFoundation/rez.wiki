@@ -7,8 +7,8 @@ Thank you to the following contributors (by approximate LOC contribution):
 
 <center>Allan Johns</center>
 
-|| <!-- empty table header -->
-|:--:| <!-- table header/body separator with center formatting -->
+|blah|
+|:--:|
 | I'm centered! |
 
 * Chad Dombrova
