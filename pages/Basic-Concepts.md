@@ -291,6 +291,10 @@ The following diagram shows what happens when the command *"rez-env mplugin-1.3.
 
 ![](https://github.com/nerdvegas/rez/wiki/media/rez_env.png)
 
+<p align="center">
+<img src="https://github.com/nerdvegas/rez/wiki/media/rez_env.png">
+</p>
+
 The digram shows the following operations occurring:
 
 * Rez takes the user's request, and runs it through the dependency solver. The solver reads packages
