@@ -3,6 +3,7 @@ import re
 import os
 import sys
 import os.path
+import subprocess
 
 
 ################################################################################
@@ -279,7 +280,7 @@ def markdown_toclify(input_file, output_file=None, github=False,
 
 
 ################################################################################
-# convert_rezconfig_src_to_md
+# rez-specific functions
 ################################################################################
 
 def convert_rezconfig_src_to_md(txt):
@@ -343,6 +344,48 @@ def convert_rezconfig_src_to_md(txt):
     return md
 
 
+def create_contributors_md(srcpath):
+    aliases = {
+        "allan.johns": "Allan Johns",
+        "allan johns": "Allan Johns",
+        "nerdvegas": "Allan Johns",
+        "nerdvegas@gmail.com": "Allan Johns",
+        "method": "Allan Johns",
+        "rachel johns": "Allan Johns",
+        "root": "Allan Johns",
+        "(no author)": "Allan Johns",
+
+        "phunter.nz": "Philip Hunter",
+        "fpiparo": "Fabio Piparo"
+    }
+
+    p = subprocess.Popen(["git", "shortlog", "-sn"],
+                         cwd=srcpath, stdout=subprocess.PIPE)
+    out, _ = p.communicate()
+
+    contributors = {}
+    for line in out.strip().split('\n'):
+        line = line.strip()
+        num, name = line.split(None, 1)
+
+        num = int(num)
+        name = aliases.get(name.lower()) or name
+        name = ' '.join(x.capitalize() for x in name.split())
+
+        if name in contributors:
+            contributors[name] += num
+        else:
+            contributors[name] = num
+
+    md = []
+
+    for name, _ in sorted(contributors.items(), key=lambda x: x[1], reverse=True):
+        line = "* %s" % name
+        md.append(line)
+
+    return '\n'.join(md)
+
+
 ################################################################################
 # Main
 ################################################################################
@@ -358,29 +401,37 @@ if __name__ == '__main__':
             "Must provide REZ_SOURCE_DIR which points at root of rez source clone"
         sys.exit(1)
 
+    def do_replace(filename, token, md):
+        srcfile = os.path.join(pagespath, "_%s.md" % filename)
+        destfile = os.path.join(pagespath, "%s.md" % filename)
+
+        with open(srcfile) as f:
+            txt = f.read()
+
+        txt = txt.replace(token, md)
+
+        print "Writing %s..." % destfile
+        with open(destfile, 'w') as f:
+            f.write(txt)
+
     # generate markdown from rezconfig.py, add to _Configuring-Rez.md and write
     # out to Configuring-Rez.md
-    #
     filepath = os.path.join(srcpath, "src", "rez", "rezconfig.py")
     with open(filepath) as f:
         txt = f.read()
 
     md = convert_rezconfig_src_to_md(txt)
+    do_replace("Configuring-Rez", "__REZCONFIG_MD__", md)
 
-    filepath = os.path.join(pagespath, "_Configuring-Rez.md")
-    with open(filepath) as f:
-        txt = f.read()
-
-    txt = txt.replace("__REZCONFIG_MD__", md)
-
-    filepath = os.path.join(pagespath, "Configuring-Rez.md")
-    with open(filepath, 'w') as f:
-        f.write(txt)
+    # generate markdown contributors list, add to _Credits.md and write out to
+    # Credits.md
+    md = create_contributors_md(srcpath)
+    do_replace("Credits", "__CONTRIBUTORS_MD__", md)
 
     # process each md file, this adds TOC and copies to the root dir.
     #
     for name in os.listdir(pagespath):
-        if not name.endswith(".md"):
+        if not name.endswith(".md") or name.startswith('_'):
             continue
 
         print "Processing %s..." % name

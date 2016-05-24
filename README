@@ -5,10 +5,11 @@ To update this wiki:
 * If a page is present under pages/, edit the markdown file in there, NOT the
   equivalent markdown in the root dir;
 * Otherwise, edit the root dir markdown;
-* Only edit pages/_Configuring-Rez.md, do NOT edit pages/Configuring-Rez.md.
-  This is generated from the former automatically.
+* If a page with a leading underscore version exists (eg: _Credits.md), edit
+  the underscored one, NOT the other;
 * When finished editing, run ./utils/process.py. This:
   * Generates TOCs for all pages;
   * Autogenerates a chunk of the Configuring-Rez page;
+  * Autogenerates the contributors list on the Credits page;
   * Copies the pages into the root directory.
 * Then run ./utils/update.sh, this does the git add/commit/push to Github.
