@@ -1,6 +1,6 @@
 # Contributors
 
-Thank you to the following contributors (in commit count order):
+Thank you to the following contributors (by approximate LOC contribution):
 
 __CONTRIBUTORS_MD__
 

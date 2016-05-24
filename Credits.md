@@ -3,23 +3,23 @@
 
 # Contributors
 
-Thank you to the following contributors (in commit count order):
+Thank you to the following contributors (by approximate LOC contribution):
 
 * Allan Johns
 * Chad Dombrova
 * Mark Streatfield
+* Murali Anagani
 * Paul Molodowitch
+* Mylene Pepe
 * Morné Chamberlain
 * Benjamin Sergeant
-* Mylene Pepe
 * Fabio Piparo
 * Federico Naum
 * Philip Hunter
-* Murali Anagani
-* Dugan Chen
-* Fabien Castan
-* Sebastian Elsner
 * Robert Minsk
+* Dugan Chen
+* Sebastian Elsner
+* Fabien Castan
 
 # Other
 

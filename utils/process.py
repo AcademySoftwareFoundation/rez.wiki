@@ -359,27 +359,38 @@ def create_contributors_md(srcpath):
         "fpiparo": "Fabio Piparo"
     }
 
-    p = subprocess.Popen(["git", "shortlog", "-sn"],
+    instr = "insertions(+)"
+
+    p = subprocess.Popen(["git", "log", "--shortstat"],
                          cwd=srcpath, stdout=subprocess.PIPE)
     out, _ = p.communicate()
 
     contributors = {}
+    name = None
+
     for line in out.strip().split('\n'):
         line = line.strip()
-        num, name = line.split(None, 1)
 
-        num = int(num)
-        name = aliases.get(name.lower()) or name
-        name = ' '.join(x.capitalize() for x in name.split())
+        if line.startswith("Author:"):
+            name = line.split(':', 1)[1]
+            name = name.split('<', 1)[0].strip()
+            name = aliases.get(name.lower()) or name
+            name = ' '.join(x.capitalize() for x in name.split())
+        elif instr in line:
+            line = line.replace(',', ' ')
+            parts = line.split()
+            i = parts.index(instr)
+            num = int(parts[i - 1])
 
-        if name in contributors:
-            contributors[name] += num
-        else:
-            contributors[name] = num
+            if name in contributors:
+                contributors[name] += num
+            else:
+                contributors[name] = num
 
     md = []
 
-    for name, _ in sorted(contributors.items(), key=lambda x: x[1], reverse=True):
+    for name, num in sorted(contributors.items(), key=lambda x: x[1], reverse=True):
+        print name, num
         line = "* %s" % name
         md.append(line)
 
