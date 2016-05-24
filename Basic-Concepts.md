@@ -302,7 +302,10 @@ Let us assume that the following packages are available:
 
 The following diagram shows what happens when the command *"rez-env mplugin-1.3.0"* is run:
 
-![](https://github.com/nerdvegas/rez/wiki/media/rez_env.png)
+
+<p align="center">
+<img src="https://github.com/nerdvegas/rez/wiki/media/rez_env.png">
+</p>
 
 The digram shows the following operations occurring:
 

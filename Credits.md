@@ -5,12 +5,7 @@
 
 Thank you to the following contributors (by approximate LOC contribution):
 
-<center>Allan Johns</center>
-
-|blah|
-|:--:|
-| I'm centered! |
-
+* Allan Johns
 * Chad Dombrova
 * Mark Streatfield
 * Murali Anagani
