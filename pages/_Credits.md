@@ -1,5 +1,5 @@
 
-<p align="center">
+<p align="center" style="font-size:large">
 
 <b>Contributors</b><br>
 
