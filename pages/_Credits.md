@@ -1,10 +1,11 @@
 
 <p align="center">
 
-<b>Contributors</b><br><br>
-__CONTRIBUTORS_MD__
+<b>Contributors</b><br>
 
-<br><b>Other</b><br><br>
+<i>__CONTRIBUTORS_MD__</i>
+
+<br><b>Other</b><br>
 
 [[media/icons/info.png]]
 [[media/icons/warning.png]]

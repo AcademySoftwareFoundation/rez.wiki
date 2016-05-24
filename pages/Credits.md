@@ -1,8 +1,9 @@
 
 <p align="center">
 
-<b>Contributors</b><br><br>
-Allan Johns<br>
+<b>Contributors</b><br>
+
+<i>Allan Johns<br>
 Chad Dombrova<br>
 Mark Streatfield<br>
 Murali Anagani<br>
@@ -16,9 +17,9 @@ Philip Hunter<br>
 Robert Minsk<br>
 Dugan Chen<br>
 Sebastian Elsner<br>
-Fabien Castan<br>
+Fabien Castan<br></i>
 
-<br><b>Other</b><br><br>
+<br><b>Other</b><br>
 
 [[media/icons/info.png]]
 [[media/icons/warning.png]]
