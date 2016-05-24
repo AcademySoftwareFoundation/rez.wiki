@@ -7,6 +7,8 @@ Thank you to the following contributors (by approximate LOC contribution):
 
 <p align="center">
 Joe Bloggs
+
+Arj Barker
 </p>
 
 * Allan Johns
