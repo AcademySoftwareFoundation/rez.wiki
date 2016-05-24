@@ -7,9 +7,5 @@ To update this wiki:
 * Otherwise, edit the root dir markdown;
 * If a page with a leading underscore version exists (eg: _Credits.md), edit
   the underscored one, NOT the other;
-* When finished editing, run ./utils/process.py. This:
-  * Generates TOCs for all pages;
-  * Autogenerates a chunk of the Configuring-Rez page;
-  * Autogenerates the contributors list on the Credits page;
-  * Copies the pages into the root directory.
-* Then run ./utils/update.sh, this does the git add/commit/push to Github.
+* When finished editing, run ./utils/process.py;
+* Then run ./utils/update.sh, this does the git add/commit/push to GitHub.
