@@ -5,10 +5,10 @@
 
 Thank you to the following contributors (by approximate LOC contribution):
 
-<p align="center">
+<p align="center"><i>
 Joe Bloggs<br>
 Arj Barker
-</p>
+</i></p>
 
 * Allan Johns
 * Chad Dombrova
