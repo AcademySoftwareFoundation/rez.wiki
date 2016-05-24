@@ -5,7 +5,8 @@
 
 Thank you to the following contributors (by approximate LOC contribution):
 
-* Allan Johns
+<center>Allan Johns</center>
+
 * Chad Dombrova
 * Mark Streatfield
 * Murali Anagani
