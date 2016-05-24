@@ -1,5 +1,6 @@
 # Contributors
 
+<p align="center">
 Thank you to the following contributors (by approximate LOC contribution):
 
 * Allan Johns
@@ -17,6 +18,7 @@ Thank you to the following contributors (by approximate LOC contribution):
 * Dugan Chen
 * Sebastian Elsner
 * Fabien Castan
+</p>
 
 # Other
 
