@@ -11,5 +11,5 @@
 <p align="center">
 [[media/icons/info.png]]
 [[media/icons/warning.png]]
-Icons made by <a href="http://www.flaticon.com">Freepik</a>.
+Icons made by <a href="http://www.flaticon.com" target="_blank">Freepik</a>.
 </p>
