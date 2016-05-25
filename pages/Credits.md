@@ -1,8 +1,8 @@
 
+
+# Contributors
+
 <p align="center">
-
-<b>Contributors</b><br>
-
 <i>Allan Johns<br>
 Chad Dombrova<br>
 Mark Streatfield<br>
@@ -18,11 +18,12 @@ Robert Minsk<br>
 Dugan Chen<br>
 Sebastian Elsner<br>
 Fabien Castan<br></i>
+</p>
 
-<br><b>Other</b><br>
+# Other
 
+<p align="center">
 [[media/icons/info.png]]
 [[media/icons/warning.png]]
 Icons made by [Freepik](www.flaticon.com).
-
 </p>

@@ -1,14 +1,15 @@
 
+
+# Contributors
+
 <p align="center">
-
-<b>Contributors</b><br>
-
 <i>__CONTRIBUTORS_MD__</i>
+</p>
 
-<br><b>Other</b><br>
+# Other
 
+<p align="center">
 [[media/icons/info.png]]
 [[media/icons/warning.png]]
 Icons made by [Freepik](www.flaticon.com).
-
 </p>
