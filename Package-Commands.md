@@ -86,7 +86,9 @@ resulting *commands* execution order would be:
 
 ## Variable Appending And Prepending
 
-> [[media/icons/under_construction.png]]
+> [[media/icons/under_construction.png]] Better control over environment variable initialization is
+> coming. Specifically, you will be able to specify various modes for variables. For example, one
+> mode will append the original (pre-rez) value back to the resulting value.
 
 ## String Expansion
 
