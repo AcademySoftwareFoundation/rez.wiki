@@ -1,12 +1,12 @@
 
 
-# Contributors
+## Contributors
 
 <p align="center">
 <i>__CONTRIBUTORS_MD__</i>
 </p>
 
-# Other
+## Other
 
 <p align="center">
 [[media/icons/info.png]]
