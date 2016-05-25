@@ -110,7 +110,7 @@ Object string expansion is also supported when setting an environment variable v
 
     env.FOO_LIC = "{this.root}/lic"
 
-> [[media/icons/info.png]] Object string expansion only occurs when a string is passed to a rex
+> [[media/icons/info.png]] Object string expansion occurs **only** when a string is passed to a rex
 function, or to the *env* object. For example the simple statement *var = "{root}/bin"* would not
 expand "{root}" into *var*.
 
