@@ -19,7 +19,12 @@ Within a configured environment, the variable *REZ_CONTEXT_FILE* points at this 
 command *rez-context --interpet* prints it.
 
 The python API that you use in the *commands* section is called *rex* (Rez EXecution language). It
-is an API for performing shell operations in a shell-agnostic way.
+is an API for performing shell operations in a shell-agnostic way. Some common operations you would
+perform with this API include setting environment variables, and appending/prepending path-like
+environment variables.
+
+> [[media/icons/info.png]] By default, environment variables that are not referenced by any package
+> are left unaltered. There will typically be many system variables that are left unchanged.
 
 > [[media/icons/warning.png]] If you need to import any python modules to use in a *commands*
 section, the import statements **must** appear inline to that function.
@@ -68,7 +73,6 @@ incorrectly, import the system version.
 > happened you would lose important system paths and thus utilities like *ls* and *cd*. In this
 > case the system paths are appended back to *PATH* after all commands are interpreted. The system
 > paths are defined as the default value of *PATH* in a non-interactive shell.
-
 
 > [[media/icons/under_construction.png]] Better control over environment variable initialization is
 > coming. Specifically, you will be able to specify various modes for variables. For example, one
