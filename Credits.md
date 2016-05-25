@@ -1,8 +1,8 @@
 
 
-<p align="center">
-### Contributors
+## Contributors
 
+<p align="center">
 <i>Allan Johns<br>
 Chad Dombrova<br>
 Mark Streatfield<br>
@@ -20,7 +20,7 @@ Sebastian Elsner<br>
 Fabien Castan<br></i>
 </p>
 
-### Other
+## Other
 
 <p align="center">
 [[media/icons/info.png]]
