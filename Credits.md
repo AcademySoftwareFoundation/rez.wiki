@@ -1,6 +1,6 @@
 
 
-## Contributors
+### Contributors
 
 <p align="center">
 <i>Allan Johns<br>
@@ -20,7 +20,7 @@ Sebastian Elsner<br>
 Fabien Castan<br></i>
 </p>
 
-## Other
+### Other
 
 <p align="center">
 [[media/icons/info.png]]
