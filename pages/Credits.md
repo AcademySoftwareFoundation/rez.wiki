@@ -25,5 +25,5 @@ Fabien Castan<br></i>
 <p align="center">
 [[media/icons/info.png]]
 [[media/icons/warning.png]]
-Icons made by [Freepik](www.flaticon.com).
+Icons made by <a href="www.flaticon.com">Freepik</a>.
 </p>
