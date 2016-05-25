@@ -103,6 +103,7 @@ incorrectly, import the system version.
 > case the system paths are appended back to *PATH* after all commands are interpreted. The system
 > paths are defined as the default value of *PATH* in a non-interactive shell.
 
+
 > [[media/icons/under_construction.png]] Better control over environment variable initialization is
 > coming. Specifically, you will be able to specify various modes for variables. For example, one
 > mode will append the original (pre-rez) value back to the resulting value.
