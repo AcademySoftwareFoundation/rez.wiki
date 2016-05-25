@@ -1,8 +1,8 @@
 
 
+<p align="center">
 ### Contributors
 
-<p align="center">
 <i>__CONTRIBUTORS_MD__</i>
 </p>
 

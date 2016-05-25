@@ -1,8 +1,8 @@
 
 
+<p align="center">
 ### Contributors
 
-<p align="center">
 <i>Allan Johns<br>
 Chad Dombrova<br>
 Mark Streatfield<br>
