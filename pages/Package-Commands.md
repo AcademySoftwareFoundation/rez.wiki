@@ -52,7 +52,7 @@ resulting *commands* execution order would be:
 
 ## Variable Appending And Prepending
 
-TODO
+> [[media/icons/under_construction.png]]
 
 ## String Expansion
 
