@@ -86,6 +86,23 @@ resulting *commands* execution order would be:
 
 ## Variable Appending And Prepending
 
+Path-like environment variables can be appended and prepended like so:
+
+    env.PATH.append("{root}/bin")
+
+However, the first append/prepend operation on any given variable actually **overwrites** the
+variable, rather than appending. Why does this happen? Consider *PYTHONPATH* - if an initial
+overwrite did not happen, then any modules visible on *PYTHONPATH* before the rez environment was
+configured would still be there. This would mean you may not have a properly configured
+environment. If your system *PyQt* were on *PYTHONPATH* for example, and you used *rez-env* to set
+a different *PyQt* version, an attempt to import it within the configured environment would still,
+incorrectly, import the system version.
+
+> [[media/icons/info.png]] *PATH* is a special case. It is not simply overwritten, because if that
+> happened you would lose important system paths and thus utilities like *ls* and *cd*. In this
+> case the system paths are appended back to *PATH* after all commands are interpreted. The system
+> paths are defined as the default value of *PATH* in a non-interactive shell.
+
 > [[media/icons/under_construction.png]] Better control over environment variable initialization is
 > coming. Specifically, you will be able to specify various modes for variables. For example, one
 > mode will append the original (pre-rez) value back to the resulting value.
