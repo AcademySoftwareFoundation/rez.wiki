@@ -21,8 +21,8 @@ command *rez-context --interpet* prints it.
 The python API that you use in the *commands* section is called *rex* (Rez EXecution language). It
 is an API for performing shell operations in a shell-agnostic way.
 
-> [[media/icons/info.png]] If you need to import any python modules to use in a *commands* section,
-the import statements **must** appear inline to that function.
+> [[media/icons/warning.png]] If you need to import any python modules to use in a *commands*
+section, the import statements **must** appear inline to that function.
 
 ## Order Of Command Execution
 
