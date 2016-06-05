@@ -182,15 +182,18 @@ however, if nuke *is* present, it must be within the version 9.rc2.
 
 Weak references are useful in certain cases. For example, applications such as *nuke* and *maya*
 sometimes ship with their own version of *python*. Their rez packages don't have a requirement on
-*python* for this reason (they have their own already). However often other python libraries are
-used both inside and outside of these applications, and those packages *do* have a python
-requirement. So, to make sure that they're using a compatible python version when used within the
-app, the app may define a *weak package reference* to their relevant python version, like so:
+*python* for this reason (they have their own embedded version already). However often other python
+libraries are used both inside and outside of these applications, and those packages *do* have a
+python requirement. So, to make sure that they're using a compatible python version when used within
+the app, the app may define a *weak package reference* to their relevant python version, like so:
 
     # in maya.yaml
     requires = [
       "~python-2.7.3"
     ]
+
+This example ensures that any package that uses python, will use the version compatible with maya
+when maya is present in the environment.
 
 ## Dependency Resolving
 
