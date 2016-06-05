@@ -1,6 +1,6 @@
 
 
-### context
+## context
 An object containing everything about an environment resolve. Contexts can be stored in
   .rxt files, and used to reconstruct the same environment at a later date.
 
