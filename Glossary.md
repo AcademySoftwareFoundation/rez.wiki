@@ -1,4 +1,4 @@
-            - [context](#context)
+    - [context](#context)
             - [local package path](#local-package-path)
             - [package](#package)
             - [package commands](#package-commands)
@@ -14,7 +14,7 @@
             - [version conflict](#version-conflict)
             - [version range](#version-range)
 
-##### context
+### context
 An object containing everything about an environment resolve. Contexts can be stored in
   .rxt files, and used to reconstruct the same environment at a later date.
 
