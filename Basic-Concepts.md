@@ -3,8 +3,8 @@
 - [Packages](#packages)
 - [Package Commands](#package-commands)
 - [Package Requests](#package-requests)
-    - [Conflict Requests](#conflict-requests)
-    - [Weak Package References](#weak-package-references)
+    - [The Conflict Operator](#the-conflict-operator)
+    - [Weak References](#weak-references)
 - [Dependency Resolving](#dependency-resolving)
 - [Package Repositories](#package-repositories)
 - [Package Search Path](#package-search-path)
@@ -158,7 +158,7 @@ foo<2           | Any version of foo less than 2      | foo-1, foo-1.0.4
 foo==2.0.0      | Only version 2.0.0 exactly          | foo-2.0.0
 foo-1.3|5+      | OR-d requests                       | foo-1.3.0, foo-6.0.0
 
-### Conflict Requests
+### The Conflict Operator
 
 The '!' operator is called the *conflict* operator, and is used to define an incompatibility
 between packages, or to specify that you do *not* want a package version present. For example,
@@ -169,7 +169,7 @@ consider the command:
 This specifies that you require any version of *maya_utils*, but that any version of *maya* within
 2015.6 (and this includes 2015.6.1 and so on) is not acceptable.
 
-### Weak Package References
+### Weak References
 
 The '~' operator is called the *weak reference* operator. It forces a package version to be within
 the specified range if present, but does not actually require the package. For example, consider
@@ -178,7 +178,19 @@ the command:
     ]$ rez-env foo '~nuke-9.rc2'
 
 This request may or may not pull in the *nuke* package, depending on the requirements of *foo*;
-However, if nuke *is* present, it must be within the version 9.rc2.
+however, if nuke *is* present, it must be within the version 9.rc2.
+
+Weak references are useful in certain cases. For example, applications such as *nuke* and *maya*
+sometimes ship with their own version of *python*. Their rez packages don't have a requirement on
+*python* for this reason (they have their own already). However often other python libraries are
+used both inside and outside of these applications, and those packages *do* have a python
+requirement. So, to make sure that they're using a compatible python version when used within the
+app, the app may define a *weak package reference* to their relevant python version, like so:
+
+    # in maya.yaml
+    requires = [
+      "~python-2.7.3"
+    ]
 
 ## Dependency Resolving
 
