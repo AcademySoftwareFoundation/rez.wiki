@@ -95,9 +95,9 @@ describes everything we need to know about the package in order to use it. Rez m
 package, whether it be a python package, compiled package, or simply build code or configuration
 data.
 
-Here is an example package definition file (see the
-[Package Definition Guide](https://github.com/nerdvegas/rez/wiki/Package-Definition-Guide) for
-further details of each attribute):
+Here is an example package definition file (see
+[here](https://github.com/nerdvegas/rez/wiki/Package-Definition-Guide) for further details of each
+attribute):
 
     name = "foo"
 
@@ -139,12 +139,12 @@ eek) example, here is how the package repository might look:
                              /python/<PYTHON FILES>
                              /bin/<EXECUTABLES>
 
-Here we have a package repository under the directory /packages/inhouse. The actual package content
-(files, executables etc) is installed into each leaf-node version directory, as shown for foo-1.1.
-The package definition file, in this case 'package.py', is always stored at the root of the package -
+Here we have a package repository under the directory */packages/inhouse*. The actual package content
+(files, executables etc) is installed into each leaf-node version directory, as shown for *foo-1.1*.
+The package definition file, in this case *package.py*, is always stored at the root of the package -
 right under the version directory for that package.
 
-Re only requires that the package's *package.py* file is at the root of the package installation. The
+Rez only requires that the package's *package.py* file is at the root of the package installation. The
 layout of the rest of the package - for example, the *python* and *bin* directories - is completely
 up to the package's own build to determine. You should expect to see a package's *commands* section
 match up with its installation though. For example, notice how the path for foo's python files and
