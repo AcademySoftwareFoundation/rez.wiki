@@ -4,11 +4,11 @@
 An object containing everything about an environment resolve. Contexts can be stored in
   .rxt files, and used to reconstruct the same environment at a later date.
 
-##### local package path
+## local package path
 Path to package repository where locally-developed packages are installed to. This path typically
 appears at the front of the packages search path. It is typically `~/packages`.
 
-##### package
+## package
 A versioned piece of software - the things that rez manages.
 
 ##### package commands
