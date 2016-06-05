@@ -117,8 +117,8 @@ Consider this commands example:
       env.PYTHONPATH.append("{root}/python")
       env.PATH.append("{root}/bin")
 
-This is a typical example, where a package adds its source path to PYTHONPATH, and its tools to
-PATH. See [here](https://github.com/nerdvegas/rez/wiki/Package-Commands) for details on what can
+This is a typical example, where a package adds its source path to *PYTHONPATH*, and its tools to
+*PATH*. See [here](https://github.com/nerdvegas/rez/wiki/Package-Commands) for details on what can
 be done within the *commands* section, as well as details on what order package commands are
 executed in.
 
@@ -141,15 +141,31 @@ foo             | Any version of foo.                 | foo-1, foo-0.4, foo-5.0,
 foo-1           | Any version of foo-1[.x.x...x].     | foo-1, foo-1.0, foo-1.2.3
 foo-1+          | foo-1 or greater.                   | foo-1, foo-1.0, foo-1.2.3, foo-7.0.0
 foo-1.2+<2      | foo-1.2 or greater, but less than 2 | foo-1.2.0, foo-1.6.4, foo-1.99
+foo<2           | Any version of foo less than 2      | foo-1, foo-1.0.4
 foo==2.0.0      | Only version 2.0.0 exactly          | foo-2.0.0
+foo-1.3|5+      | OR-d requests                       | foo-1.3.0, foo-6.0.0
 
 ### Conflict Requests
 
-TODO
+The '!' operator is called the *conflict* operator, and is used to define an incompatibility
+between packages, or to specify that you do *not* want a package version present. For example,
+consider the command:
+
+    ]$ rez-env maya_utils '!maya-2015.6'
+
+This specifies that you require any version of *maya_utils*, but that any version of *maya* within
+2015.6 (and this includes 2015.6.1 and so on) is not acceptable.
 
 ### Weak Package References
 
-TODO
+The '~' operator is called the *weak reference* operator. It forces a package version to be within
+the specified range if present, but does not actually require the package. For example, consider
+the command:
+
+    ]$ rez-env foo '~nuke-9.rc2'
+
+This request may or may not pull in the *nuke* package, depending on the requirements of *foo*;
+However, if nuke *is* present, it must be within the version 9.rc2.
 
 ## Dependency Resolving
 
