@@ -30,9 +30,10 @@ Rez lets you describe the environment you want in a natural way. For example, yo
 * “...the latest houdini which works with boost-1.37.0”
 * “...PyQt-2.2 or greater, but less than PyQt-4.5.3”
 
-In many examples in this documentation we will use the *rez-env* command line tool. This tool takes
-a list of package requests and creates the resulting configured environment. It places you in a
-subshell - simply exit the shell to return to a non-configured environment.
+In many examples in this documentation we will use the
+[rez-env](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools#rez-env) command line tool. This
+tool takes a list of package requests and creates the resulting configured environment. It places
+you in a subshell - simply exit the shell to return to a non-configured environment.
 
 ## Versions
 
