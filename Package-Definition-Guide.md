@@ -73,9 +73,9 @@ for more details) that lets you do things such as:
 * source scripts;
 * print messages.
 
-In this example, the 'foo' package is appending a path to $PYTHONPATH, and appending a path to $PATH.
-The special string "{root}" will expand out to the install location of the package. This is a fairly
-typical example.
+In this example, the 'foo' package is appending a path to *PYTHONPATH*, and appending a path to
+*PATH*. The special string "{root}" will expand out to the install location of the package. This is
+a fairly typical example.
 
 ### config
 
