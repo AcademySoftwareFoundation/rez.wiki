@@ -143,7 +143,7 @@ foo-1+          | foo-1 or greater.                   | foo-1, foo-1.0, foo-1.2.
 foo-1.2+<2      | foo-1.2 or greater, but less than 2 | foo-1.2.0, foo-1.6.4, foo-1.99
 foo<2           | Any version of foo less than 2      | foo-1, foo-1.0.4
 foo==2.0.0      | Only version 2.0.0 exactly          | foo-2.0.0
-foo-1.3\|5+     | OR-d requests                       | foo-1.3.0, foo-6.0.0
+foo-1.3\|5+     | OR'd requests                       | foo-1.3.0, foo-6.0.0
 
 ### The Conflict Operator
 
@@ -169,10 +169,10 @@ however, if nuke *is* present, it must be within the version 9.rc2.
 
 Weak references are useful in certain cases. For example, applications such as *nuke* and *maya*
 sometimes ship with their own version of *python*. Their rez packages don't have a requirement on
-*python* for this reason (they have their own embedded version already). However often other python
-libraries are used both inside and outside of these applications, and those packages *do* have a
-python requirement. So, to make sure that they're using a compatible python version when used within
-the app, the app may define a *weak package reference* to their relevant python version, like so:
+*python* (they have their own embedded version already). However often other python libraries are
+used both inside and outside of these applications, and those packages *do* have a python
+requirement. So, to make sure that they're using a compatible python version when used within the
+app, the app may define a *weak package reference* to their relevant python version, like so:
 
     # in maya.yaml
     requires = [
@@ -300,7 +300,7 @@ rez-env, assuming that the package repository is from our earlier (foo, bah, eek
     foo-1.2   /packages/inhouse/foo/1.2
     bah-4     /packages/inhouse/bah/4
 
-    > ]$ _
+    > ]$ █
 
 The output of rez-env shows the original request, along with the matching resolve. It's the resolve
 that tells you what actual package versions are present in the newly resolved environment. Notice
