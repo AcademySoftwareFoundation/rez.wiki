@@ -3,22 +3,22 @@
 * [Basic Concepts](https://github.com/nerdvegas/rez/wiki/Basic-Concepts)
 * [Configuring Rez](https://github.com/nerdvegas/rez/wiki/Configuring-Rez)
 * [Package Commands](https://github.com/nerdvegas/rez/wiki/Package-Commands)
-* [Variants](https://github.com/nerdvegas/rez/wiki/Variants)
-* [Contexts](https://github.com/nerdvegas/rez/wiki/Contexts)
-* [The Resolve Graph](https://github.com/nerdvegas/rez/wiki/The-Resolve-Graph)
-* [Building Packages](https://github.com/nerdvegas/rez/wiki/Building-Packages)
-* [Releasing Packages](https://github.com/nerdvegas/rez/wiki/Releasing-Packages)
-* [Testing Packages](https://github.com/nerdvegas/rez/wiki/Testing-Packages)
-* [Timestamping](https://github.com/nerdvegas/rez/wiki/Timestamping)
-* [Package Filters](https://github.com/nerdvegas/rez/wiki/Package-Filters)
-* [Caching](https://github.com/nerdvegas/rez/wiki/Caching)
-* [Suites](https://github.com/nerdvegas/rez/wiki/Suites)
+* <s>[Variants](https://github.com/nerdvegas/rez/wiki/Variants)</s>
+* <s>[Contexts](https://github.com/nerdvegas/rez/wiki/Contexts)</s>
+* <s>[The Resolve Graph](https://github.com/nerdvegas/rez/wiki/The-Resolve-Graph)</s>
+* <s>[Building Packages](https://github.com/nerdvegas/rez/wiki/Building-Packages)</s>
+* <s>[Releasing Packages](https://github.com/nerdvegas/rez/wiki/Releasing-Packages)</s>
+* <s>[Testing Packages](https://github.com/nerdvegas/rez/wiki/Testing-Packages)</s>
+* <s>[Timestamping](https://github.com/nerdvegas/rez/wiki/Timestamping)</s>
+* <s>[Package Filters](https://github.com/nerdvegas/rez/wiki/Package-Filters)</s>
+* <s>[Caching](https://github.com/nerdvegas/rez/wiki/Caching)</s>
+* <s>[Suites](https://github.com/nerdvegas/rez/wiki/Suites)</s>
 * [Package Definition Guide](https://github.com/nerdvegas/rez/wiki/Package-Definition-Guide)
-* [Rez GUI](https://github.com/nerdvegas/rez/wiki/Rez-GUI)
-* [Advanced Topics](https://github.com/nerdvegas/rez/wiki/Advanced-Topics)
-* [Environment Variables](https://github.com/nerdvegas/rez/wiki/Environment-Variables)
-* [Command Line Tools](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools)
+* <s>[Rez GUI](https://github.com/nerdvegas/rez/wiki/Rez-GUI)</s>
+* <s>[Advanced Topics](https://github.com/nerdvegas/rez/wiki/Advanced-Topics)</s>
+* <s>[Environment Variables](https://github.com/nerdvegas/rez/wiki/Environment-Variables)</s>
+* <s>[Command Line Tools](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools)</s>
 * [Glossary](https://github.com/nerdvegas/rez/wiki/Glossary)
-* [Troubleshooting](https://github.com/nerdvegas/rez/wiki/Troubleshooting)
-* [FAQ](https://github.com/nerdvegas/rez/wiki/FAQ)
+* <s>[Troubleshooting](https://github.com/nerdvegas/rez/wiki/Troubleshooting)</s>
+* <s>[FAQ](https://github.com/nerdvegas/rez/wiki/FAQ)</s>
 * [Credits](https://github.com/nerdvegas/rez/wiki/Credits)
