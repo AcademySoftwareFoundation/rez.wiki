@@ -1,13 +1,13 @@
 - [Overview](#overview)
 - [Versions](#versions)
 - [Packages](#packages)
+- [Package Repositories](#package-repositories)
+- [Package Search Path](#package-search-path)
 - [Package Commands](#package-commands)
 - [Package Requests](#package-requests)
     - [The Conflict Operator](#the-conflict-operator)
     - [Weak References](#weak-references)
 - [Dependency Resolving](#dependency-resolving)
-- [Package Repositories](#package-repositories)
-- [Package Search Path](#package-search-path)
 - [Resolving An Environment](#resolving-an-environment)
     - [Putting It All Together](#putting-it-all-together)
 
@@ -117,6 +117,65 @@ further details of each attribute):
     def commands():
       env.PYTHONPATH.append("{root}/python")
       env.PATH.append("{root}/bin")
+
+## Package Repositories
+
+Packages are installed into package repositories. A package repository is a directory on disk, with
+packages and their versions laid out in a known structure underneath. Going on with our (foo, bah,
+eek) example, here is how the package repository might look:
+
+    /packages/inhouse/foo/1.1
+    /packages/inhouse/foo/1.2
+    /packages/inhouse/foo/1.3
+    /packages/inhouse/bah/2
+    /packages/inhouse/bah/3
+    /packages/inhouse/bah/4
+    /packages/inhouse/eek/2.5
+    /packages/inhouse/eek/2.6
+    /packages/inhouse/eek/2.7
+
+    # more detailed example of foo-1.1
+    /packages/inhouse/foo/1.1/package.py
+                             /python/<PYTHON FILES>
+                             /bin/<EXECUTABLES>
+
+Here we have a package repository under the directory /packages/inhouse. The actual package content
+(files, executables etc) is installed into each leaf-node version directory, as shown for foo-1.1.
+The package definition file, in this case 'package.py', is always stored at the root of the package -
+right under the version directory for that package.
+
+Re only requires that the package's *package.py* file is at the root of the package installation. The
+layout of the rest of the package - for example, the *python* and *bin* directories - is completely
+up to the package's own build to determine. You should expect to see a package's *commands* section
+match up with its installation though. For example, notice how the path for foo's python files and
+binaries match what its package commands specified from earlier - "{root}/python" and "{root}/bin"
+will expand to these paths respectively.
+
+## Package Search Path
+
+Rez finds packages using a search path in much the same way that python finds python modules using
+PYTHONPATH. You can find out what the search path is, using the rez command line tool rez-config
+(which you can also use to find any other rez setting):
+
+    ]$ rez-config packages_path
+    - /home/ajohns/packages
+    - /packages/inhouse
+    - /packages/vendor
+
+If the same package appears in two or more repositories on the search path, the earlier package is
+used in preference. This happens at the version level - an earlier package "foo-1.0.0" will hide a
+later package "foo-1.0.0", but not "foo-1.2.0".
+
+The example search path shown is a typical setting. There are some central repositories later in the
+search path, where packages are released to so everyone can use them. But there is also a local
+package path at the front of the search path. This is where packages go that are being locally
+developed by a user. Having this at the start of the searchpath allows developers to resolve
+environments that pull in test packages in preference to released ones, so they can test a package
+before releasing it for general use.
+
+You can change the packages search path in several ways. A common way is to set the REZ_PACKAGES_PATH
+environment variable; see [Configuring Rez](https://github.com/nerdvegas/rez/wiki/Configuring-Rez)
+for more configuration options.
 
 ## Package Commands
 
@@ -233,65 +292,6 @@ packages, that do not cause a conflict.
 
 Sometimes your request is impossible to fulfill. For example, the request ("foo-1.3", "bah-4") is
 not possible. In this case, the resolve will fail, and rez will inform you of the conflict.
-
-## Package Repositories
-
-Packages are installed into package repositories. A package repository is a directory on disk, with
-packages and their versions laid out in a known structure underneath. Going on with our (foo, bah,
-eek) example, here is how the package repository might look:
-
-    /packages/inhouse/foo/1.1
-    /packages/inhouse/foo/1.2
-    /packages/inhouse/foo/1.3
-    /packages/inhouse/bah/2
-    /packages/inhouse/bah/3
-    /packages/inhouse/bah/4
-    /packages/inhouse/eek/2.5
-    /packages/inhouse/eek/2.6
-    /packages/inhouse/eek/2.7
-
-    # more detailed example of foo-1.1
-    /packages/inhouse/foo/1.1/package.py
-                             /python/<PYTHON FILES>
-                             /bin/<EXECUTABLES>
-
-Here we have a package repository under the directory /packages/inhouse. The actual package content
-(files, executables etc) is installed into each leaf-node version directory, as shown for foo-1.1.
-The package definition file, in this case 'package.py', is always stored at the root of the package -
-right under the version directory for that package.
-
-Re only requires that the package's *package.py* file is at the root of the package installation. The
-layout of the rest of the package - for example, the *python* and *bin* directories - is completely
-up to the package's own build to determine. You should expect to see a package's *commands* section
-match up with its installation though. For example, notice how the path for foo's python files and
-binaries match what its package commands specified from earlier - "{root}/python" and "{root}/bin"
-will expand to these paths respectively.
-
-## Package Search Path
-
-Rez finds packages using a search path in much the same way that python finds python modules using
-PYTHONPATH. You can find out what the search path is, using the rez command line tool rez-config
-(which you can also use to find any other rez setting):
-
-    ]$ rez-config packages_path
-    - /home/ajohns/packages
-    - /packages/inhouse
-    - /packages/vendor
-
-If the same package appears in two or more repositories on the search path, the earlier package is
-used in preference. This happens at the version level - an earlier package "foo-1.0.0" will hide a
-later package "foo-1.0.0", but not "foo-1.2.0".
-
-The example search path shown is a typical setting. There are some central repositories later in the
-search path, where packages are released to so everyone can use them. But there is also a local
-package path at the front of the search path. This is where packages go that are being locally
-developed by a user. Having this at the start of the searchpath allows developers to resolve
-environments that pull in test packages in preference to released ones, so they can test a package
-before releasing it for general use.
-
-You can change the packages search path in several ways. A common way is to set the REZ_PACKAGES_PATH
-environment variable; see [Configuring Rez](https://github.com/nerdvegas/rez/wiki/Configuring-Rez)
-for more configuration options.
 
 ## Resolving An Environment
 
