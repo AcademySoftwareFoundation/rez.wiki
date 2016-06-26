@@ -22,6 +22,7 @@
     - [getenv](#getenv)
     - [implicits](#implicits)
     - [info](#info)
+    - [literal](#literal)
     - [request](#request)
     - [resolve](#resolve)
     - [root](#root)
@@ -369,6 +370,16 @@ configuration setting.
     info("floob version is %s", resolve.floob.version)
 
 Prints to standard out.
+
+### literal
+*Function*
+
+    env.FOO = literal("this {root} will not expand")
+
+Inhibits expansion of object and environment variable references. You can also chain together
+*literal* and *expandable* functions like so:
+
+    env.FOO = literal("the value of {root} is").expandable("{root}")
 
 ### request
 *Dict-like object*
