@@ -2,6 +2,10 @@
 - [Order Of Command Execution](#order-of-command-execution)
 - [Variable Appending And Prepending](#variable-appending-and-prepending)
 - [String Expansion](#string-expansion)
+    - [Object Expansion](#object-expansion)
+    - [Environment Variable Expansion](#environment-variable-expansion)
+    - [Literal Strings](#literal-strings)
+    - [Explicit String Expansion](#explicit-string-expansion)
 - [Pre And Post Commands](#pre-and-post-commands)
 - [A Largish Example](#a-largish-example)
 - [Objects](#objects)
@@ -114,6 +118,8 @@ incorrectly, import the system version.
 
 ## String Expansion
 
+### Object Expansion
+
 Any of the objects available to you in a *commands* section can be referred to in formatted strings
 that are passed to rex functions such as *setenv* and so on. For example, consider the code:
 
@@ -132,9 +138,43 @@ Object string expansion is also supported when setting an environment variable v
 
     env.FOO_LIC = "{this.root}/lic"
 
-> [[media/icons/info.png]] Object string expansion occurs **only** when a string is passed to a rex
-function, or to the *env* object. For example the simple statement *var = "{root}/bin"* would not
-expand "{root}" into *var*.
+### Environment Variable Expansion
+
+Environment variable expansion is also supported when passed to rex functions. The syntaxes *$FOO*
+and *${FOO}* are supported, regardless of the syntax supported by the target shell.
+
+### Literal Strings
+
+You can use the [literal](#literal) function to inhibit object- and environment variable- string
+expansion. For example, the following code will set the environment variable to the literal string:
+
+    env.TEST = literal("this {root} will not expand")
+
+There is also an expandable function, which matches the default behavior. You wouldn't typically
+use this function; however, you can define a string containing literal and expandable parts by
+chaining together *literal* and *expandable*:
+
+    env.DESC = literal("the value of {root} is").expandable("{root}")
+
+### Explicit String Expansion
+
+Object string expansion usually occurs **only** when a string is passed to a rex function, or to
+the *env* object. For example the simple statement *var = "{root}/bin"* would not expand "{root}"
+into *var*. However, you can use the [expandvars](#expandvars) function to enable this behavior
+explicitly:
+
+    var = expandvars("{root}/bin")
+
+The *expandvars* and *expandable* functions are slightly different - *expandable* will generate a
+shell variable assignment that will expand out; *expandvars* will expand the value immediately.
+
+This table illustrates the difference between *literal*, *expandable* and *expandvars*:
+
+package command                 | equivalent bash command
+--------------------------------|------------------------
+env.FOO = literal("${USER}")    | export FOO='${USER}'
+env.FOO = expandable("${USER}") | export FOO="${USER}"
+env.FOO = expandvars("${USER}") | export FOO="jbloggs"
 
 ## Pre And Post Commands
 

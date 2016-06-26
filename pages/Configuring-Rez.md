@@ -72,11 +72,19 @@ Rex command "resetenv" instead of "setenv". However, you can also turn off this
 behaviour globally - for certain variables, by adding them to "resetting_variables",
 and for all variables, by setting "all_resetting_variables" to true.
 
+### allow_unversioned_packages
+
+    allow_unversioned_packages = True
+
+If True, unversioned packages are allowed. Solve times are slightly better if
+this value is False.
+
 ### bind_module_path
 
     bind_module_path = []
 
-Search path for bind modules
+Search path for bind modules. The *rez-bind* tool uses these modules to create
+rez packages that reference existing software already installed on the system.
 
 ### browser
 
@@ -109,13 +117,17 @@ during builds.
 
     cache_listdir = True
 
-Cache directory traversals
+Cache directory traversals to memcached, if enabled. Updated directory entries
+will still be read correctly (ie, the cache invalidates when the filesystem
+changes).
 
 ### cache_package_files
 
     cache_package_files = True
 
-Cache package file reads
+Cache package file reads to memcached, if enabled. Updated package files will
+still be read correctly (ie, the cache invalidates when the filesystem
+changes).
 
 ### catch_rex_errors
 
@@ -168,7 +180,7 @@ Print info whenever a file is loaded from disk.
 
     debug_memcache = False
 
-Debug memcache usage. As well as printing debugging info to stdout,it also
+Debug memcache usage. As well as printing debugging info to stdout, it also
 sends human-readable strings as memcached keys (that you can read by running
 "memcached -vv" as the server)
 
@@ -484,7 +496,7 @@ incorrect behaviour within a resolved environment.
 
     plugin_path = []
 
-Search path for plugins
+Search path for rez plugins.
 
 ### prefix_prompt
 
@@ -542,7 +554,9 @@ and for all variables, by setting "all_resetting_variables" to true.
 
     resolve_caching = True
 
-Use available caching mechanisms to speed up resolves when applicable.
+Cache resolves to memcached, if enabled. Note that these cache entries will be
+correctly invalidated if, for example, a newer package version is released that
+would change the result of an existing resolve.
 
 ### resource_caching_maxsize
 
@@ -595,7 +609,7 @@ environment. Valid values are:
 
 ### rxt_as_yaml
 
-    rxt_as_yaml = True
+    rxt_as_yaml = False
 
 If this is true, rxt files are written in yaml format. If false, they are
 written in json, which is a LOT faster. You would only set to true for
