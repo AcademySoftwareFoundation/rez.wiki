@@ -4,73 +4,96 @@
 - [What Is Rez For?](#what-is-rez-for)
 - [What Problem Does Rez Solve?](#what-problem-does-rez-solve)
 
+
 ## What Is Rez?
 
-Rez is a cross-platform software package management API and set of tools. Rez can build and install
-packages, and resolve environments at runtime using use a dependency resolution algorithm to avoid
-version conflicts. Both third party and internally developed packages can be made into Rez packages,
-and any kind of package (python, compiled, etc) is supported.
+Rez is a cross-platform package manager with a difference. Using Rez you can create
+standalone environments configured for a given set of packages. However, unlike many
+other package managers, packages are not installed into these standalone environments.
+Instead, all package versions are installed into a central repository, and standalone
+environments reference these existing packages. This means that configured environments
+are lightweight, and very fast to create, often taking just a few seconds to configure
+dispite containing hundreds of packages.
 
-In its simplest use case, rez takes a *request* - a list of required packages - and produces a
-*resolve* - a list of packages that satisfy the requirements. The resolve will include packages that
-the requested packages depend on. This resolve can then be used to create a configured environment
-that the user can run a command in, or open an interative shell in.
+[[media/other_pkg_mgr.png]]
 
-The main tools are:
+Rez takes a list of package requests, and constructs the target environment, resolving
+all the necessary package dependencies. Any type of software package is supported -
+compiled, python, applications and libraries.
 
-* [rez-env](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools#rez-env): Creates a configured
-  shell containing a set of requested packages. Supports *bash*, *tcsh* and *cmd* (Windows), and can
-  be extended to other shells.
 
-* [rez-build](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools#rez-build): Builds a package
-  of any type (python, C++ etc), and installs it locally for testing. Supports *cmake*, and can be
-  extended to other build systems.
+## The Basics
 
-* [rez-release](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools#rez-release): Builds and
-  centrally deploys a package, and updates the associated source control repository (creating tags
-  etc). Supports *git*, *mercurial* and *svn*, and can be extended to other repository types.
+Packages are stored in repositories on disk. Each package has a single concise
+definition file (*package.py*) that defines its dependencies, its commands (how it
+configures the environment containing it), and other metadata. For example, the
+following is the package definition file for the popular *requests* python module:
 
-* [rez-gui](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools#rez-gui): A fully fledged
-  graphical interface for creating resolved environments, launching tools and comparing different
-  environments.
+    name = "requests"
 
-To see a listing of all the command line tools that rez provides, see
-[here](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools).
+    version = "2.8.1"
 
-## What Is Rez For?
+    authors = ["Kenneth Reitz"]
 
-Rez was primarily designed to quickly construct configured environments from a large number of
-package versions. For example, a user might need an environment containing Python 2.6, while at the
-same time, another user may need an environment containing Python 2.7, and the latest version of the
-'requests' python module. Rez does not download and install these packages on request; rather, the
-packages are already available in one or more repositories on disk (typically on an NFS and available
-to all users), and rez focuses on using these packages to resolve dependencies and configure new
-environments as quickly as possible. Over time build and release functionality was added to rez, so
-that new packages can be created and deployed to these disk repositories in a standard way, so that
-all users can consume them.
+    requires = [
+        "python-2.7+"
+    ]
 
-Rez is aimed at companies or individuals who create and manage package versions, and need a way to
-switch between environments that use different versions of these packages.
+    def commands():
+        env.PYTHONPATH.append("{root}/python")
 
-## What Problem Does Rez Solve?
+This package requires python-2.7 or greater. When used, the 'python' subdirectory
+within its install location is appended to the PYTHONPATH environment variable.
 
-Rez was written primarily to service the visual effects (VFX) industry, but in theory could be used
-in any software industry. In VFX, it is typical that developers produce many updates of different
-code bases (packages). A studio is almost always working on multiple productions (movies, commercials)
-at once, and these productions very often have different needs, and will need to use different
-versions of packages at any given time.
+When an environment is created with the rez API or *rez-env* tool, a dependency
+resolution algorithm tracks package requirements and resolves to a list of needed
+packages. The commands from these packages are concatenated and evaluated, resulting
+in a configured environment. Rez is able to configure environments containing
+hundreds of packages, often within a few seconds. Resolves can also be saved to file,
+and when re-evaluated later will reconstruct the same environment once more.
 
-For example, one show might be early in production and will want to use the latest version of an
-internally developed animation plugin; at the same time, another production is nearing completion,
-and uses the same plugin, however they do not want to use the latest version in case it introduces
-bugs and interferes with their ability to deliver finalized shots on time. Rez provides the means
-for these different shows to define their own package requirements.
 
-It is important to note that rez is not a *production management system*, it is a
-*package configuration system*. To illustrate the difference, consider:
+## Examples
 
-*Package configuration* answers the question, “if I want this set of packages to function within a
-single environment, what set of packages, environment variables etc do I actually need?”
+This example places the user into a resolved shell containing the requested packages:
 
-Whereas *production management* answers the question, “What set of packages do I need in this area
-of production, and how do I manage adding new packages, and updating versions?”
+    ]$ rez-env requests-2.2+ python-2.6 'pymongo-0+<2.7'
+
+    You are now in a rez-configured environment.
+
+    resolved by ajohns@nn188.somewhere.com, on Wed Feb 26 15:56:20 2014, using Rez v2.0.0
+
+    requested packages:
+    requests-2.2+
+    python-2.6
+    pymongo-0+<2.7
+
+    resolved packages:
+    python-2.6.8    /software/ext/python/2.6.8
+    platform-linux  /software/ext/platform/linux
+    requests-2.2.1  /software/ext/requests/2.2.1/python-2.6
+    pymongo-2.6.3   /software/ext/pymongo/2.6.3
+    arch-x86_64     /software/ext/arch/x86_64
+
+    > ]$ _
+
+This example creates an environment containing the package 'houdini' version 12.5
+or greater, and runs the command 'hescape -h' inside that environment:
+
+    ]$ rez-env houdini-12.5+ -- hescape -h
+    Usage: hescape [-foreground] [-s editor] [filename ...]
+    -h: output this usage message
+    -s: specify starting desktop by name
+    -foreground: starts process in foreground
+
+Resolved environments can also be created via the API:
+
+    >>> import subprocess
+    >>> from rez.resolved_context import ResolvedContext
+    >>>
+    >>> r = ResolvedContext(["houdini-12.5+", "houdini-0+<13", "java", "!java-1.8+"])
+    >>> p = r.execute_shell(command='which hescape', stdout=subprocess.PIPE)
+    >>> out, err = p.communicate()
+    >>>
+    >>> print out
+    '/software/ext/houdini/12.5.562/bin/hescape'

@@ -20,6 +20,7 @@ Michael Morehouse<br>
 Robert Minsk<br>
 Dugan Chen<br>
 Sebastian Elsner<br>
+Zach Lewis<br>
 Fabien Castan<br></i>
 </p>
 
