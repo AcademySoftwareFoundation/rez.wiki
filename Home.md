@@ -21,6 +21,7 @@ dispite containing hundreds of packages.
 <br><i>Typical package managers install packages into an environment</i>
 </p>
 
+<br>
 <p align="center">
 <a href="https://github.com/nerdvegas/rez/wiki/media/rez_pkg_mgr.png">
 <img src="https://github.com/nerdvegas/rez/wiki/media/rez_pkg_mgr.png"></a>
