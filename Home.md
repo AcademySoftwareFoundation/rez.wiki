@@ -15,7 +15,10 @@ environments reference these existing packages. This means that configured envir
 are lightweight, and very fast to create, often taking just a few seconds to configure
 dispite containing hundreds of packages.
 
-[[media/other_pkg_mgr.png]]
+<p align="center">
+<a href="https://github.com/nerdvegas/rez/wiki/media/other_pkg_mgr.png">
+<img src="https://github.com/nerdvegas/rez/wiki/media/other_pkg_mgr.png">
+</a></p>
 
 Rez takes a list of package requests, and constructs the target environment, resolving
 all the necessary package dependencies. Any type of software package is supported -
