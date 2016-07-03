@@ -18,6 +18,7 @@ dispite containing hundreds of packages.
 <p align="center">
 <a href="https://github.com/nerdvegas/rez/wiki/media/other_pkg_mgr.png">
 <img src="https://github.com/nerdvegas/rez/wiki/media/other_pkg_mgr.png">
+<i>Typical package managers install packages into an environment</i>
 </a></p>
 
 Rez takes a list of package requests, and constructs the target environment, resolving
