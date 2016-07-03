@@ -21,6 +21,7 @@ dispite containing hundreds of packages.
 <br><i>Typical package managers install packages into an environment</i>
 </p>
 
+<br>
 Rez takes a list of package requests, and constructs the target environment, resolving
 all the necessary package dependencies. Any type of software package is supported -
 compiled, python, applications and libraries.
