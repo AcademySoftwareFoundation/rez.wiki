@@ -1,8 +1,8 @@
 [[media/rez_banner_128.png]]
 
 - [What Is Rez?](#what-is-rez)
-- [What Is Rez For?](#what-is-rez-for)
-- [What Problem Does Rez Solve?](#what-problem-does-rez-solve)
+- [The Basics](#the-basics)
+- [Examples](#examples)
 
 
 ## What Is Rez?
@@ -67,7 +67,8 @@ and when re-evaluated later will reconstruct the same environment once more.
 
 ## Examples
 
-This example places the user into a resolved shell containing the requested packages:
+This example places the user into a resolved shell containing the requested packages,
+using the [rez-env](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools#rez-env) tool:
 
     ]$ rez-env requests-2.2+ python-2.6 'pymongo-0+<2.7'
 
