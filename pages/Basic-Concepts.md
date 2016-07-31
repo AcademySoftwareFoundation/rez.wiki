@@ -238,7 +238,7 @@ used both inside and outside of these applications, and those packages *do* have
 requirement. So, to make sure that they're using a compatible python version when used within the
 app, the app may define a *weak package reference* to their relevant python version, like so:
 
-    # in maya.yaml
+    # in maya's package.py
     requires = [
       "~python-2.7.3"
     ]
