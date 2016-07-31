@@ -21,6 +21,27 @@ It is fairly typical to provide your site-specific rez settings in a file that t
 variable *REZ_CONFIG_FILE* is then set to for all your users. Note that you do not need to provide
 a copy of all settings in this file - just provide those that are changed from the defaults.
 
+## String Expansions
+
+The following string expansions occur on all configuration settings:
+
+* Any environment variable reference, in the form *${HOME}*;
+* Any property of the *system* object, eg *{system.platform}*.
+
+The *system* object has the following attributes:
+
+* platform: The platform, eg 'linux';
+* arch: The architecture, eg 'x86_64';
+* os: The operating system, eg 'Ubuntu-12.04';
+* user: The current user's username;
+* home: Current user's home directory;
+* fqdn: Fully qualified domain name, eg 'somesvr.somestudio.com';
+* hostname: Host name, eg 'somesvr';
+* domain: Domain name, eg 'somestudio.com';
+* rez_version: Version of rez, eg '2.0.1'.
+
+## Commandline Tool
+
 You can use the *rez-config* command line tool to see what the current configured settings are.
 Called with no arguments, it prints all settings; if you specify an argument, it prints out just
 that setting:
