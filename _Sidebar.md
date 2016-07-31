@@ -1,5 +1,5 @@
 * [Home](https://github.com/nerdvegas/rez/wiki)
-* <s>[Getting Started](https://github.com/nerdvegas/rez/wiki/Getting-Started)</s>
+* [Getting Started](https://github.com/nerdvegas/rez/wiki/Getting-Started)
 * [Basic Concepts](https://github.com/nerdvegas/rez/wiki/Basic-Concepts)
 * [Configuring Rez](https://github.com/nerdvegas/rez/wiki/Configuring-Rez)
 * [Package Commands](https://github.com/nerdvegas/rez/wiki/Package-Commands)
