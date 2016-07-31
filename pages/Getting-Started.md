@@ -100,8 +100,12 @@ like any other package:
     All 1 build(s) were successful.
 
 You have just built your first package, and installed it to the *local package path*, which defaults
-to (and is usually kept as) *$HOME/packages*. You can use the *rez-env* tool to request a configured
-environment containing your package:
+to (and is usually kept as) *$HOME/packages*.
+
+
+## Testing Your Package
+
+You can use the *rez-env* tool to request a configured environment containing your package:
 
     ]$ rez-env hello_world
 
