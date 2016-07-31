@@ -105,6 +105,11 @@ attribute):
       env.PYTHONPATH.append("{root}/python")
       env.PATH.append("{root}/bin")
 
+The *requires* section defines the requirements of the package. The *commands* section describes
+what happens when this package is added to an environment. Here, the *bin* directory in the package
+installation is appended to *PATH*, and similarly the *python* subdirectory is appended to
+*PYTHONPATH*.
+
 ## Package Repositories
 
 Packages are installed into package repositories. A package repository is a directory on disk, with
@@ -112,14 +117,14 @@ packages and their versions laid out in a known structure underneath. Going on w
 eek) example, here is how the package repository might look:
 
     /packages/inhouse/foo/1.1
-    /packages/inhouse/foo/1.2
-    /packages/inhouse/foo/1.3
+                         /1.2
+                         /1.3
     /packages/inhouse/bah/2
-    /packages/inhouse/bah/3
-    /packages/inhouse/bah/4
+                         /3
+                         /4
     /packages/inhouse/eek/2.5
-    /packages/inhouse/eek/2.6
-    /packages/inhouse/eek/2.7
+                         /2.6
+                         /2.7
 
     # more detailed example of foo-1.1
     /packages/inhouse/foo/1.1/package.py
@@ -240,6 +245,26 @@ app, the app may define a *weak package reference* to their relevant python vers
 
 This example ensures that any package that uses python, will use the version compatible with maya
 when maya is present in the environment.
+
+## Implicit Packages
+
+The *implicit packages* are a list of package requests that are automatically added to every rez
+request (for example, when you use *rez-env*). They are set by the configuration setting
+*implicit_packages*. The default setting looks like so:
+
+  implicit_packages = [
+      "~platform=={system.platform}",
+      "~arch=={system.arch}",
+      "~os=={system.os}",
+  ]
+
+Rez models the current system - the platform, architecture and operating systems - as packages
+themselves. The default implicits are a set of *weak requirements* on each of *platform*, *arch* and
+*os*. This ensures that if any platform-dependent package is requested, the platform, architecture
+and/or operating system it depends on, matches the current system.
+
+The list of implicits that were used in a request are printed by *rez-env* when you enter the newly
+configured subshell, and are also printed by the *rez-context* tool.
 
 ## Dependency Resolving
 
