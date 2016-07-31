@@ -207,7 +207,8 @@ Print packages that are excluded from the resolve, and the filter rule responsib
 
     debug_package_release = False
 
-Print debugging info such as VCS commands during package release
+Print debugging info such as VCS commands during package release. Note that
+rez-pip installations are controlled with this setting also.
 
 ### debug_plugins
 
@@ -491,6 +492,28 @@ all variables are considered parent variables, and the value of "parent_variable
 is ignored. Be aware that if you make variables such as PATH, PYTHONPATH or
 app plugin paths parent variables, you are exposing yourself to potentially
 incorrect behaviour within a resolved environment.
+
+### platform_map
+
+    platform_map = {}
+
+Override platform values from Platform.os and arch.
+This is useful as Platform.os might show different
+values depending on the availability of lsb-release on the system.
+The map supports regular expression e.g. to keep versions.
+Please note that following examples are not necessarily recommendations.
+
+platform_map = {
+    "os": {
+        r"Scientific Linux-(.*)": r"Scientific-\1",                 # Scientific Linux-x.x -> Scientific-x.x
+        r"Ubuntu-14.\d": r"Ubuntu-14",                              # Any Ubuntu-14.x      -> Ubuntu-14
+        r'CentOS Linux-(\d+)\.(\d+)(\.(\d+))?': r'CentOS-\1.\2', '  # Centos Linux-X.Y.Z -> CentOS-X.Y
+    },
+    "arch": {
+        "x86_64": "64bit",                                          # Maps both x86_64 and amd64 -> 64bit
+        "amd64": "64bit",
+    },
+}
 
 ### plugin_path
 
