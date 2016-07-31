@@ -252,11 +252,11 @@ The *implicit packages* are a list of package requests that are automatically ad
 request (for example, when you use *rez-env*). They are set by the configuration setting
 *implicit_packages*. The default setting looks like so:
 
-  implicit_packages = [
-      "~platform=={system.platform}",
-      "~arch=={system.arch}",
-      "~os=={system.os}",
-  ]
+    implicit_packages = [
+        "~platform=={system.platform}",
+        "~arch=={system.arch}",
+        "~os=={system.os}",
+    ]
 
 Rez models the current system - the platform, architecture and operating systems - as packages
 themselves. The default implicits are a set of *weak requirements* on each of *platform*, *arch* and
