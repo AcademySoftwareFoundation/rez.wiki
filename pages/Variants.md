@@ -54,9 +54,41 @@ The anatomy of a package with variants is illustrated in the following diagram:
 </a></p>
 
 The *root* of a package is the root directory of its current variant (the one
-the current environment is configured to use); the *base* if a package is the
+the current environment is configured to use); the *base* of a package is the
 directory containing its variants. In a package that does not have variants,
 *base* and *root* are the same.
+
+## Platform As Variant
+
+It is not uncommon to see the platform, architecture and/or operating system
+packages in package variants (recall that rez represents these as packages). For
+example, you might see variants like this:
+
+    # in package.py
+    variants = [
+        ["platform-linux", "arch-x86_64", "os-Ubuntu-12.04"],
+        ["platform-linux", "arch-x86_64", "os-Ubuntu-16.04"]
+    ]
+
+This indicates that the package has been built for multiple platforms. The correct
+variant will be selected for you, because you probably have the relevant
+[implicit packages](https://github.com/nerdvegas/rez/wiki/Basic-Concepts#implicit-packages)
+set to limit packages to the current platform.
+
+## Single Variants
+
+You may often see packages with just one variant. There are two reasons for this:
+
+* *Future proofing*. Let's say you have a compiled package that links against python.
+  It may currently support *python-2.7*, however it's conceivable that support for
+  newer python versions may be added later. It is not possible to add new variants
+  to a package that does not have any; so by adding the *python-2.7* variant now,
+  you can add variants later without needing to move to a newer version.
+* *Installation path*. People often expect to see platform, architecture and/or
+  operating system information in the installation path of a piece of software (and
+  may also expect the same of python version, or other core packages). By putting
+  these dependencies into a variant, we ensure that they appear in the installation
+  path of the package.
 
 ## Why Use Variants?
 
@@ -70,6 +102,3 @@ The problem gets worse if you have multiple dependencies with varying versions.
 Variants solve that problem - you simply add another boost variant to your library,
 and other dependent packages are not affected. Rez will correctly select the
 package variant that does not conflict with the resolved environment.
-
-## Platform As Variant
-
