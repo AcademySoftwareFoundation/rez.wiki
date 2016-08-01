@@ -179,6 +179,18 @@ exclusive, we can't make guarantees. A resolve is still deterministic - you aren
 going to get differing results when requesting the same environment - but predicting
 which variant you'll get can be tricky.
 
+Consider the following request:
+
+    ]$ rez-env geocache maya animtools-1.4
+
+We would expect to get the *maya-2016* variant of *geocache*. However, what if
+*animtools* requires *maya-2017*? This makes the first *geocache* variant impossible
+to select, since a conflict would occur, and so the *houdini* variant of *geocache*
+will be selected - quite possibly not what you expected.
+
+> [[media/icons/under_construction.png]] I plan on adding a new package request
+> syntax, that is able to explicitly select package variants. This will avoid the
+> ambiguity in cases like the one described here.
 
 ## Why Use Variants?
 
