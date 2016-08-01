@@ -147,9 +147,9 @@ Here is an example showing how to override settings using your own configuration
 
 Following is an alphabetical list of rez settings.
 
-> [[media/icons/info.png]] Note that this has been generated automatically from the
-> *rezconfig.py* file in the rez source, so you can also refer to that file for the
-> same information.
+> [[media/icons/info.png]] Note that this list has been generated automatically
+> from the *rezconfig.py* file in the rez source, so you can also refer to that
+> file for the same information.
 
 ### all_parent_variables
 
