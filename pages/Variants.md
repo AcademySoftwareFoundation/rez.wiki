@@ -90,6 +90,87 @@ You may often see packages with just one variant. There are two reasons for this
   these dependencies into a variant, we ensure that they appear in the installation
   path of the package.
 
+## Variant Selection
+
+As mentioned, rez will automatically select the correct variant of a package
+depending on the environment being resolved. For example, consider:
+
+    ]$ rez-env my_maya_plugin maya-2017 -- echo '$REZ_MY_MAYA_PLUGIN_ROOT'
+    /rez/packages/my_maya_plugin/1.0.0/maya-2017
+    ]$ rez-env my_maya_plugin maya-2016 -- echo '$REZ_MY_MAYA_PLUGIN_ROOT'
+    /rez/packages/my_maya_plugin/1.0.0/maya-2016.sp2
+
+You can see how the correct variant (ie the one that does not conflict with other
+packages in the request) has been selected. But what if both variants are valid
+for the given request? Consider:
+
+    ]$ rez-env my_maya_plugin -- echo '$REZ_MY_MAYA_PLUGIN_ROOT'
+    /rez/packages/my_maya_plugin/1.0.0/maya-2017
+
+Here *maya* was not in the request. Either variant of *my_maya_plugin* would have
+satisfied the request, since we have not specified which version of maya we actually
+want.
+
+By default, rez will prefer the variant with the higher-versioned packages, which
+is why the *maya-2017* variant was selected in this example. If there are
+multiple packages in the variant, priority is given to those that were in the request
+list, if any; following that, priority is given to packages listed earlier in the
+variant. For example, consider:
+
+    name = "foo"
+
+    variants = [
+        ["python-2.6", "maya-2017"],
+        ["python-2.7", "maya-2016"]
+    ]
+
+If I run "rez-env foo", which variant will I get? The answer is not clear. In this
+case it will be the second variant, since *python* is given priority (it is the
+first listed package in the variant), and the second variant has the higher version
+of python. However, if I ran "rez-env foo maya", I would get the *first* variant -
+because priority is now given to *maya*, because it's listed in my request, and the
+first variant has the higher version of maya.
+
+The rez setting
+[variant_select_mode](https://github.com/nerdvegas/rez/wiki/Configuring-Rez#variant_select_mode)
+affects this selection behavior. The default mode just described is *version_priority*,
+but there is another mode - *intersection_priority*. In this mode, variants are
+preferred that have *the most number of packages present in the request*; version
+priority is secondary in this mode.
+
+### Mutual Exclusivity
+
+In all the examples we've seen so far, a package's variants have been mutually
+exclusive. For example, you cannot have both *python-2.6* and *python-2.7* in the
+same environment, so when we request "foo python-2.6" we can be sure of which
+variant we will get.
+
+Variants, however, do not need to be mutually exclusive. In fact, you may use
+variants in order to provide support for different DCCs for your package. Consider
+a package with the following variants:
+
+    name = "geocache"
+
+    variants = [
+        ["maya-2016"],
+        ["houdini-14"]
+    ]
+
+Which variant will I get if I run "rez-env geocache"? Behavior in this case is
+undefined - rez gives no guarantees as to which variant will be selected. We cannot
+meaningfully compare version numbers across packages, so maya will not have preference
+simply because 2016 > 14. However, *version_priority* mode does give priority to
+packages listed in the request. So if we ran "rez-env geocache maya", we will get
+the first variant... probably.
+
+#### Probably?
+
+The operative word here is *preference*. Because the variants are not mutually
+exclusive, we can't make guarantees. A resolve is still deterministic - you aren't
+going to get differing results when requesting the same environment - but predicting
+which variant you'll get can be tricky.
+
+
 ## Why Use Variants?
 
 Variants are a powerful mechanism in rez. They avoid the need to maintain separate
