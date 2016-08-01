@@ -145,7 +145,7 @@ The rez setting
 affects this selection behavior. The default mode just described is *version_priority*,
 but there is another mode - *intersection_priority*. In this mode, variants are
 preferred that have *the most number of packages present in the request*; version
-priority is secondary in this mode.
+priority is secondary.
 
 ### Mutual Exclusivity
 
