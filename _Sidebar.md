@@ -3,7 +3,7 @@
 * [Basic Concepts](https://github.com/nerdvegas/rez/wiki/Basic-Concepts)
 * [Configuring Rez](https://github.com/nerdvegas/rez/wiki/Configuring-Rez)
 * [Package Commands](https://github.com/nerdvegas/rez/wiki/Package-Commands)
-* <s>[Variants](https://github.com/nerdvegas/rez/wiki/Variants)</s>
+* [Variants](https://github.com/nerdvegas/rez/wiki/Variants)
 * <s>[Contexts](https://github.com/nerdvegas/rez/wiki/Contexts)</s>
 * <s>[The Resolve Graph](https://github.com/nerdvegas/rez/wiki/The-Resolve-Graph)</s>
 * <s>[Building Packages](https://github.com/nerdvegas/rez/wiki/Building-Packages)</s>
