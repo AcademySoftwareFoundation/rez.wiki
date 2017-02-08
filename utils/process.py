@@ -397,16 +397,6 @@ def create_contributors_md(srcpath):
     return '\n'.join(md)
 
 
-def expand_content_links(content):
-    regex = r.compile('\[\[([a-zA-Z_]+):([a-zA-Z_\-#]+)\]\]')
-
-    def repl(m):
-        label, anchor = m.groups()
-        return "[%s](https://github.com/nerdvegas/rez/wiki/%s)" % (label, anchor)
-
-    return regex.sub(repl, content)
-
-
 ################################################################################
 # Main
 ################################################################################
@@ -475,7 +465,5 @@ if __name__ == '__main__':
         content = markdown_toclify(input_file=src,
                                    no_toc_header=True,
                                    github=True)
-
-        #content = expand_content_links(content)
 
         output_markdown(content, dest)

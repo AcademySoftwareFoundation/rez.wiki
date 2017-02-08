@@ -32,10 +32,9 @@ Rez lets you describe the environment you want in a natural way. For example, yo
 * “...PyQt-2.2 or greater, but less than PyQt-4.5.3”
 
 In many examples in this documentation we will use the
-[rez-env](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools#rez-env) command line tool. This
-tool takes a list of package requests and creates the resulting configured environment. It places
-you in a subshell - simply exit the shell to return to a non-configured environment.
-[rez-env](Command-Line-Tools#rez-env)
+[rez-env](Command-Line-Tools#rez-env) command line tool. This tool takes a list of package
+requests and creates the resulting configured environment. It places you in a subshell - simply
+exit the shell to return to a non-configured environment.
 
 ## Versions
 
@@ -97,9 +96,8 @@ describes everything we need to know about the package in order to use it. Rez m
 package, whether it be a python package, compiled package, or simply build code or configuration
 data.
 
-Here is an example package definition file (see
-[here](https://github.com/nerdvegas/rez/wiki/Package-Definition-Guide) for further details of each
-attribute):
+Here is an example package definition file (see [here](Package-Definition-Guide) for further details
+of each attribute):
 
     name = "foo"
 
@@ -181,8 +179,7 @@ environments that pull in test packages in preference to released ones, so they 
 before releasing it for general use.
 
 You can change the packages search path in several ways. A common way is to set the REZ_PACKAGES_PATH
-environment variable; see [Configuring Rez](https://github.com/nerdvegas/rez/wiki/Configuring-Rez)
-for more configuration options.
+environment variable; see [Configuring Rez](Configuring-Rez) for more configuration options.
 
 ## Package Commands
 
@@ -197,9 +194,8 @@ Consider this commands example:
       env.PATH.append("{root}/bin")
 
 This is a typical example, where a package adds its source path to *PYTHONPATH*, and its tools to
-*PATH*. See [here](https://github.com/nerdvegas/rez/wiki/Package-Commands) for details on what can
-be done within the *commands* section, as well as details on what order package commands are
-executed in.
+*PATH*. See [here](Package-Commands) for details on what can be done within the *commands* section, \
+as well as details on what order package commands are executed in.
 
 ## Package Requests
 
@@ -384,5 +380,4 @@ The digram shows the following operations occurring:
 
 The order of package command execution depends on package dependencies, and the order that packages
 were requested in. See
-[here](https://github.com/nerdvegas/rez/wiki/Package-Commands#order-of-command-execution) for
-more details.
+[here](Package-Commands#order-of-command-execution) for more details.
