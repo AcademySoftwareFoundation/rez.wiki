@@ -35,6 +35,7 @@ In many examples in this documentation we will use the
 [rez-env](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools#rez-env) command line tool. This
 tool takes a list of package requests and creates the resulting configured environment. It places
 you in a subshell - simply exit the shell to return to a non-configured environment.
+[rez-env](Command-Line-Tools#rez-env)
 
 ## Versions
 

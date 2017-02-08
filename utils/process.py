@@ -397,6 +397,16 @@ def create_contributors_md(srcpath):
     return '\n'.join(md)
 
 
+def expand_content_links(content):
+    regex = r.compile('\[\[([a-zA-Z_]+):([a-zA-Z_\-#]+)\]\]')
+
+    def repl(m):
+        label, anchor = m.groups()
+        return "[%s](https://github.com/nerdvegas/rez/wiki/%s)" % (label, anchor)
+
+    return regex.sub(repl, content)
+
+
 ################################################################################
 # Main
 ################################################################################
@@ -444,7 +454,10 @@ if __name__ == '__main__':
     md = create_contributors_md(srcpath)
     do_replace("Credits", "__CONTRIBUTORS_MD__", md)
 
-    # process each md file, this adds TOC and copies to the root dir.
+    # process each md file:
+    # * adds TOC;
+    # * replaces short-form content links like '[[here:Blah.md#Header]]' with full form;
+    # * copies to the root dir.
     #
     for name in os.listdir(pagespath):
         if not name.endswith(".md") or name.startswith('_'):
@@ -459,7 +472,10 @@ if __name__ == '__main__':
             shutil.copyfile(src, dest)
             continue
 
-        markdown_toclify(input_file=src,
-                         output_file=dest,
-                         no_toc_header=True,
-                         github=True)
+        content = markdown_toclify(input_file=src,
+                                   no_toc_header=True,
+                                   github=True)
+
+        #content = expand_content_links(content)
+
+        output_markdown(content, dest)

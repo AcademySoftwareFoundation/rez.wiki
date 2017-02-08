@@ -596,14 +596,15 @@ foo-5+              | Same as range(foo-5+)
 
     package_postprocess_function = None
 
-If you define this function, it will be called as the 'postprocess' function
+If you define this function, it will be called as the *postprocess function*
 on every package that does not provide its own. The given function must be
-made available by setting the value of either 'package_definition_python_paths'
-or 'package_definition_build_python_paths' appropriately.
+made available by setting the value of either *package_definition_python_paths*
+or *package_definition_build_python_paths* appropriately.
 
 For example, consider the settings:
-package_definition_build_python_paths = ["/src/rezutils"]
-package_postprocess_function = "build.validate"
+
+    package_definition_build_python_paths = ["/src/rezutils"]
+    package_postprocess_function = "build.validate"
 
 This would use the 'validate' function in the sourcefile /src/rezutils/build.py
 to postprocess every package definition file that does not define its own
