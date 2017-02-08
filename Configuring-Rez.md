@@ -48,12 +48,16 @@
     - [memcached_uri](#memcached_uri)
     - [new_session_popen_args](#new_session_popen_args)
     - [package_commands_sourced_first](#package_commands_sourced_first)
+    - [package_definition_build_python_paths](#package_definition_build_python_paths)
+    - [package_definition_python_paths](#package_definition_python_paths)
     - [package_filter](#package_filter)
+    - [package_postprocess_function](#package_postprocess_function)
     - [packages_path](#packages_path)
     - [parent_variables](#parent_variables)
     - [platform_map](#platform_map)
     - [plugin_path](#plugin_path)
     - [prefix_prompt](#prefix_prompt)
+    - [prompt_release_message](#prompt_release_message)
     - [prune_failed_graph](#prune_failed_graph)
     - [quiet](#quiet)
     - [release_hooks](#release_hooks)
@@ -521,6 +525,23 @@ Defines when package commands are sourced during the startup sequence of an
 interactive shell. If True, package commands are sourced before startup
 scripts (such as .bashrc). If False, package commands are sourced after.
 
+### package_definition_build_python_paths
+
+    package_definition_build_python_paths = []
+
+like 'package_definition_python_paths', but only made available during builds.
+
+### package_definition_python_paths
+
+    package_definition_python_paths = []
+
+These are extra python paths that become visible when ANY FUNCTION in a package
+definition file (package.py) is run. You can use this to share common code
+across multiple package definitions. It is solely your responsibility to ensure
+that changes to any source files from within these paths does not break
+existing installed packages. Use this feature with great care, because once you
+do, your packages are not truly self-contained.
+
 ### package_filter
 
     package_filter = None
@@ -570,6 +591,35 @@ before(1429830188)  | Matches packages released before the given date.
 after(1429830188)   | Matches packages released after the given date.
 *.beta              | Same as glob(*.beta)
 foo-5+              | Same as range(foo-5+)
+
+### package_postprocess_function
+
+    package_postprocess_function = None
+
+If you define this function, it will be called as the 'postprocess' function
+on every package that does not provide its own. The given function must be
+made available by setting the value of either 'package_definition_python_paths'
+or 'package_definition_build_python_paths' appropriately.
+
+For example, consider the settings:
+package_definition_build_python_paths = ["/src/rezutils"]
+package_postprocess_function = "build.validate"
+
+This would use the 'validate' function in the sourcefile /src/rezutils/build.py
+to postprocess every package definition file that does not define its own
+postprocess function.
+
+You would typically use this to perform common validation or modification of
+packages. For example, your common postprocess function might check that the
+package name matches a regex. Here's what that might look like:
+
+    # in /src/rezutils/build.py
+    def postprocess(package, data):
+        import re
+        regex = re.compile("(a-zA-Z_)+$")
+        if not regex.match(package.name):
+            raise ValueError("Invalid package name.")
+
 
 ### packages_path
 
@@ -634,6 +684,13 @@ Search path for rez plugins.
 
 If true, prefixes the prompt, suffixes if false. Ignored if 'set_prompt' is
 false.
+
+### prompt_release_message
+
+    prompt_release_message = False
+
+Prompt for release message using an editor. If set to False, there will be
+no editor prompt.
 
 ### prune_failed_graph
 
