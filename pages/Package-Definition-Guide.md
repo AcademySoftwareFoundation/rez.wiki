@@ -36,9 +36,8 @@ This is the same as *requires*, except that these dependencies are only included
         env.PATH.append("{root}/bin")
 
 This is a block of python code which tells rez how to update an environment so that this package can
-be used. There is a python API provided (see
-[here](https://github.com/nerdvegas/rez/wiki/Package-Commands)
-for more details) that lets you do things such as:
+be used. There is a python API provided (see [here](Package-Commands) for more details) that lets
+you do things such as:
 
 * set, unset, prepend and append environment variables;
 * create aliases;
@@ -56,7 +55,7 @@ a fairly typical example.
 
 Packages are able to override rez configuration settings. This is useful in some cases; for example,
 we may want a package to release to a different directory than the default (as this example shows).
-See [here](https://github.com/nerdvegas/rez/wiki/Configuring-Rez) for more details.
+See [here](Configuring-Rez) for more details.
 
 ### description
 *String*
@@ -187,16 +186,14 @@ like so:
     ]
 
 A package can contain *variants* - think of them as different flavors of the same package version,
-but with differing dependencies. See the
-[variants chapter](https://github.com/nerdvegas/rez/wiki/Variants) for further details.
+but with differing dependencies. See the [variants chapter](Variants) for further details.
 
 ### version
 *String*
 
     version = "1.0.0"
 
-This is the version of the package. See
-[here](https://github.com/nerdvegas/rez/wiki/Basic-Concepts#versions) for further details on valid
+This is the version of the package. See [here](Basic-Concepts#versions) for further details on valid
 package versions.
 
 ## Automatically Generated Package Attributes

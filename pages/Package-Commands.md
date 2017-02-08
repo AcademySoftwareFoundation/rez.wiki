@@ -321,9 +321,7 @@ Gets the value of an environment variable, or returns None if the environment va
         pass
 
 This is similar to the [request](#request) object, but it contains only the package requests as
-defined by the
-[implicit_packages](https://github.com/nerdvegas/rez/wiki/Configuring-Rez#implicit_packages)
-configuration setting.
+defined by the [implicit_packages](Configuring-Rez#implicit_packages) configuration setting.
 
 ### info
 *Function*
@@ -373,8 +371,7 @@ present, the single request *foo-4+<6* would be present in the *request* object.
         # ..or resolve["maya"].version
 
 A dict representing the list of packages in the resolved environment. Each item is a
-[Package](https://github.com/nerdvegas/rez/wiki/Package-Definition-Guide) object, keyed by the
-package name.
+[Package](Package-Definition-Guide) object, keyed by the package name.
 
 ### root
 *String*
@@ -407,15 +404,14 @@ any side effects that the script sourcing has is not visible to any packages. Fo
 
 The *this* object represents the current package. The following attributes are most commonly used
 in a *commands* section (though you have access to all package attributes - see
-[here](https://github.com/nerdvegas/rez/wiki/Package-Definition-Guide)):
+[here](Package-Definition-Guide)):
 
 #### this.base
 *String*
 
 Similar to *this.root*, but does not include the variant subpath, if there is one. Different
-variants of the same package share the same *base* directory. See
-[here](https://github.com/nerdvegas/rez/wiki/Variants) for more information on package structure in
-relation to variants.
+variants of the same package share the same *base* directory. See [here](Variants) for more
+information on package structure in relation to variants.
 
 #### this.name
 *String*
@@ -427,8 +423,7 @@ The name of the package, eg 'houdini'.
 
 The installation directory of the package. If the package contains variants, this path will include
 the variant subpath. This is the directory that contains the installed package payload. See
-[here](https://github.com/nerdvegas/rez/wiki/Variants) for more information on package structure in
-relation to variants.
+[here](Variants) for more information on package structure in relation to variants.
 
 #### this.version
 *Version object*
