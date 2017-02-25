@@ -8,6 +8,7 @@
     - [Sharing Code Across Installed Packages](#sharing-code-across-installed-packages)
 - [Requirements Expansion](#requirements-expansion)
 - [Package Preprocessing](#package-preprocessing)
+    - [Overriding Config Settings In Preprocessing](#overriding-config-settings-in-preprocessing)
 - [Package Attributes](#package-attributes)
     - [authors](#authors)
     - [build_requires](#build_requires)
@@ -285,13 +286,45 @@ Consider the following preprocessing function, defined in a *package.py*:
         if not re.match("[a-z]+$", package.name):
             raise InvalidPackageError("Invalid name, only lowercase letters allowed")
 
-        if not data.get("authors"):
+        if not package.authors:
             from preprocess_utils import get_git_committers
             data["authors"] = get_git_committers()
 
 This preprocessor checks the package name against a regex; and sets the package authors list to its
 git committers, if not already supplied in the *package.py*. To update package attributes, you have
 to update the given *data* dict, *not* the *package* instance.
+
+To halt a build because a package is not valid, you must raise an *InvalidPackageError* as shown
+above.
+
+### Overriding Config Settings In Preprocessing
+
+It is not uncommon to override config settings such as the release path in a package, like so:
+
+    # in package.py
+    with scope("config"):
+        release_packages_path = "/software/packages/external"
+
+Let's say we have a scenario where we want to install third party packages to a specific install
+path, and that we set the arbitrary attribute *external* to True for these packages. We could do
+this with a global preprocessing function like this:
+
+    def preprocess(package, data):
+        if not data.get("external"):
+            return
+
+        try:
+            _ = data["config"]["release_packages_path"]
+            return  # already explicitly specified by package
+        except KeyError:
+            pass
+
+        data["config"] = data["config"] or {}
+        data["config"]["release_packages_path"] = "/software/packages/external"
+
+The *"with scope(...)"* statement is just a fancy way of defining a dict, so you can do the same
+thing in the preprocess function simply by updating the *config* dict within *data*.
+
 
 ## Package Attributes
 
