@@ -567,7 +567,8 @@ Consider also the following package *commands* function:
 This package will import the code from */src/rezutils/utils.py* (or more
 specifically, its copy of this sourcefile) and will bind it to the name *utils*.
 
-For further information, see [here](Package-Definition-Guide#using-shared-code).
+For further information, see
+[here](Package-Definition-Guide#sharing-code-across-package-definition-files).
 
 
 ### package_filter

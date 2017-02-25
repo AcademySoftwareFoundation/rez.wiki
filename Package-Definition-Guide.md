@@ -2,6 +2,7 @@
 - [Sharing Code Across Package Definition Files](#sharing-code-across-package-definition-files)
     - [Sharing Code During A Build](#sharing-code-during-a-build)
     - [Sharing Code Across Installed Packages](#sharing-code-across-installed-packages)
+- [Package Attributes As Functions](#package-attributes-as-functions)
 - [Package Attributes](#package-attributes)
     - [authors](#authors)
     - [build_requires](#build_requires)
@@ -35,6 +36,32 @@ Packages are defined by a *package definition file*. This is typically a file na
 that is located in the root directory of each package install. For example, given package
 repository location */packages/inhouse*, the package definition file for package "foo-1.0.0" would
 be */packages/inhouse/foo/1.0.0/package.py*.
+
+Here is an example package definition file:
+
+    name = 'sequence'
+
+    version = '2.1.2'
+
+    description = 'Sequence detection library.'
+
+    authors = ['ajohns']
+
+    tools = [
+        'lsq',
+        'cpq'
+    ]
+
+    requires = [
+        'python-2.6+<3',
+        'argparse'
+    ]
+
+    def commands():
+        env.PATH.append("{root}/bin")
+        env.PYTHONPATH.append("{root}/python")
+
+    uuid = '6c43d533-92bb-4f8b-b812-7020bf54d3f1'
 
 ## Sharing Code Across Package Definition Files
 
@@ -74,6 +101,10 @@ Here is an example of a package's *commands* using a shared module:
     @include("utils")
     def commands():
         utils.set_common_env_vars(this, env)
+
+## Package Attributes As Functions
+
+---
 
 ## Package Attributes
 
