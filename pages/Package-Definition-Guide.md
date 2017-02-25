@@ -31,14 +31,28 @@ Here is an example package definition file:
 
     uuid = '6c43d533-92bb-4f8b-b812-7020bf54d3f1'
 
-## Sharing Code Across Package Definition Files
+## Package Attributes As Functions
+
+Package attributes can be implemented as functions - the return value of the function becomes
+the attribute value. There are two types of attribute functions - *early binding* functions,
+and *late binding* functions.
+
+### Early Binding Functions
+
+blah
+
+### Late Binding Functions
+
+blah
+
+### Sharing Code Across Package Definition Files
 
 It is possible to share common code across package definition files, but the mechanism that is used
 is different depending on whether a function is evaluated at build time, or after a package is
 built or released. This is to avoid installed packages being dependent on external code that may
 change at any time; builds being dependent on external code is not problematic however.
 
-### Sharing Code During A Build
+#### Sharing Code During A Build
 
 Functions in a *package.py* file which are evaluated at build time include:
 
@@ -49,7 +63,7 @@ You expose common code to these functions by using the
 [package_definition_build_python_paths](Configuring-Rez#package_definition_build_python_paths)
 config setting.
 
-### Sharing Code Across Installed Packages
+#### Sharing Code Across Installed Packages
 
 Functions that are evaluated in installed packages' definition files include:
 
@@ -69,10 +83,6 @@ Here is an example of a package's *commands* using a shared module:
     @include("utils")
     def commands():
         utils.set_common_env_vars(this, env)
-
-## Package Attributes As Functions
-
----
 
 ## Package Attributes
 
