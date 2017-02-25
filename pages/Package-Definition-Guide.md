@@ -5,6 +5,45 @@ that is located in the root directory of each package install. For example, give
 repository location */packages/inhouse*, the package definition file for package "foo-1.0.0" would
 be */packages/inhouse/foo/1.0.0/package.py*.
 
+## Sharing Code Across Package Definition Files
+
+It is possible to share common code across package definition files, but the mechanism that is used
+is different depending on whether a function is evaluated at build time, or after a package is
+built or released. This is to avoid installed packages being dependent on external code that may
+change at any time; builds being dependent on external code is not problematic however.
+
+### Sharing Code During A Build
+
+Functions in a *package.py* file which are evaluated at build time include:
+
+* The *preprocess* function;
+* Any package attribute implemented as a function using the *@early* decorator.
+
+You expose common code to these functions by using the
+[package_definition_build_python_paths](Configuring-Rez#package_definition_build_python_paths)
+config setting.
+
+### Sharing Code Across Installed Packages
+
+Functions that are evaluated in installed packages' definition files include:
+
+* The various *commands* functions;
+* Any package attribute implemented as a function using the *@late* decorator.
+
+You expose common code to these functions by using the *@include* decorator, which relies on the
+[package_definition_python_path](Configuring-Rez#package_definition_python_path) config setting.
+The module source files are actually copied into each package's install payload, so the package
+stays self-contained, and will not break or change behavior if the original modules' source
+files are changed. The downside though, is that these modules are not imported, and they themselves
+cannot import other modules managed in the same way.
+
+Here is an example of a package's *commands* using a shared module:
+
+    # in package.py
+    @include("utils")
+    def commands():
+        utils.set_common_env_vars(this, env)
+
 ## Package Attributes
 
 Following is a list, in alphabetical order, of every attribute that a user can define in a package

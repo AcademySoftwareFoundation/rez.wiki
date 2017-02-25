@@ -81,8 +81,8 @@ example, you might see variants like this:
 
 This indicates that the package has been built for multiple platforms. The correct
 variant will be selected for you, because you probably have the relevant
-[implicit packages](https://github.com/nerdvegas/rez/wiki/Basic-Concepts#implicit-packages)
-set to limit packages to the current platform.
+[implicit packages](Basic-Concepts#implicit-packages) set to limit packages to
+the current platform.
 
 ## Single Variants
 
@@ -141,11 +141,10 @@ because priority is now given to *maya*, because it's listed in my request, and 
 first variant has the higher version of maya.
 
 The rez setting
-[variant_select_mode](https://github.com/nerdvegas/rez/wiki/Configuring-Rez#variant_select_mode)
-affects this selection behavior. The default mode just described is *version_priority*,
-but there is another mode - *intersection_priority*. In this mode, variants are
-preferred that have *the most number of packages present in the request*; version
-priority is secondary.
+[variant_select_mode](Configuring-Rez#variant_select_mode) affects this selection behavior.
+The default mode just described is *version_priority*, but there is another mode -
+*intersection_priority*. In this mode, variants are preferred that have *the most
+number of packages present in the request*; version priority is secondary.
 
 ### Mutual Exclusivity
 

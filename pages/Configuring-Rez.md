@@ -441,18 +441,46 @@ scripts (such as .bashrc). If False, package commands are sourced after.
 
     package_definition_build_python_paths = []
 
-like 'package_definition_python_paths', but only made available during builds.
+These are extra python paths that are added to sys.path **only during a build**.
+This means that any of the functions in the following list can import modules
+from these paths:
+* The *preprocess* function;
+* Any function decorated with @early - these get evaluated at build time.
 
-### package_definition_python_paths
+You can use this to provide common code to your package definition files during
+a build. To provide common code for packages to use at resolve time instead (for
+example, in a *commands* function) see the following
+*package_definition_python_path* setting.
 
-    package_definition_python_paths = []
 
-These are extra python paths that become visible when ANY FUNCTION in a package
-definition file (package.py) is run. You can use this to share common code
-across multiple package definitions. It is solely your responsibility to ensure
-that changes to any source files from within these paths does not break
-existing installed packages. Use this feature with great care, because once you
-do, your packages are not truly self-contained.
+### package_definition_python_path
+
+    package_definition_python_path = None
+
+This is the directory from which installed packages can import modules. This
+is a way for packages to use shared code.
+
+This is NOT a standard path added to sys.path. Packages that use modules from
+within this directory need to explicitly name them. Furthermore, modules that
+a package uses are copied into that package's install - this ensures that the
+package remains standalone and that changes to the shared code will not break
+or alter existing package installs.
+
+Consider the setting:
+
+    package_definition_python_path = "/src/rezutils"
+
+Consider also the following package *commands* function:
+
+    @include("utils")
+    def commands():
+        utils.do_some_common_thing(this)
+
+This package will import the code from */src/rezutils/utils.py* (or more
+specifically, its copy of this sourcefile) and will bind it to the name *utils*.
+
+For further information, see [here](Package-Definition-Guide#using-shared-code).
+
 
 ### package_filter
 
@@ -504,34 +532,40 @@ after(1429830188)   | Matches packages released after the given date.
 *.beta              | Same as glob(*.beta)
 foo-5+              | Same as range(foo-5+)
 
-### package_postprocess_function
+### package_preprocess_function
 
-    package_postprocess_function = None
+    package_preprocess_function = None
 
-If you define this function, it will be called as the *postprocess function*
-on every package that does not provide its own. The given function must be
-made available by setting the value of either *package_definition_python_paths*
-or *package_definition_build_python_paths* appropriately.
+If you define this function, it will be called as the *preprocess function*
+on every package that does not provide its own, as part of the build process.
+The given function must be made available by setting the value of
+*package_definition_build_python_paths* appropriately.
 
 For example, consider the settings:
 
     package_definition_build_python_paths = ["/src/rezutils"]
-    package_postprocess_function = "build.validate"
+    package_preprocess_function = "build.validate"
 
 This would use the 'validate' function in the sourcefile /src/rezutils/build.py
-to postprocess every package definition file that does not define its own
-postprocess function.
+to preprocess every package definition file that does not define its own
+preprocess function.
+
+If the preprocess function raises an exception, an error message is printed,
+and the preprocessing is not applied to the package. However, if the
+*InvalidPackageError* exception is raised, the build is aborted.
 
 You would typically use this to perform common validation or modification of
-packages. For example, your common postprocess function might check that the
+packages. For example, your common preprocess function might check that the
 package name matches a regex. Here's what that might look like:
 
     # in /src/rezutils/build.py
-    def postprocess(package, data):
-        import re
+    import re
+    from rez.exceptions import InvalidPackageError
+
+    def validate(package, data):
         regex = re.compile("(a-zA-Z_)+$")
         if not regex.match(package.name):
-            raise ValueError("Invalid package name.")
+            raise InvalidPackageError("Invalid package name.")
 
 
 ### packages_path
