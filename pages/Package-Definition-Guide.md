@@ -167,7 +167,7 @@ The following objects are available in *all* cases:
 > value regardless of whether *in_context* is true or false. Otherwise, simply trying to
 > query the package attributes (using *rez-search* for example) may cause errors.
 
-### Sharing Code Across Package Definition Files
+## Sharing Code Across Package Definition Files
 
 It is possible to share common code across package definition function attributes, but the
 mechanism that is used is different depending on whether a function is evaluated at build time,
@@ -175,7 +175,7 @@ or after a package is built or released. This is to avoid installed packages bei
 external code that may change at any time; builds being dependent on external code is not
 problematic however.
 
-#### Sharing Code During A Build
+### Sharing Code During A Build
 
 Functions in a *package.py* file which are evaluated at build time include:
 
@@ -186,7 +186,7 @@ You expose common code to these functions by using the
 [package_definition_build_python_paths](Configuring-Rez#package_definition_build_python_paths)
 config setting.
 
-#### Sharing Code Across Installed Packages
+### Sharing Code Across Installed Packages
 
 Functions that are evaluated in installed packages' definition files include:
 
@@ -231,6 +231,30 @@ you may want to use some variation of this to generate *variants* for example):
     def requires():
         from rez.package_py_utils import expand_requires
         return expand_requires(["boost-1.*"])
+
+## Package Preprocessing
+
+You can define a *preprocessing* function either globally or in a *package.py*. This can be used to
+validate a package, or even change some of its attributes, before it is built. To set a global
+preprocessing function, see the
+[package_preprocess_function](Package-Commands#package_preprocess_function) config setting.
+
+Consider the following preprocessing function, defined in a *package.py*:
+
+    def preprocess(package, data):
+        from rez.package_py_utils import InvalidPackageError
+        import re
+
+        if not re.match("[a-z]+$", package.name):
+            raise InvalidPackageError("Invalid name, only lowercase letters allowed")
+
+        if not data.get("authors"):
+            from preprocess_utils import get_git_committers
+            data["authors"] = get_git_committers()
+
+This preprocessor checks the package name against a regex; and sets the package authors list to its
+git committers, if not already supplied in the *package.py*. To update package attributes, you have
+to update the given *data* dict, *not* the *package* instance.
 
 ## Package Attributes
 
