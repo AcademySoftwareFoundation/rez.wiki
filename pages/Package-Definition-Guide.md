@@ -259,6 +259,10 @@ to update the given *data* dict, *not* the *package* instance.
 To halt a build because a package is not valid, you must raise an *InvalidPackageError* as shown
 above.
 
+> [[media/icons/info.png]] To see the preprocessed contents of a package.py, run the command
+> *"rez-build --view-pre"* in the source root directory. This will print the preprocessed package
+> to standard out.
+
 ### Overriding Config Settings In Preprocessing
 
 It is not uncommon to override config settings such as the release path in a package, like so:
