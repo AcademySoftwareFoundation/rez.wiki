@@ -6,6 +6,7 @@
     - [Sharing Code Across Package Definition Files](#sharing-code-across-package-definition-files)
         - [Sharing Code During A Build](#sharing-code-during-a-build)
         - [Sharing Code Across Installed Packages](#sharing-code-across-installed-packages)
+- [Requirements Expansion](#requirements-expansion)
 - [Package Attributes](#package-attributes)
     - [authors](#authors)
     - [build_requires](#build_requires)
@@ -77,7 +78,7 @@ and *late binding* functions - and these are decorated using *@early* and *@late
 > with the early or late decorators.
 
 > [[media/icons/warning.png]] Function attributes *must* perform any necessary imports *within*
-> the function, not at the top of the *pacakge.py* file.
+> the function, not at the top of the *package.py* file.
 
 ### Early Binding Functions
 
@@ -187,12 +188,16 @@ current env; if it was, a maya-specific tool *maya-edit* is added to the tool li
 Following is the list of objects that are available during late evaluation, if *in_context*
 is true:
 
-* **this** - the current package;
 * **context** - the *ResolvedContext* instance this package belongs to;
 * **system** - see [system](Package-Commands#system);
 * **building** - see [building](Package-Commands#building);
 * **request** - see [request](Package-Commands#request);
 * **implicits** - see [implicits](Package-Commands#implicits).
+
+The following objects are available in *all* cases:
+
+* **this** - the current package;
+* **in_context** - the *in_context* function itself.
 
 > [[media/icons/warning.png]] Always ensure your late binding function returns a sensible
 > value regardless of whether *in_context* is true or false. Otherwise, simply trying to
@@ -237,6 +242,31 @@ Here is an example of a package's *commands* using a shared module:
     @include("utils")
     def commands():
         utils.set_common_env_vars(this, env)
+
+## Requirements Expansion
+
+Often a package may be compatible with a broader range of its dependencies at build time than it is
+at runtime. For example, a C++ package may build against any version of *boost-1*, but may
+then need to link to the specific minor version that it was built against, say *boost-1.55*.
+
+You can describe this in your package's *requires* attribute (or any of the related attributes,
+such as *build_requires*) by using wildcards as shown here:
+
+    requires = [
+        "boost-1.*"
+    ]
+
+If you check the *package.py* of the built package, you will see that the boost reference in the
+requires list will be expanded to the latest found within the given range ("boost-1.55" for example).
+The wildcards *must* be trailing - whereas "boost-1.*.*" is valid, "boost-1.*.0" is not.
+
+You can achieve the exact same thing by implementing *requires* as an early binding function (and
+you may want to use some variation of this to generate *variants* for example):
+
+    @early()
+    def requires():
+        from rez.package_py_utils import expand_requires
+        return expand_requires(["boost-1.*"])
 
 ## Package Attributes
 
