@@ -27,7 +27,7 @@ environment variables.
 > are left unaltered. There will typically be many system variables that are left unchanged.
 
 > [[media/icons/warning.png]] If you need to import any python modules to use in a *commands*
-section, the import statements **must** appear inline to that function.
+> section, the import statements **must** appear inline to that function.
 
 ## Order Of Command Execution
 
@@ -395,6 +395,15 @@ Source a shell script. Note that, similarly to *commands*, this function cannot 
 any side effects that the script sourcing has is not visible to any packages. For example, if the
 *init.sh* script above contained *"export FOO=BAH"*, a subsequent test for this variable on the
 *env* object would yield nothing.
+
+### system
+*System object*
+
+    if system.platform == "windows":
+        ...
+
+This object provided system information, such as current platform, arch and os. See
+[the source](https://github.com/nerdvegas/rez/blob/master/src/rez/system.py) for more info.
 
 ### this
 *Package object*

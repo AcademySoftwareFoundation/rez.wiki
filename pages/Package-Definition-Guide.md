@@ -39,18 +39,128 @@ and *late binding* functions.
 
 ### Early Binding Functions
 
-blah
+Early binding functions use the *@early* decorator. They are evaluated at *build time*, hence the
+'early' in 'early binding'. Any package attribute can be implemented as an early binding function.
+
+Here is an example of an *authors* attribute that is automatically set to the contributors of the
+package's git project:
+
+    @early()
+    def authors():
+        import subprocess
+        p = subprocess.Popen("git shortlog -sn | cut -f2", shell=True, stdout=subprocess.PIPE)
+        out, _ = p.communicate()
+        return out.strip().split('\n')
+
+An early bound function can also have access to other package attributes. To do this, have your
+function take a single *data* argument. This is a dict representing the package attributes in the
+definition. For example:
+
+    @early()
+    def description(data):
+        # a not very useful description
+        return "%s version %s" % (data.get("name"), data.get("version"))
 
 ### Late Binding Functions
 
-blah
+Late binding functions stay as functions in the installed package definition, and are only evaluated
+lazily, when the attribute is accessed for the first time (the return value is then cached).
+
+Not any attribute can be implemented as a late binding function. The allowed attributes are:
+
+* requires
+* build_requires
+* private_build_requires
+* tools
+* help
+* any arbitrary attribute
+
+Here is an example of a late binding *tools* attribute:
+
+    @late()
+    def tools():
+        import os
+
+        # get everything in bin dir
+        binpath = os.path.join(this.root, "bin")
+        result = os.listdir(binpath)
+
+        # we don't want artists to see the admin tools
+        if os.getenv("_USER_ROLE") != "superuser":
+            result = set(result) - set(["delete-all", "mod-things"])
+
+        return list(result)
+
+Note that, if this function just returned the binaries found in the bin dir, it would have made
+more sense to implement this as an *early binding* function - no code evaluation has to happen at
+runtime then, so it's cheaper. However here a modification is made based on the value of the
+*_USER_ROLE* environment variable, which isn't known at build time.
+
+If some information for an attribute could be calculated once at build time, you can reduce the
+runtime cost by storing that part into an arbitrary attribute. For example, we could reimplement
+the above example like so:
+
+    @early()
+    def _tools():
+        import os
+        binpath = os.path.join(this.root, "bin")
+        return os.listdir(binpath)
+
+    @late()
+    def tools():
+        import os
+        result = this._tools
+
+        # we don't want artists to see the admin tools
+        if os.getenv("_USER_ROLE") != "superuser":
+            result = set(result) - set(["delete-all", "mod-things"])
+
+        return list(result)
+
+#### The *in_context* Function
+
+When late binding functions are evaluated, a boolean function *in_context* is present, which
+returns True if the package is part of a resolved context, or False otherwise. Fpr example,
+if you just use the rez API to iterate over packages (as the *rez-search* tool does), these
+packages do not belong to a context; however if you create a *ResolvedContext* object (as
+the *rez-env* tool does) and iterate over its resolved packages, these belong to a context.
+
+The in-context or not-in-context distinction is important, because often the package attribute
+will need information from the context to give desired behavior. For example, consider the
+late binding *tool* attribute below:
+
+    @late()
+    def tools():
+        result = ["edit"]
+
+        if in_context() and "maya" in request:
+            result.append("maya-edit")
+
+        return result
+
+Here the *request* object is being checked to see if the *maya* package was requested in the
+current env; if it was, a maya-specific tool *maya-edit* is added to the tool list.
+
+Following is the list of objects that are available during late evaluation, if *in_context*
+is true:
+
+* **system** - see [system](Package-Commands#system)
+* **building** - see [building](Package-Commands#building);
+* **request** - see [request](Package-Commands#request);
+* **implicits** - see [implicits](Package-Commands#implicits);
+* **context** - the *ResolvedContext* instance this package belongs to.
+
+> [[media/icons/warning.png]] Always ensure your late binding function returns a sensible
+> value regardless of whether *in_context* is true or false. Otherwise, simply trying to
+> query the package attributes (using *rez-search* for example) may cause errors.
 
 ### Sharing Code Across Package Definition Files
 
-It is possible to share common code across package definition files, but the mechanism that is used
-is different depending on whether a function is evaluated at build time, or after a package is
-built or released. This is to avoid installed packages being dependent on external code that may
-change at any time; builds being dependent on external code is not problematic however.
+It is possible to share common code across package definition function attributes, but the
+mechanism that is used is different depending on whether a function is evaluated at build time,
+or after a package is built or released. This is to avoid installed packages being dependent on
+external code that may change at any time; builds being dependent on external code is not
+problematic however.
 
 #### Sharing Code During A Build
 
