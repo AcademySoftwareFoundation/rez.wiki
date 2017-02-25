@@ -258,7 +258,7 @@ such as *build_requires*) by using wildcards as shown here:
 
 If you check the *package.py* of the built package, you will see that the boost reference in the
 requires list will be expanded to the latest found within the given range ("boost-1.55" for example).
-The wildcards *must* be trailing - whereas "boost-1.*.*" is valid, "boost-1.*.0" is not.
+The wildcards *must* be trailing - whereas "boost-1.\*.\*" is valid, "boost-1.*.0" is not.
 
 You can achieve the exact same thing by implementing *requires* as an early binding function (and
 you may want to use some variation of this to generate *variants* for example):
