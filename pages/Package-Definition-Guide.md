@@ -35,7 +35,14 @@ Here is an example package definition file:
 
 Package attributes can be implemented as functions - the return value of the function becomes
 the attribute value. There are two types of attribute functions - *early binding* functions,
-and *late binding* functions.
+and *late binding* functions - and these are decorated using *@early* and *@late* respectively.
+
+> [[media/icons/warning.png]] The *commands* functions are an exception to the rule. They are
+> late bound, but are not the same as a standard function attribute, and are *never* decorated
+> with the early or late decorators.
+
+> [[media/icons/warning.png]] Function attributes *must* perform any necessary imports *within*
+> the function, not at the top of the *pacakge.py* file.
 
 ### Early Binding Functions
 
@@ -48,7 +55,8 @@ package's git project:
     @early()
     def authors():
         import subprocess
-        p = subprocess.Popen("git shortlog -sn | cut -f2", shell=True, stdout=subprocess.PIPE)
+        p = subprocess.Popen("git shortlog -sn | cut -f2",
+                             shell=True, stdout=subprocess.PIPE)
         out, _ = p.communicate()
         return out.strip().split('\n')
 
@@ -97,8 +105,8 @@ runtime then, so it's cheaper. However here a modification is made based on the 
 *_USER_ROLE* environment variable, which isn't known at build time.
 
 If some information for an attribute could be calculated once at build time, you can reduce the
-runtime cost by storing that part into an arbitrary attribute. For example, we could reimplement
-the above example like so:
+runtime cost by storing that part into an early binding arbitrary attribute. For example, we could
+reimplement the above example like so:
 
     @early()
     def _tools():
@@ -120,7 +128,7 @@ the above example like so:
 #### The *in_context* Function
 
 When late binding functions are evaluated, a boolean function *in_context* is present, which
-returns True if the package is part of a resolved context, or False otherwise. Fpr example,
+returns True if the package is part of a resolved context, or False otherwise. For example,
 if you just use the rez API to iterate over packages (as the *rez-search* tool does), these
 packages do not belong to a context; however if you create a *ResolvedContext* object (as
 the *rez-env* tool does) and iterate over its resolved packages, these belong to a context.
@@ -144,11 +152,12 @@ current env; if it was, a maya-specific tool *maya-edit* is added to the tool li
 Following is the list of objects that are available during late evaluation, if *in_context*
 is true:
 
-* **system** - see [system](Package-Commands#system)
+* **this** - the current package;
+* **context** - the *ResolvedContext* instance this package belongs to;
+* **system** - see [system](Package-Commands#system);
 * **building** - see [building](Package-Commands#building);
 * **request** - see [request](Package-Commands#request);
-* **implicits** - see [implicits](Package-Commands#implicits);
-* **context** - the *ResolvedContext* instance this package belongs to.
+* **implicits** - see [implicits](Package-Commands#implicits).
 
 > [[media/icons/warning.png]] Always ensure your late binding function returns a sensible
 > value regardless of whether *in_context* is true or false. Otherwise, simply trying to
