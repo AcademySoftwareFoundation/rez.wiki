@@ -540,7 +540,8 @@ foo-5+              | Same as range(foo-5+)
 If you define this function, it will be called as the *preprocess function*
 on every package that does not provide its own, as part of the build process.
 The given function must be made available by setting the value of
-*package_definition_build_python_paths* appropriately.
+[package_definition_build_python_paths](#package_definition_build_python_paths)
+appropriately.
 
 For example, consider the settings:
 
