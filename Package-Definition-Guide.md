@@ -21,6 +21,7 @@
     - [plugin_for](#plugin_for)
     - [post_commands](#post_commands)
     - [pre_commands](#pre_commands)
+    - [preprocess](#preprocess)
     - [private_build_requires](#private_build_requires)
     - [requires](#requires)
     - [tools](#tools)
@@ -436,6 +437,11 @@ This is the same as *commands*, except that all packages' *pre_commands* are exe
 pass; then, all *commands* are run in a second; and lastly, *post_commands* are all run in a third
 phase. It is sometimes useful to ensure that some of a package's commands are run before, or after
 all others, and using pre/post_commands is a way of doing that.
+
+### preprocess
+*Function*
+
+See [Package Preprocessing](#package-preprocessing)
 
 ### private_build_requires
 *List of string*

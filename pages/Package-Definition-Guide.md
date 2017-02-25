@@ -399,6 +399,11 @@ pass; then, all *commands* are run in a second; and lastly, *post_commands* are 
 phase. It is sometimes useful to ensure that some of a package's commands are run before, or after
 all others, and using pre/post_commands is a way of doing that.
 
+### preprocess
+*Function*
+
+See [Package Preprocessing](#package-preprocessing)
+
 ### private_build_requires
 *List of string*
 
