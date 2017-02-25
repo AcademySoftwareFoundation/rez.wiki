@@ -237,7 +237,7 @@ you may want to use some variation of this to generate *variants* for example):
 You can define a *preprocessing* function either globally or in a *package.py*. This can be used to
 validate a package, or even change some of its attributes, before it is built. To set a global
 preprocessing function, see the
-[package_preprocess_function](Package-Commands#package_preprocess_function) config setting.
+[package_preprocess_function](Configuring-Rez#package_preprocess_function) config setting.
 
 Consider the following preprocessing function, defined in a *package.py*:
 
