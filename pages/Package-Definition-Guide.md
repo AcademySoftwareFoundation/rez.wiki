@@ -60,6 +60,9 @@ package's git project:
         out, _ = p.communicate()
         return out.strip().split('\n')
 
+> [[media/icons/info.png]] You can assume that during evaluation of early binding functions, the
+> current working directory is the root directory containing your *package.py*.
+
 An early bound function can also have access to other package attributes. To do this, have your
 function take a single *data* argument. This is a dict representing the package attributes in the
 definition. For example:
@@ -126,10 +129,6 @@ reimplement the above example like so:
 Note how in the *_tools* function we're referring to a relative path. Remember that early binding
 functions are evaluated at build time - the package hasn't actually been built or installed yet,
 so attributes such as *this.root* don't exist.
-
-> [[media/icons/info.png]] You can assume that during evaluation of early binding functions, the
-> current working directory is the root directory containing your *package.py*.
-
 
 #### The *in_context* Function
 
