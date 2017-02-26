@@ -175,10 +175,9 @@ The following objects are available in *all* cases:
 ## Sharing Code Across Package Definition Files
 
 It is possible to share common code across package definition function attributes, but the
-mechanism that is used is different depending on whether a function is evaluated at build time,
-or after a package is built or released. This is to avoid installed packages being dependent on
-external code that may change at any time; builds being dependent on external code is not
-problematic however.
+mechanism that is used is different depending on whether a function is early binding or late
+binding. This is to avoid installed packages being dependent on external code that may change
+at any time; builds being dependent on external code is not problematic however.
 
 ### Sharing Code During A Build
 
