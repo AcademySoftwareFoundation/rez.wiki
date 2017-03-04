@@ -6,6 +6,7 @@ the operation of rez.
 
 These are variables that rez generates within a resolved environment.
 
+* **REZ_RXT_FILE** - Filepath of the current context (an rxt file).
 * **REZ_USED** - Path to rez installation that was used to resolve this environment.
 * **REZ_USED_IMPLICIT_PACKAGES** - The list of implicit packages used in the resolve.
 * **REZ_USED_PACKAGES_PATH** - The package searchpath used for this resolve.
@@ -17,6 +18,15 @@ These are variables that rez generates within a resolved environment.
 * **REZ_USED_TIMESTAMP** - The epoch time when this environment was resolved; OR,
   the value of REZ_USED_REQUESTED_TIMESTAMP, if non-zero.
 * **REZ_USED_VERSION** - The version of rez used to resolve this environment.
+
+Specifically, per-package, the following variables are generated. Note that for a given
+package name, *"(PKG)"* in the variables below is the uppercased package name.
+
+* **REZ_(PKG)_VERSION** - The version of the package.
+* **REZ_(PKG)_BASE** - The base directory of the package installation, eg
+  *"/packages/utils/1.0.0"*.
+* **REZ_(PKG)_ROOT** - The root directory of the package installation (actually,
+  the variant), eg *"/packages/utils/1.0.0/python-2.7"*.
 
 
 
