@@ -41,9 +41,6 @@ and *late binding* functions - and these are decorated using *@early* and *@late
 > late bound, but are not the same as a standard function attribute, and are *never* decorated
 > with the early or late decorators.
 
-> [[media/icons/warning.png]] Function attributes *must* perform any necessary imports *within*
-> the function, not at the top of the *package.py* file.
-
 ### Early Binding Functions
 
 Early binding functions use the *@early* decorator. They are evaluated at *build time*, hence the
@@ -102,6 +99,9 @@ Here is an example of a late binding *tools* attribute:
 
         return list(result)
 
+> [[media/icons/warning.png]] Late binding function attributes *must* perform any necessary imports
+> *within* the function, not at the top of the *package.py* file.
+
 Note that, if this function just returned the binaries found in the bin dir, it would have made
 more sense to implement this as an *early binding* function - no code evaluation has to happen at
 runtime then, so it's cheaper. However here a modification is made based on the value of the
@@ -113,6 +113,7 @@ reimplement the above example like so:
 
     @early()
     def _tools():
+        import os
         return os.listdir("./bin")
 
     @late()
@@ -443,6 +444,32 @@ covers the range of all python packages starting with 2.6 - for example, "python
 "python-2.6.4" (it is not simply a prefix - "python-2.65" is not within the request). When you
 request a package, you are asking rez for any version within this request, although rez will aim to
 give you the latest possible version.
+
+### tests
+*Dict*
+
+    tests = {
+        "unit": "python -m unittest discover -s {root}/python/tests",
+        "lint": {
+            "command": "pylint mymodule",
+            "requires": ["pylint"]
+        },
+        "CI": {
+            "command": "python {root}/ci_tests/maya.py"
+            "requires": ["maya-2017"]
+        }
+    }
+
+This is a dict of tests that can be run on the package using the *rez-test* tool. For example, to
+run a linter on the package *maya_utils* with the *test* attribute above, you would simply run:
+
+    ]$ rez-test maya_utils lint
+
+If a test entry is a string or list of strings, this is interpreted as the command to run. If you
+provide a nested dict, you can specify extra package requirements as well (in the *requires* key),
+and the command itself under *command*.
+
+Command strings will expand any references to package attributes, such as *{root}*.
 
 ### tools
 *List of string*
