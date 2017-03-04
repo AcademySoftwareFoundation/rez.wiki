@@ -8,7 +8,7 @@ Chad Dombrova<br>
 Mark Streatfield<br>
 Paul Molodowitch<br>
 Morné Chamberlain<br>
-mylene pepe<br>
+Mylene Pepe<br>
 Benjamin Sergeant<br>
 Michael Morehouse<br>
 Fabio Piparo<br>
