@@ -16,7 +16,7 @@
 * [Package Definition Guide](https://github.com/nerdvegas/rez/wiki/Package-Definition-Guide)
 * <s>[Rez GUI](https://github.com/nerdvegas/rez/wiki/Rez-GUI)</s>
 * <s>[Advanced Topics](https://github.com/nerdvegas/rez/wiki/Advanced-Topics)</s>
-* <s>[Environment Variables](https://github.com/nerdvegas/rez/wiki/Environment-Variables)</s>
+* [Environment Variables](https://github.com/nerdvegas/rez/wiki/Environment-Variables)
 * <s>[Command Line Tools](https://github.com/nerdvegas/rez/wiki/Command-Line-Tools)</s>
 * [Glossary](https://github.com/nerdvegas/rez/wiki/Glossary)
 * <s>[Troubleshooting](https://github.com/nerdvegas/rez/wiki/Troubleshooting)</s>
