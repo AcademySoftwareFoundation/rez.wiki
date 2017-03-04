@@ -59,3 +59,16 @@ addition to those listed [here](#resolved-environment-variables).
 
 These are environment variables that the user can set, which affect the
 operation of rez.
+
+* **REZ_(CONFIG_ENTRY)** - For any given rez config entry (see *rezconfig.py*),
+  you can override the setting with an environment variable, for convenience. Here,
+  *(CONFIG_ENTRY)* is the uppercased equivalent of the setting name. For example,
+  a setting commonly overriden this way is *packages_path*, whos equivalent
+  variable is *REZ_PACKAGES_PATH*.
+* **EDITOR** - On Linux and OSX systems, this will set the default editor to use
+  if and when rez requires one (an example is on release if the *prompt_release_message*
+  config setting is true).
+* **REZ_KEEP_TMPDIRS** - If set to a non-empty string, this prevents rez from
+  cleaning up any temporary directories. This is for debugging purposes.
+* **REZ_SIGUSR1_ACTION** - If you set this to *print_stack*, rez will prints its
+  current stacktrace to stdout if sent a USR1 signal. This is for debugging purposes.
