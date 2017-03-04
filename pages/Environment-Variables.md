@@ -34,7 +34,7 @@ package name, *"(PKG)"* in the variables below is the uppercased package name.
 ## Resolved Build Environment Variables
 
 These are variables that rez generates within a build environment; this is in
-addition to those listed [here](#Resolved-Build-Environment-Variables).
+addition to those listed [here](#resolved-environment-variables).
 
 * **REZ_BUILD_ENV** - Always present in a build, has value 1.
 * **REZ_BUILD_INSTALL** - Has a value of 1 if an installation is taking place
