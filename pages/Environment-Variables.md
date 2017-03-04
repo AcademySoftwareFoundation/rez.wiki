@@ -16,24 +16,44 @@ These are variables that rez generates within a resolved environment.
 * **REZ_USED_REQUESTED_TIMESTAMP** - The epoch time of this resolved environment,
   explicitly set by the user with (for example) the rez-env '\-\-time' flag; zero otherwise.
 * **REZ_USED_TIMESTAMP** - The epoch time when this environment was resolved; OR,
-  the value of REZ_USED_REQUESTED_TIMESTAMP, if non-zero.
+  the value of *REZ_USED_REQUESTED_TIMESTAMP*, if non-zero.
 * **REZ_USED_VERSION** - The version of rez used to resolve this environment.
 
 Specifically, per-package, the following variables are generated. Note that for a given
 package name, *"(PKG)"* in the variables below is the uppercased package name.
 
-* **REZ_(PKG)_VERSION** - The version of the package.
 * **REZ_(PKG)_BASE** - The base directory of the package installation, eg
   *"/packages/utils/1.0.0"*.
 * **REZ_(PKG)_ROOT** - The root directory of the package installation (actually,
   the variant), eg *"/packages/utils/1.0.0/python-2.7"*.
-
-
+* **REZ_(PKG)_VERSION** - The version of the package.
+* **REZ_(PKG)_MAJOR_VERSION** - The major version of the package, or ''.
+* **REZ_(PKG)_MINOR_VERSION** - The minor version of the package, or ''.
+* **REZ_(PKG)_PATCH_VERSION** - The patch version of the package, or ''.
 
 ## Resolved Build Environment Variables
 
 These are variables that rez generates within a build environment; this is in
 addition to those listed [here](#Resolved-Build-Environment-Variables).
+
+* **REZ_BUILD_ENV** - Always present in a build, has value 1.
+* **REZ_BUILD_INSTALL** - Has a value of 1 if an installation is taking place
+  (either a *rez-build -i* or *rez-release*), otherwise 0.
+* **REZ_BUILD_PROJECT_DESCRIPTION** - Equal to the *description* attribute of the
+  package being built.
+* **REZ_BUILD_PROJECT_FILE** - The filepath of the package being built (typically
+  a *package.py* file).
+* **REZ_BUILD_PROJECT_NAME** - Name of the package being built.
+* **REZ_BUILD_PROJECT_VERSION** - Version of the package being built.
+* **REZ_BUILD_REQUIRES** - The list of requirements for the build - comes from
+  the current package's *requires*, *build_requires* and *private_build_requires*
+  attributes, including the current variant's requirements.
+* **REZ_BUILD_REQUIRES_UNVERSIONED** - Equivalent but unversioned list to
+  *REZ_BUILD_REQUIRES*.
+* **REZ_BUILD_THREAD_COUNT** - Number of threads being used for the build.
+* **REZ_BUILD_TYPE** - One of *local* or *central*. Value is *central* if a
+  release is occurring.
+* **REZ_BUILD_VARIANT_INDEX** - Zero-based index of the variant currently being built.
 
 ## System Environment Variables
 
