@@ -36,6 +36,8 @@
 
 ## rez-suite
 
+## rez-test
+
 ## rez-view
 
 ## rez-yaml2py

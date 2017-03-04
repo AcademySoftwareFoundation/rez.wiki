@@ -17,6 +17,7 @@
 - [rez-selftest](#rez-selftest)
 - [rez-status](#rez-status)
 - [rez-suite](#rez-suite)
+- [rez-test](#rez-test)
 - [rez-view](#rez-view)
 - [rez-yaml2py](#rez-yaml2py)
 
@@ -57,6 +58,8 @@
 ## rez-status
 
 ## rez-suite
+
+## rez-test
 
 ## rez-view
 
