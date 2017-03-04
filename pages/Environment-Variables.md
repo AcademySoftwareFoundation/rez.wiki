@@ -6,10 +6,13 @@ the operation of rez.
 
 These are variables that rez generates within a resolved environment.
 
-Name          | Description
---------------|-------------
-REZ_BLAH      | This is a test. sgds dsgdsg fd gfdg fdgfd g gfd blah blah dsff dsfds fsf  fd dsf fds dsds   fdsdsfds fdsfds dsfdsf sd.
-REZ_BLE       | This is a test. sgds dsgdsg fd gfdg fdgfd g gfd blah blah dsff dsfds fsf  fd dsf fds dsds   fdsdsfds fdsfds dsfdsf sd.
+Name               | Description
+-------------------|-------------
+REZ_USED | Path to rez installation that was used to resolve this environment.
+REZ_USED_VERSION | The version of rez used to resolve this environment.
+REZ_USED_TIMESTAMP | The epoch time when this environment was resolved; OR, the value of REZ_USED_REQUESTED_TIMESTAMP, if non-zero.
+REZ_USED_REQUESTED_TIMESTAMP | The epoch time of this resolved environment, explicitly set by the user with (for example) the rez-env '\-\-time' flag.
+
 
 ## Resolved Build Environment Variables
 
