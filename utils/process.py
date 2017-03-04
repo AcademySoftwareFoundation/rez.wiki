@@ -349,6 +349,7 @@ def create_contributors_md(srcpath):
     aliases = {
         "allan.johns": "Allan Johns",
         "allan johns": "Allan Johns",
+        "ajohns": "Allan Johns",
         "nerdvegas": "Allan Johns",
         "nerdvegas@gmail.com": "Allan Johns",
         "method": "Allan Johns",
@@ -356,41 +357,34 @@ def create_contributors_md(srcpath):
         "root": "Allan Johns",
         "(no author)": "Allan Johns",
 
+        "mylene pepe": "Mylene Pepe",
+        "michael.morehouse": "Michael Morehouse",
         "phunter.nz": "Philip Hunter",
         "fpiparo": "Fabio Piparo"
     }
 
-    instr = "insertions(+)"
-
-    p = subprocess.Popen(["git", "log", "--shortstat"],
+    p = subprocess.Popen(["git", "shortlog", "-sn"],
                          cwd=srcpath, stdout=subprocess.PIPE)
     out, _ = p.communicate()
 
     contributors = {}
-    name = None
 
     for line in out.strip().split('\n'):
-        line = line.strip()
+        parts = line.strip().split()
 
-        if line.startswith("Author:"):
-            name = line.split(':', 1)[1]
-            name = name.split('<', 1)[0].strip()
-            name = aliases.get(name.lower()) or name
-            name = ' '.join(x.capitalize() for x in name.split())
-        elif instr in line:
-            line = line.replace(',', ' ')
-            parts = line.split()
-            i = parts.index(instr)
-            num = int(parts[i - 1])
+        n = int(parts[0])
 
-            if name in contributors:
-                contributors[name] += num
-            else:
-                contributors[name] = num
+        author = ' '.join(parts[1:])
+        author = aliases.get(author.lower(), author)
+
+        if author in contributors:
+            contributors[author] += n
+        else:
+            contributors[author] = n
 
     md = []
 
-    for name, num in sorted(contributors.items(), key=lambda x: x[1], reverse=True):
+    for name, _ in sorted(contributors.items(), key=lambda x: x[1], reverse=True):
         line = "%s<br>" % name
         md.append(line)
 
