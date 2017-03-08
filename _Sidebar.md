@@ -6,7 +6,7 @@
 * [Variants](https://github.com/nerdvegas/rez/wiki/Variants)
 * <s>[Contexts](https://github.com/nerdvegas/rez/wiki/Contexts)</s>
 * <s>[The Resolve Graph](https://github.com/nerdvegas/rez/wiki/The-Resolve-Graph)</s>
-* <s>[Building Packages](https://github.com/nerdvegas/rez/wiki/Building-Packages)</s>
+* [Building Packages](https://github.com/nerdvegas/rez/wiki/Building-Packages)
 * <s>[Releasing Packages](https://github.com/nerdvegas/rez/wiki/Releasing-Packages)</s>
 * <s>[Testing Packages](https://github.com/nerdvegas/rez/wiki/Testing-Packages)</s>
 * <s>[Timestamping](https://github.com/nerdvegas/rez/wiki/Timestamping)</s>
