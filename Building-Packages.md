@@ -29,5 +29,12 @@ constructed like so:
 * Then, the package's [build_requires](Package-Definition-Guide#build_requires) is
   appended. This is transitive - the *build_requires* of all other packages in the
   environment are also used;
-* Finally, the package's [private_build_requires](Package-Definition-Guide#private-build_requires)
+* Then, the package's [private_build_requires](Package-Definition-Guide#private-build_requires)
   is appended (unlike *build_requires*, it is not transitive).
+* Finally, if the package has variants, the current variant's requirements are
+  appended.
+
+A standard list of environment variables is also created (all in the form *REZ_BUILD_\**) -
+you can see the full list [here](Environment-Variables#resolved-build-environment-variables).
+
+The build system is then invoked within this environment, for each variant.
