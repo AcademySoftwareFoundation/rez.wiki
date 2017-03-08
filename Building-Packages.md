@@ -62,6 +62,10 @@ see cmake-specific options listed, such as *--build-target*.
 Second, you can pass arguments directly to the build system - either using the
 *rez-build* *--build-args* option; or listing the build system arguments after *--*.
 
+For example, here we explicitly define a variable in a cmake build:
+
+    ]$ rez-build -- -DMYVAR=YES
+
 ### Custom Build Commands
 
 As well as detecting the build system from build files, a package can explicitly
