@@ -33,7 +33,7 @@ constructed like so:
 * Finally, if the package has variants, the current variant's requirements are
   appended.
 
-A standard list of environment variables is also set (all beginning with *REZ_BUILD_*) -
+A standard list of environment variables is also set (all prefixed with *REZ_BUILD_*) -
 you can see the full list [here](Environment-Variables#resolved-build-environment-variables).
 
 The build system is then invoked within this environment, for each variant.
@@ -44,6 +44,17 @@ Rez supports multiple build systems, and new ones can be added as plugins. When 
 build is invoked, the build system is detected automatically. For example, if a
 *CMakeLists.txt* file is found in the package's root directory, the *cmake* build
 system is used.
+
+### Argument Passing
+
+There are two ways to pass arguments to the build system.
+
+First, some build system plugins add extra options to the *rez-build* command directly.
+For example, if you are in a CMake-based package, and you run *rez-build -h*, you will
+see cmake-specific options listed, such as *--build-target*.
+
+Second, you can pass arguments directly to the build system - either using the
+*rez-build* *--build-args* option; or listing the build system arguments after *--*.
 
 ### Custom Build Commands
 
@@ -61,9 +72,10 @@ For example, consider the following *package.py* snippet:
     build_command = "bash {root}/build.sh"
 
 When *rez-build* is run on this package, the given *build.sh* script will be executed
-with *bash*. The *{root}* string expands to the root path of the package.
+with *bash*. The *{root}* string expands to the root path of the package (the same
+directory containing *package.py*).
 
 > [[media/icons/warning.png]] The current working directory during a build is set
-> to the *build path*, **not** to the package root directory (the directory containing
-> the *package.py*). For this reason, you will typically use the *{root}* string to
-refer to a build script in the package's root directory.
+> to the *build path*, **not** to the package root directory. For this reason, you
+> will typically use the *{root}* string to refer to a build script in the package's
+> root directory.
