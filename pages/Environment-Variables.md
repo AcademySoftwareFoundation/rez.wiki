@@ -39,6 +39,8 @@ addition to those listed [here](#resolved-environment-variables).
 * **REZ_BUILD_ENV** - Always present in a build, has value 1.
 * **REZ_BUILD_INSTALL** - Has a value of 1 if an installation is taking place
   (either a *rez-build -i* or *rez-release*), otherwise 0.
+* **REZ_BUILD_INSTALL_PATH** - Installation path, if an install is taking place.
+* **REZ_BUILD_PATH** - Path where build output goes.
 * **REZ_BUILD_PROJECT_DESCRIPTION** - Equal to the *description* attribute of the
   package being built.
 * **REZ_BUILD_PROJECT_FILE** - The filepath of the package being built (typically
@@ -50,6 +52,7 @@ addition to those listed [here](#resolved-environment-variables).
   attributes, including the current variant's requirements.
 * **REZ_BUILD_REQUIRES_UNVERSIONED** - Equivalent but unversioned list to
   *REZ_BUILD_REQUIRES*.
+* **REZ_BUILD_SOURCE_PATH** - Path containing the package.py file.
 * **REZ_BUILD_THREAD_COUNT** - Number of threads being used for the build.
 * **REZ_BUILD_TYPE** - One of *local* or *central*. Value is *central* if a
   release is occurring.
