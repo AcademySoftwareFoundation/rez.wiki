@@ -83,3 +83,27 @@ directory containing *package.py*).
 > to the *build path*, **not** to the package root directory. For this reason, you
 > will typically use the *{root}* string to refer to a build script in the package's
 > root directory.
+
+You can add arguments to your build script to the *rez-build* command directly, by
+providing a *parse_build_args.py* source file in the package root. Here is an example:
+
+    # in parse_build_args.py
+    parser.add_argument("--foo", action="store_true", help="do some foo")
+
+Now if you run *rez-build -h* on this package, you will see the option listed:
+
+    $ rez-build -h
+    usage: rez build [-h] [-c] [-i] [-p PATH] [--fail-graph] [-s] [--view-pre]
+                     [--process {remote,local}] [--foo]
+                     [--variants INDEX [INDEX ...]] [--ba ARGS] [--cba ARGS] [-v]
+
+    Build a package from source.
+
+    optional arguments:
+      ...
+      --foo                 do some foo
+
+The added arguments are stored into environment variables so that your build script
+can access them. They are prefixed with *__PARSE_ARG_*; in our example above, the
+variable *__PARSE_ARG_FOO* will be set. Booleans will be set to 0/1, and lists are
+space separated, with quotes where necessary.
