@@ -19,7 +19,7 @@ package with two python-based variants might look like this:
 
 The current working directory is set to the *build path* during a build.
 
-### The Build Environment
+## The Build Environment
 
 The build environment is a rez resolved environment. Its requirement list is
 constructed like so:
@@ -33,12 +33,12 @@ constructed like so:
 * Finally, if the package has variants, the current variant's requirements are
   appended.
 
-A standard list of environment variables is also created (all beginning with *REZ_BUILD_*) -
+A standard list of environment variables is also set (all beginning with *REZ_BUILD_*) -
 you can see the full list [here](Environment-Variables#resolved-build-environment-variables).
 
 The build system is then invoked within this environment, for each variant.
 
-### The Build System
+## The Build System
 
 Rez supports multiple build systems, and new ones can be added as plugins. When a
 build is invoked, the build system is detected automatically. For example, if a
