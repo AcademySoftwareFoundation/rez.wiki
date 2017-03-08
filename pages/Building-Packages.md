@@ -43,5 +43,27 @@ The build system is then invoked within this environment, for each variant.
 Rez supports multiple build systems, and new ones can be added as plugins. When a
 build is invoked, the build system is detected automatically. For example, if a
 *CMakeLists.txt* file is found in the package's root directory, the *cmake* build
-system is used. A package can also explicitly specify its build command using the
-[build_command](Package-Definition-Guide#build_command) package attribute.
+system is used.
+
+### Custom Build Commands
+
+As well as detecting the build system from build files, a package can explicitly
+specify its own build commands, using the
+[build_command](Package-Definition-Guide#build_command) package attribute. If present,
+this takes precedence over other detected build systems.
+
+For example, consider the following *package.py* snippet:
+
+    name = "nuke_utils"
+
+    version = "1.2.3"
+
+    build_command = "bash {root}/build.sh"
+
+When *rez-build* is run on this package, the given *build.sh* script will be executed
+with *bash*. The *{root}* string expands to the root path of the package.
+
+> [[media/icons/warning.png]] The current working directory during a build is set
+> to the *build path*, **not** to the package root directory (the directory containing
+> the *package.py*). For this reason, you will typically use the *{root}* string to
+refer to a build script in the package's root directory.
