@@ -127,8 +127,7 @@ This directory is listed at the start of the
 environment to test with, the locally installed package will be picked up first.
 
 > [[media/icons/info.png]] You don't need to run *rez-env* after every install. If your
-> build settings haven't changed and you haven't added or removed any source files, you
-> can keep using the existing test environment.
+> package's requirements haven't changed, you can keep using the existing test environment.
 
 You can make sure you've picked up your local package by checking the output of the
 *rez-env* call:
@@ -149,7 +148,7 @@ You can make sure you've picked up your local package by checking the output of 
     arch-x86_64      /sw/packages/arch/x86_64
     os-Ubuntu-16.04  /sw/packages/os/Ubuntu-16.04
     platform-linux   /sw/packages/platform/linux
-    python-2.7.12    /sw/packages/python/2.7.12/platform-linux/arch-x86_64/os-Ubuntu-16.04
-    sequence-2.1.2   /home/ajohns/packages/sequence/2.1.2                                   (local)
+    python-2.7.12    /sw/packages/python/2.7.12
+    sequence-2.1.2   /home/ajohns/packages/sequence/2.1.2  (local)
 
-Note here that the *sequence* package is a local install, denoted by *(local)*.
+Note here that the *sequence* package is a local install, denoted by the *(local)* label.
