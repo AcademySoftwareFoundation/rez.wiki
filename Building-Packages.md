@@ -1,5 +1,6 @@
 - [Overview](#overview)
 - [The Build Environment](#the-build-environment)
+- [Build Time Dependencies](#build-time-dependencies)
 - [The Build System](#the-build-system)
     - [Argument Passing](#argument-passing)
     - [Custom Build Commands](#custom-build-commands)
@@ -44,6 +45,30 @@ A standard list of environment variables is also set (all prefixed with *REZ_BUI
 you can see the full list [here](Environment-Variables#resolved-build-environment-variables).
 
 The build system is then invoked within this environment, for each variant.
+
+## Build Time Dependencies
+
+Sometimes it is desirable for a package to depend on another package only for the purposes
+of building its code, or perhaps generating documentation. Let’s use documentation as an
+example - a C++ project may need to builds its docs using doxygen, but once the docs are
+generated, doxygen is no longer needed.
+
+This is achieved by listing build-time dependencies under a *build_requires* or
+*private_build_requires* section in the *package.py*. The requirements in
+*private_build_requires* are only used from the package being built; requirements from
+*build_requires* are transitive - build requirements from all packages in the build
+environment are included.
+
+Some example *private_build_requirements* use cases include:
+
+* Documentation generators such as *doxygen* or *sphinx*;
+* Statically linked libraries (since the library is linked at build time, the package
+  is not needed at runtime).
+
+An example use case of *build_requires* is a header-only (hpp) C++ library - if your own
+C++ package includes this library in its own headers, other packages will also need this
+library at build time (since they may include your headers, which in turn include the
+hpp headers).
 
 ## The Build System
 
@@ -132,7 +157,7 @@ which is typically the directory *~/packages* (see [here](Configuring-Rez#local_
 This directory is listed at the start of the
 [package search path](Basic-Concepts#package-search-path), so when you resolve an
 environment to test with, the locally installed package will be picked up first. Your
-package will typically be installed to *~/package/packagename/version*, for example
+package will typically be installed to *~/packages/packagename/version*, for example
 *~/packages/maya_utils/1.0.5*. If you have variants, they will be installed into subdirectories
 within this install path (see [here](Variants#disk-structure) for more details).
 
