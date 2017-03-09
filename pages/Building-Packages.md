@@ -45,15 +45,18 @@ of building its code, or perhaps generating documentation. Let’s use documenta
 example - a C++ project may need to builds its docs using doxygen, but once the docs are
 generated, doxygen is no longer needed.
 
-This is achieved by listing build-time dependencies under a *build_requires* or
-*private_build_requires* section in the *package.py*. The requirements in
-*private_build_requires* are only used from the package being built; requirements from
-*build_requires* are transitive - build requirements from all packages in the build
-environment are included.
+This is achieved by listing build-time dependencies under a
+[build_requires](Package-Definition-Guide#build_requires) or
+[private_build_requires](Package-Definition-Guide#private-build_requires)
+section in the *package.py*. The requirements in *private_build_requires* are only used
+from the package being built; requirements from *build_requires* however are transitive
+- build requirements from all packages in the build environment are included.
 
-Some example *private_build_requirements* use cases include:
+Some example *private_build_requires* use cases include:
 
 * Documentation generators such as *doxygen* or *sphinx*;
+* Build utilities. For example, you may have a package called *pyqt_cmake_utils*, which
+  provides cmake macros for converting *ui* files to *py*;
 * Statically linked libraries (since the library is linked at build time, the package
   is not needed at runtime).
 
@@ -61,6 +64,39 @@ An example use case of *build_requires* is a header-only (hpp) C++ library - if 
 C++ package includes this library in its own headers, other packages will also need this
 library at build time (since they may include your headers, which in turn include the
 hpp headers).
+
+## Package Communication
+
+Let's say I have two C++ packages, *maya_utils* and the well-known *boost* library. How
+does *maya_utils* find *boost*'s header files, or library files?
+
+The short answer is, that is entirely up to you. Rez is not actually a build system -
+it supports various build systems (as the next section describes), and it configures the
+build environment, but the details of the build itself are left open for the user.
+Having said that, *cmake* has been supported by rez for some time, and rez comes with a
+decent amount of utility code to manage cmake builds.
+
+When a rez environment is configured, each package's [commands](Package-Definition-Guide#commands)
+section configures the environment. When a build is occurring, a special variable
+[building](Package-Commands#building) is set to *True*. Your packages should use this
+variable to communicate build information to the package being built.
+
+For example, our *boost* package's commands might look like so:
+
+    def commands():
+        if building:
+            # there is a 'FindBoost.cmake' file in this dir..
+            env.CMAKE_MODULE_PATH.append("{root}/cmake")
+
+Then, our *maya_utils* package might have a *CMakeLists.txt* file (cmake's build script)
+containing:
+
+    find_package(Boost)
+
+As it happens, the *find_package* cmake macro searches the paths listed in the
+*CMAKE_MODULE_PATH* environment variable, and looks for a file called *FindXXX.cmake*,
+where *XXX* is the name of the package (in this case, *Boost*). This will typically
+then add the library include path and library paths, among other things.
 
 ## The Build System
 
