@@ -84,7 +84,7 @@ directory containing *package.py*).
 > will typically use the *{root}* string to refer to a build script in the package's
 > root directory.
 
-You can add arguments to your build script to the *rez-build* command directly, by
+You can add arguments for your build script to the *rez-build* command directly, by
 providing a *parse_build_args.py* source file in the package root. Here is an example:
 
     # in parse_build_args.py

@@ -309,6 +309,18 @@ definition file. Each entry specifies the data type, and includes a code snippet
 
 Package authors. Should be in order, starting with the major contributor.
 
+### build_command
+*String*
+
+    build_command = "bash {root}/build.sh"
+
+Package build command. If present, this is used as the build command when *rez-build* is run,
+rather than detecting the build system from present build scripts (such as *CMakeLists.txt*).
+
+The *{root}* string expands to the root directory of the package (where the package.py is
+contained). Note that, like all builds, the working directory is set to the *build path*, which
+is typically somewhere under a *build* subdirectory, and is where build outputs should go.
+
 ### build_requires
 *List of string*
 
