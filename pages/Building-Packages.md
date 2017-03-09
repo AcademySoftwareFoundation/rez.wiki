@@ -88,15 +88,24 @@ For example, our *boost* package's commands might look like so:
             # there is a 'FindBoost.cmake' file in this dir..
             env.CMAKE_MODULE_PATH.append("{root}/cmake")
 
+A (very simple) *FindBoost.cmake* file might look like this:
+
+    set(Boost_INCLUDE_DIRS $ENV{REZ_BOOST_ROOT}/include)
+    set(Boost_LIBRARY_DIRS #ENV{REZ_BOOST_ROOT}/lib)
+    set(Boost_LIBRARIES boost-python)
+
 Then, our *maya_utils* package might have a *CMakeLists.txt* file (cmake's build script)
 containing:
 
     find_package(Boost)
+    include_directories(${Boost_INCLUDE_DIRS})
+    link_directories(${Boost_LIBRARY_DIRS})
+    target_link_libraries(maya_utils ${Boost_LIBRARIES})
 
-As it happens, the *find_package* cmake macro searches the paths listed in the
-*CMAKE_MODULE_PATH* environment variable, and looks for a file called *FindXXX.cmake*,
-where *XXX* is the name of the package (in this case, *Boost*). This will typically
-then add the library include path and library paths, among other things.
+As it happens, the [find_package](https://cmake.org/cmake/help/v3.0/command/find_package.html)
+cmake macro searches the paths listed in the *CMAKE_MODULE_PATH* environment variable,
+and looks for a file called *FindXXX.cmake*, where *XXX* is the name of the package (in this
+case, *Boost*), which it then includes.
 
 ## The Build System
 
