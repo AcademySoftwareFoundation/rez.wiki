@@ -131,7 +131,10 @@ A local install builds and installs the package to the *local package repository
 which is typically the directory *~/packages* (see [here](Configuring-Rez#local_packages_path)).
 This directory is listed at the start of the
 [package search path](Basic-Concepts#package-search-path), so when you resolve an
-environment to test with, the locally installed package will be picked up first.
+environment to test with, the locally installed package will be picked up first. Your
+package will typically be installed to *~/package/packagename/version*, for example
+*~/packages/maya_utils/1.0.5*. If you have variants, they will be installed into subdirectories
+within this install path (see [here](Variants#disk-structure) for more details).
 
 > [[media/icons/info.png]] You don't need to run *rez-env* after every install. If your
 > package's requirements haven't changed, you can keep using the existing test environment.
