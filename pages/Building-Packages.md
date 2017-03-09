@@ -3,7 +3,7 @@
 Rez packages can be built and locally installed using the *rez-build* tool. This
 tool performs the following actions:
 
-* Iterates over a package's variants;
+* Iterates over a package's [variants](Variants);
 * Constructs the build environment;
 * Runs the build system within this environment.
 
@@ -107,3 +107,49 @@ The added arguments are stored into environment variables so that your build scr
 can access them. They are prefixed with *__PARSE_ARG_*; in our example above, the
 variable *__PARSE_ARG_FOO* will be set. Booleans will be set to 0/1, and lists are
 space separated, with quotes where necessary.
+
+## Local Package Installs
+
+After you've made some code changes, you presumably want to test them. You do this
+by *locally installing* the package, then resolving an environment with *rez-env*
+to test the package in. The cycle goes like this:
+
+* Make code changes;
+* Run *rez-build --install* to install as a local package;
+* Run *rez-env mypackage* in a separate shell. This will pick up your local package,
+  and your package requirements;
+* Test the package.
+
+A local install builds and installs the package to the *local package repository*,
+which is typically the directory *~/packages* (see [here](Configuring-Rez#local_packages_path)).
+This directory is listed at the start of the
+[package search path](Basic-Concepts#package-search-path), so when you resolve an
+environment to test with, the locally installed package will be picked up first.
+
+> [[media/icons/info.png]] You don't need to run *rez-env* after every install. If your
+> build settings haven't changed and you haven't added or removed any source files, you
+> can keep using the existing test environment.
+
+You can make sure you've picked up your local package by checking the output of the
+*rez-env* call:
+
+    ]$ rez-env sequence
+
+    You are now in a rez-configured environment.
+
+    resolved by ajohns@turtle, on Thu Mar 09 11:41:06 2017, using Rez v2.7.0
+
+    requested packages:
+    sequence
+    ~platform==linux   (implicit)
+    ~arch==x86_64      (implicit)
+    ~os==Ubuntu-16.04  (implicit)
+
+    resolved packages:
+    arch-x86_64      /sw/packages/arch/x86_64
+    os-Ubuntu-16.04  /sw/packages/os/Ubuntu-16.04
+    platform-linux   /sw/packages/platform/linux
+    python-2.7.12    /sw/packages/python/2.7.12/platform-linux/arch-x86_64/os-Ubuntu-16.04
+    sequence-2.1.2   /home/ajohns/packages/sequence/2.1.2                                   (local)
+
+Note here that the *sequence* package is a local install, denoted by *(local)*.
