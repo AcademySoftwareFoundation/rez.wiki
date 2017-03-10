@@ -156,6 +156,8 @@ relying on a build script checking the *REZ_BUILD_INSTALL* environment variable.
 > will typically use the *{root}* string to refer to a build script in the package's
 > root directory.
 
+#### Passing Arguments
+
 You can add arguments for your build script to the *rez-build* command directly, by
 providing a *parse_build_args.py* source file in the package root. Here is an example:
 
@@ -179,6 +181,8 @@ The added arguments are stored into environment variables so that your build scr
 can access them. They are prefixed with *__PARSE_ARG_*; in our example above, the
 variable *__PARSE_ARG_FOO* will be set. Booleans will be set to 0/1, and lists are
 space separated, with quotes where necessary.
+
+#### Make Example
 
 Following is a very simple C++ example, showing how to use a custom build command to
 build and install via *make*:
