@@ -312,7 +312,7 @@ Package authors. Should be in order, starting with the major contributor.
 ### build_command
 *String*
 
-    build_command = "bash {root}/build.sh"
+    build_command = "bash {root}/build.sh {install}"
 
 Package build command. If present, this is used as the build command when *rez-build* is run,
 rather than detecting the build system from present build scripts (such as *CMakeLists.txt*).
@@ -320,6 +320,11 @@ rather than detecting the build system from present build scripts (such as *CMak
 The *{root}* string expands to the root directory of the package (where the package.py is
 contained). Note that, like all builds, the working directory is set to the *build path*, which
 is typically somewhere under a *build* subdirectory, and is where build outputs should go.
+
+The *{install}* string expands to "*install*" if an installation is occurring, or the empty string
+otherwise. This is useful for passing the install target directly to the command (for example, when
+using *make*) rather than relying on a build script checking the *REZ_BUILD_INSTALL* environment
+variable.
 
 ### build_requires
 *List of string*

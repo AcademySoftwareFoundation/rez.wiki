@@ -100,7 +100,7 @@ For example, our *boost* package's commands might look like so:
 A (very simple) *FindBoost.cmake* file might look like this:
 
     set(Boost_INCLUDE_DIRS $ENV{REZ_BOOST_ROOT}/include)
-    set(Boost_LIBRARY_DIRS #ENV{REZ_BOOST_ROOT}/lib)
+    set(Boost_LIBRARY_DIRS $ENV{REZ_BOOST_ROOT}/lib)
     set(Boost_LIBRARIES boost-python)
 
 Then, our *maya_utils* package might have a *CMakeLists.txt* file (cmake's build script)
