@@ -142,11 +142,14 @@ For example, consider the following *package.py* snippet:
 
     version = "1.2.3"
 
-    build_command = "bash {root}/build.sh"
+    build_command = "bash {root}/build.sh {install}"
 
 When *rez-build* is run on this package, the given *build.sh* script will be executed
 with *bash*. The *{root}* string expands to the root path of the package (the same
-directory containing *package.py*).
+directory containing *package.py*). The *{install}* string expands to "*install*" if
+an install is occurring, or the empty string otherwise. This is useful for passing the
+install target directly to the command (for example, when using *make*) rather than
+relying on a build script checking the *REZ_BUILD_INSTALL* environment variable.
 
 > [[media/icons/warning.png]] The current working directory during a build is set
 > to the *build path*, **not** to the package root directory. For this reason, you
@@ -176,6 +179,21 @@ The added arguments are stored into environment variables so that your build scr
 can access them. They are prefixed with *__PARSE_ARG_*; in our example above, the
 variable *__PARSE_ARG_FOO* will be set. Booleans will be set to 0/1, and lists are
 space separated, with quotes where necessary.
+
+Following is a very simple C++ example, showing how to use a custom build command to
+build and install via *make*:
+
+    # in package.py
+    build_command = "make -f {root}/Makefile {install}"
+
+    # in Makefile
+    hai: ${REZ_BUILD_SOURCE_PATH}/lib/main.cpp
+        g++ -o hai ${REZ_BUILD_SOURCE_PATH}/lib/main.cpp
+
+    .PHONY: install
+    install: hai
+        mkdir -p ${REZ_BUILD_INSTALL_PATH}/bin
+        cp $< ${REZ_BUILD_INSTALL_PATH}/bin/hai
 
 ## Local Package Installs
 
