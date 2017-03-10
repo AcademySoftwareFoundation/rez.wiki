@@ -190,6 +190,7 @@ build and install via *make*:
     # in package.py
     build_command = "make -f {root}/Makefile {install}"
 
+
     # in Makefile
     hai: ${REZ_BUILD_SOURCE_PATH}/lib/main.cpp
         g++ -o hai ${REZ_BUILD_SOURCE_PATH}/lib/main.cpp
