@@ -167,6 +167,8 @@ are left uncaught, which can be useful for debugging purposes.
 
 Enables/disables colorization globally.
 
+> [[media/icons/warning.png]] This is a test
+
 Note: Turned off for Windows currently as there seems to be a problem with
 the Colorama module.
 
