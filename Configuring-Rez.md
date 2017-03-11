@@ -265,7 +265,7 @@ information, even if the the output streams are not ttys. Useful if you are
 piping the output of rez, but will eventually be printing to a tty later.
 When force is used, will generally be set through an environment variable, eg:
 
-   echo $(REZ_COLOR_ENABLED=force python -c "from rez.utils.colorize import Printer, local; Printer()('foo', local)")
+    echo $(REZ_COLOR_ENABLED=force python -c "from rez.utils.colorize import Printer, local; Printer()('foo', local)")
 
 ### context_tmpdir
 
