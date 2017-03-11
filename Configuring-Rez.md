@@ -41,6 +41,7 @@
     - [implicit_packages](#implicit_packages)
     - [local_packages_path](#local_packages_path)
     - [max_package_changelog_chars](#max_package_changelog_chars)
+    - [max_package_changelog_revisions](#max_package_changelog_revisions)
     - [memcached_context_file_min_compress_len](#memcached_context_file_min_compress_len)
     - [memcached_listdir_min_compress_len](#memcached_listdir_min_compress_len)
     - [memcached_package_file_min_compress_len](#memcached_package_file_min_compress_len)
@@ -70,6 +71,7 @@
     - [rez_tools_visibility](#rez_tools_visibility)
     - [rxt_as_yaml](#rxt_as_yaml)
     - [set_prompt](#set_prompt)
+    - [shell_error_truncate_cap](#shell_error_truncate_cap)
     - [show_progress](#show_progress)
     - [suite_alias_prefix_char](#suite_alias_prefix_char)
     - [suite_visibility](#suite_visibility)
@@ -256,6 +258,11 @@ are left uncaught, which can be useful for debugging purposes.
 Enables/disables colorization globally.
 Note: Turned off for Windows currently as there seems to be a problem with
 the Colorama module.
+May also set to the string "force", which will make rez output color styling
+information, even if the the output streams are not ttys. Useful if you are
+piping the output of rez, but will eventually be printing to a tty later.
+When force is used, will generally be set through an environemnt variable, ie,
+   echo $(REZ_COLOR_ENABLED=force python -c "from rez.utils.colorize import Printer, local; Printer()('foo', local)")
 
 ### context_tmpdir
 
@@ -472,6 +479,12 @@ The path that Rez will locally install packages to when rez-build is used
 If not zero, truncates all package changelog entries to this maximum length.
 You should set this value - changelogs can theoretically be very large, and
 this adversely impacts package load times.
+
+### max_package_changelog_revisions
+
+    max_package_changelog_revisions = 0
+
+If not zero, truncates all package changelogs to only show the last N commits
 
 ### memcached_context_file_min_compress_len
 
@@ -852,6 +865,13 @@ probably want to set it yourself in your startup script (.bashrc etc). You will
 probably want to use the environment variable $REZ_ENV_PROMPT, which contains
 the set of characters that are normally prefixed/suffixed to the prompt, ie
 '>', '>>' etc.
+
+### shell_error_truncate_cap
+
+    shell_error_truncate_cap = 750
+
+Sets the maximum number of characters printed from the stdout / stderr of some
+shell commands when they fail. If 0, then the output is not truncated
 
 ### show_progress
 
