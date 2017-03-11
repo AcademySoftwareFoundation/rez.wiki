@@ -167,10 +167,8 @@ are left uncaught, which can be useful for debugging purposes.
 
 Enables/disables colorization globally.
 
-> [[media/icons/warning.png]] This is a test
-
-Note: Turned off for Windows currently as there seems to be a problem with
-the Colorama module.
+> [[media/icons/warning.png]] Note: Turned off for Windows currently as there seems
+> to be a problem with the Colorama module.
 
 May also set to the string "force", which will make rez output color styling
 information, even if the the output streams are not ttys. Useful if you are
