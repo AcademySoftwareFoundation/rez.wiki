@@ -49,8 +49,8 @@ This is achieved by listing build-time dependencies under a
 [build_requires](Package-Definition-Guide#build_requires) or
 [private_build_requires](Package-Definition-Guide#private-build_requires)
 section in the *package.py*. The requirements in *private_build_requires* are only used
-from the package being built; requirements from *build_requires* however are transitive
-- build requirements from all packages in the build environment are included.
+from the package being built; requirements from *build_requires* however are transitive - build
+requirements from all packages in the build environment are included.
 
 Some example *private_build_requires* use cases include:
 
