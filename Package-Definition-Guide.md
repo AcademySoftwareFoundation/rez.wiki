@@ -9,6 +9,7 @@
 - [Requirements Expansion](#requirements-expansion)
 - [Package Preprocessing](#package-preprocessing)
     - [Overriding Config Settings In Preprocessing](#overriding-config-settings-in-preprocessing)
+- [Example Package](#example-package)
 - [Package Attributes](#package-attributes)
     - [authors](#authors)
     - [build_command](#build_command)
@@ -101,14 +102,16 @@ package's git project:
 > [[media/icons/info.png]] You can assume that during evaluation of early binding functions, the
 > current working directory is the root directory containing your *package.py*.
 
-An early bound function can also have access to other package attributes. To do this, have your
-function take a single *data* argument. This is a dict representing the package attributes in the
-definition. For example:
+An early bound function can also have access to other package attributes. To do this, use the
+implicit *this* object:
 
     @early()
     def description(data):
         # a not very useful description
-        return "%s version %s" % (data.get("name"), data.get("version"))
+        return "%s version %s" % (this.name, this.version)
+
+> [[media/icons/warning.png]] Do not reference other early bound or late bound attributes in
+> your early bound function - an error will be raised if you do.
 
 ### Late Binding Functions
 
@@ -337,6 +340,101 @@ this with a global preprocessing function like this:
 The *"with scope(...)"* statement is just a fancy way of defining a dict, so you can do the same
 thing in the preprocess function simply by updating the *config* dict within *data*.
 
+## Example Package
+
+Here is an example package definition, demonstrating several features. This is an example of a
+python package which, instead of actually installing python, detects the existing system python
+installation instead, and binds that into a rez package.
+
+    name = "python"
+
+    @early()
+    def version():
+        return this.__version + "-detected"
+
+    authors = [
+        "Guido van Rossum"
+    ]
+
+    description = \
+        """
+        The Python programming language.
+        """
+
+    @early()
+    def variants():
+        from rez.package_py_utils import expand_requires
+        requires = ["platform-**", "arch-**", "os-**"]
+        return [expand_requires(*requires)]
+
+    @early()
+    def tools():
+        version_parts = this.__version.split('.')
+
+        return [
+            "2to3",
+            "pydoc",
+            "python",
+            "python%s" % (version_parts[0]),
+            "python%s.%s" % (version_parts[0], version_parts[1])
+        ]
+
+    uuid = "recipes.python"
+
+    def commands():
+        env.PATH.append("{this._bin_path}")
+
+        if building:
+            env.CMAKE_MODULE_PATH.append("{root}/cmake")
+
+    # --- internals
+
+    def _exec_python(attr, src):
+        import subprocess
+
+        p = subprocess.Popen(
+            ["python", "-c", src],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        out, err = p.communicate()
+
+        if p.returncode:
+            from rez.exceptions import InvalidPackageError
+            raise InvalidPackageError(
+                "Error determining package attribute '%s':\n%s" % (attr, err))
+
+        return out.strip()
+
+    @early()
+    def _bin_path():
+        return this._exec_python(
+            "_bin_path",
+            "import sys, os.path; print os.path.dirname(sys.executable)")
+
+    def _version():
+        return _exec_python(
+            "version",
+            "import sys; print sys.version.split()[0]")
+
+    __version = _version()
+
+Note the following:
+
+* *variants* is implemented as an early bound attribute, and uses *requirements expansion* to
+  dynamically define the variant requirements. Even though only the *requires* and related attributes
+  natively expand wildcards, you can still use the *expand_requirement* function yourself, as
+  illustrated here.
+* A *_version* function has been defined, and its return value stored into the *__version* variable.
+  This is done because two other early binding attributes - *version* and *tools* - use this value,
+  and we avoid calling the function twice. Both *_version* and *__version* are later stripped from
+  the package, because one is a normal function, and the other has double leading underscores.
+* An arbitrary attribute *_bin_path* has been defined, and implemented as an early bound attribute.
+  The *commands* function then uses this value. In this example, it was far better to take this
+  approach than the alternative - running the python subprocess in the *commands* function. Doing that
+  would have been very costly, since commands are executed every time a new environment is created
+  (and launching a subprocess is slow). Instead, here we take this cost at build time, and cache the
+  result into the package attribute.
+* Common code was provided in the normal function *_exec_python*, which will be stripped from the
+  installed package.
 
 ## Package Attributes
 
