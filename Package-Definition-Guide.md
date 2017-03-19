@@ -10,7 +10,7 @@
 - [Package Preprocessing](#package-preprocessing)
     - [Overriding Config Settings In Preprocessing](#overriding-config-settings-in-preprocessing)
 - [Example Package](#example-package)
-- [Package Attributes](#package-attributes)
+- [Standard Package Attributes](#standard-package-attributes)
     - [authors](#authors)
     - [build_command](#build_command)
     - [build_requires](#build_requires)
@@ -273,6 +273,8 @@ If you check the *package.py* of the built package, you will see that the boost 
 requires list will be expanded to the latest found within the given range ("boost-1.55" for example).
 The wildcards *must* be trailing - whereas "boost-1.\*.\*" is valid, "boost-1.*.0" is not.
 
+There is also a special wilcard available - *"**"*.
+
 You can achieve the exact same thing by implementing *requires* as an early binding function (and
 you may want to use some variation of this to generate *variants* for example):
 
@@ -309,8 +311,8 @@ To halt a build because a package is not valid, you must raise an *InvalidPackag
 above.
 
 > [[media/icons/info.png]] To see the preprocessed contents of a package.py, run the command
-> *"rez-build --view-pre"* in the source root directory. This will print the preprocessed package
-> to standard out.
+> *"rez-build --view-pre"* in the source root directory. This will just print the preprocessed
+> package to standard out, then exit.
 
 ### Overriding Config Settings In Preprocessing
 
@@ -436,10 +438,11 @@ Note the following:
 * Common code was provided in the normal function *_exec_python*, which will be stripped from the
   installed package.
 
-## Package Attributes
+## Standard Package Attributes
 
-Following is a list, in alphabetical order, of every attribute that a user can define in a package
-definition file. Each entry specifies the data type, and includes a code snippet.
+Following is a list, in alphabetical order, of every standard attribute that a user can define in a
+package definition file (you can also define your own arbitrary attributes). Each entry specifies
+the data type, and includes a code snippet.
 
 ### authors
 *List of string*
