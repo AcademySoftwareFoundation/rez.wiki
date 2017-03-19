@@ -273,13 +273,7 @@ If you check the *package.py* of the built package, you will see that the boost 
 requires list will be expanded to the latest found within the given range ("boost-1.55" for example).
 
 There is also a special wilcard available - *"**"*. This expands to the full package version. For
-example:
-
-    requires = [
-        "boost-1.**"
-    ]
-
-This might expand to *boost-1.55.0*.
+example, the requirement *boost-1.*** might expand to *boost-1.55.1*.
 
 You can achieve the exact same thing by implementing *requires* as an early binding function (and
 you may want to use some variation of this to generate *variants* for example):
