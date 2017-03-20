@@ -275,8 +275,9 @@ requires list will be expanded to the latest found within the given range ("boos
 There is also a special wilcard available - *"**"*. This expands to the full package version. For
 example, the requirement *boost-1.*** might expand to *boost-1.55.1*.
 
-You can achieve the exact same thing by implementing *requires* as an early binding function (and
-you may want to use some variation of this to generate *variants* for example):
+You can also achieve requirements expansion by implementing *requires* as an early binding
+function (and you may want to use some variation of this to generate *variants* for example), and
+using the rez *expand_requires* function:
 
     @early()
     def requires():
