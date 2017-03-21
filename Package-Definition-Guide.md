@@ -78,8 +78,7 @@ Here is an example package definition file:
 
 Every variable defined in the package definition file becomes a package attribute. This includes
 attributes that are not in the [standard list](#standard-package-attributes) - you can add any
-custom attribute to a package. A number of standard attributes including *name* and *version* are
-mandatory - these are indicated as such in the standard list in this document.
+custom attribute to a package.
 
 Some variables are not, however, added as package attributes. Consider the following package
 definition snippet:
@@ -131,12 +130,25 @@ An early bound function can also have access to other package attributes. To do 
 implicit *this* object:
 
     @early()
-    def description(data):
+    def description():
         # a not very useful description
         return "%s version %s" % (this.name, this.version)
 
 > [[media/icons/warning.png]] Do not reference other early bound or late bound attributes in
 > your early bound function - an error will be raised if you do.
+
+Early binding functions are a convenience - you can always use an arbitrary function instead, like so:
+
+    def _description():
+        return "%s version %s" % (this.name, this.version)
+
+    description = _description()
+
+However, using early binding results in a package definition that is cleaner and more explicit - it
+is clear that an attribute is intended to be evaluated at build time, and you avoid the need to
+define an arbitrary function earlier in the python source. You can always use a combination of the
+two as well - an early binding function can call an arbitrary function defined at the bottom of
+your definition file.
 
 ### Late Binding Functions
 
@@ -559,7 +571,7 @@ URL for package webpage, or, if a string containing spaces, a command to run. Yo
 for a package using the *rez-help* command line tool.
 
 ### name
-*String*
+*String (mandatory)*
 
     name = "maya_utils"
 
