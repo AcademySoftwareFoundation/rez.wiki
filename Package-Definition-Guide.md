@@ -192,11 +192,6 @@ If some information for an attribute could be calculated once at build time, you
 runtime cost by storing that part into an early binding arbitrary attribute. For example, we could
 reimplement the above example like so:
 
-    @early()
-    def _tools():
-        import os
-        return os.listdir("./bin")
-
     @late()
     def tools():
         import os
@@ -207,6 +202,11 @@ reimplement the above example like so:
             result = set(result) - set(["delete-all", "mod-things"])
 
         return list(result)
+
+    @early()
+    def _tools():
+        import os
+        return os.listdir("./bin")
 
 Note how in the *_tools* function we're referring to a relative path. Remember that early binding
 functions are evaluated at build time - the package hasn't actually been built or installed yet,
