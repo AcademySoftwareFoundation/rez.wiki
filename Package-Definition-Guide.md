@@ -1,4 +1,5 @@
 - [Overview](#overview)
+- [Package Attributes](#package-attributes)
 - [Package Attributes As Functions](#package-attributes-as-functions)
     - [Early Binding Functions](#early-binding-functions)
     - [Late Binding Functions](#late-binding-functions)
@@ -72,6 +73,30 @@ Here is an example package definition file:
         env.PYTHONPATH.append("{root}/python")
 
     uuid = '6c43d533-92bb-4f8b-b812-7020bf54d3f1'
+
+## Package Attributes
+
+Every variable defined in the package definition file becomes a package attribute. This includes
+attributes that are not in the [standard list](#standard-package-attributes) - you can add any
+custom attribute to a package. A number of standard attributes including *name* and *version* are
+mandatory - these are indicated as such in the standard list in this document.
+
+Some variables are not, however, added as package attributes. Consider the following package
+definition snippet:
+
+    import sys
+
+    description = "This package was built on %s" % sys.platform
+
+Here we do not want *sys* to become a package attribute, because providing a python module as a
+package attribute is nonsensical.
+
+Python variables that do **not** become package attributes include:
+
+* Python modules;
+* Functions, not include early- and late- binding functions (see next), and not including the
+  *commands* and related functions;
+* Any variable with a leading double underscore.
 
 ## Package Attributes As Functions
 
@@ -615,7 +640,7 @@ give you the latest possible version.
             "requires": ["pylint"]
         },
         "CI": {
-            "command": "python {root}/ci_tests/maya.py"
+            "command": "python {root}/ci_tests/maya.py",
             "requires": ["maya-2017"]
         }
     }
