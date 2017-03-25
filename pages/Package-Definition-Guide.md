@@ -53,7 +53,7 @@ Python variables that do **not** become package attributes include:
 * Functions, not include early- and late- binding functions (see next), and not including the
   *commands* and related functions;
 * Any variable with a leading double underscore;
-* Any variable that is a [build-only package attribute](#build-only-package-attributes).
+* Any variable that is a [build-time package attribute](#build-time-package-attributes).
 
 ## Package Attributes As Functions
 
