@@ -13,7 +13,6 @@
 - [Example Package](#example-package)
 - [Standard Package Attributes](#standard-package-attributes)
     - [authors](#authors)
-    - [build_command](#build_command)
     - [build_requires](#build_requires)
     - [commands](#commands)
     - [config](#config)
@@ -24,15 +23,18 @@
     - [plugin_for](#plugin_for)
     - [post_commands](#post_commands)
     - [pre_commands](#pre_commands)
-    - [preprocess](#preprocess)
-    - [private_build_requires](#private_build_requires)
-    - [requires](#requires)
     - [tests](#tests)
     - [tools](#tools)
     - [uuid](#uuid)
     - [variants](#variants)
     - [version](#version)
-- [Automatically Generated Package Attributes](#automatically-generated-package-attributes)
+- [Build Time Package Attributes](#build-time-package-attributes)
+    - [build_command](#build_command)
+    - [preprocess](#preprocess)
+    - [requires](#requires)
+    - [private_build_requires](#private_build_requires)
+    - [requires_rez_version](#requires_rez_version)
+- [Release Time Package Attributes](#release-time-package-attributes)
     - [changelog](#changelog)
     - [previous_revision](#previous_revision)
     - [previous_version](#previous_version)
@@ -76,9 +78,9 @@ Here is an example package definition file:
 
 ## Package Attributes
 
-Every variable defined in the package definition file becomes a package attribute. This includes
-attributes that are not in the [standard list](#standard-package-attributes) - you can add any
-custom attribute to a package.
+Every variable defined in the package definition file becomes an attribute on the built or
+installed package. This includes attributes that are not in the
+[standard list](#standard-package-attributes) - you can add any custom attribute to a package.
 
 Some variables are not, however, added as package attributes. Consider the following package
 definition snippet:
@@ -95,7 +97,8 @@ Python variables that do **not** become package attributes include:
 * Python modules;
 * Functions, not include early- and late- binding functions (see next), and not including the
   *commands* and related functions;
-* Any variable with a leading double underscore.
+* Any variable with a leading double underscore;
+* Any variable that is a [build-only package attribute](#build-only-package-attributes).
 
 ## Package Attributes As Functions
 
@@ -489,23 +492,6 @@ the data type, and includes a code snippet.
 
 Package authors. Should be in order, starting with the major contributor.
 
-### build_command
-*String*
-
-    build_command = "bash {root}/build.sh {install}"
-
-Package build command. If present, this is used as the build command when *rez-build* is run,
-rather than detecting the build system from present build scripts (such as *CMakeLists.txt*).
-
-The *{root}* string expands to the root directory of the package (where the package.py is
-contained). Note that, like all builds, the working directory is set to the *build path*, which
-is typically somewhere under a *build* subdirectory, and is where build outputs should go.
-
-The *{install}* string expands to "*install*" if an installation is occurring, or the empty string
-otherwise. This is useful for passing the install target directly to the command (for example, when
-using *make*) rather than relying on a build script checking the *REZ_BUILD_INSTALL* environment
-variable.
-
 ### build_requires
 *List of string*
 
@@ -605,43 +591,6 @@ pass; then, all *commands* are run in a second; and lastly, *post_commands* are 
 phase. It is sometimes useful to ensure that some of a package's commands are run before, or after
 all others, and using pre/post_commands is a way of doing that.
 
-### preprocess
-*Function*
-
-See [Package Preprocessing](#package-preprocessing)
-
-### private_build_requires
-*List of string*
-
-    private_build_requires = [
-        "cmake-2.8",
-        "doxygen"
-    ]
-
-This is the same as *build_requires*, except that these dependencies are only included if this
-package is being built. Contrast this with *build_requires*, whose dependencies are included if a
-build is occurring - regardless of whether this package specifically is being built, or whether
-this package is a dependency of the package being built.
-
-### requires
-*List of string*
-
-    requires = [
-        "python-2",
-        "maya-2016",
-        "maya_utils-3.4+<4"
-    ]
-
-This is a list of other packages that this package depends on. A rez package should list all the
-packages it needs - someone should be able to use your package without needing to know about how it
-works internally - and this includes needing to know its dependencies.
-
-Rez has a syntax for these package requests. For example, "python-2.6" is a package request which
-covers the range of all python packages starting with 2.6 - for example, "python-2.6.0",
-"python-2.6.4" (it is not simply a prefix - "python-2.65" is not within the request). When you
-request a package, you are asking rez for any version within this request, although rez will aim to
-give you the latest possible version.
-
 ### tests
 *Dict*
 
@@ -716,7 +665,74 @@ but with differing dependencies. See the [variants chapter](Variants) for furthe
 This is the version of the package. See [here](Basic-Concepts#versions) for further details on valid
 package versions.
 
-## Automatically Generated Package Attributes
+## Build Time Package Attributes
+
+The following package attributes only appear in packages to be built; they are stripped from the
+package once installed because they are only used at build time.
+
+### build_command
+*String*
+
+    build_command = "bash {root}/build.sh {install}"
+
+Package build command. If present, this is used as the build command when *rez-build* is run,
+rather than detecting the build system from present build scripts (such as *CMakeLists.txt*).
+
+The *{root}* string expands to the root directory of the package (where the package.py is
+contained). Note that, like all builds, the working directory is set to the *build path*, which
+is typically somewhere under a *build* subdirectory, and is where build outputs should go.
+
+The *{install}* string expands to "*install*" if an installation is occurring, or the empty string
+otherwise. This is useful for passing the install target directly to the command (for example, when
+using *make*) rather than relying on a build script checking the *REZ_BUILD_INSTALL* environment
+variable.
+
+### preprocess
+*Function*
+
+See [Package Preprocessing](#package-preprocessing)
+
+### requires
+*List of string*
+
+    requires = [
+        "python-2",
+        "maya-2016",
+        "maya_utils-3.4+<4"
+    ]
+
+This is a list of other packages that this package depends on. A rez package should list all the
+packages it needs - someone should be able to use your package without needing to know about how it
+works internally - and this includes needing to know its dependencies.
+
+Rez has a syntax for these package requests. For example, "python-2.6" is a package request which
+covers the range of all python packages starting with 2.6 - for example, "python-2.6.0",
+"python-2.6.4" (it is not simply a prefix - "python-2.65" is not within the request). When you
+request a package, you are asking rez for any version within this request, although rez will aim to
+give you the latest possible version.
+
+### private_build_requires
+*List of string*
+
+    private_build_requires = [
+        "cmake-2.8",
+        "doxygen"
+    ]
+
+This is the same as *build_requires*, except that these dependencies are only included if this
+package is being built. Contrast this with *build_requires*, whose dependencies are included if a
+build is occurring - regardless of whether this package specifically is being built, or whether
+this package is a dependency of the package being built.
+
+### requires_rez_version
+*String*
+
+    requires_rez_version = "2.10"
+
+This defines the minimum version of rez needed to build this package. New package features have
+been added over time, so older rez versions cannot necessarily build newer packages.
+
+## Release Time Package Attributes
 
 The following package attributes are created for you by Rez when your package is released via the
 *rez-release* tool. If you look at the released *package.py* file you will notice that some or all
