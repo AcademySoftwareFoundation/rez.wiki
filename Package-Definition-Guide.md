@@ -23,6 +23,7 @@
     - [plugin_for](#plugin_for)
     - [post_commands](#post_commands)
     - [pre_commands](#pre_commands)
+    - [requires](#requires)
     - [tests](#tests)
     - [tools](#tools)
     - [uuid](#uuid)
@@ -31,7 +32,6 @@
 - [Build Time Package Attributes](#build-time-package-attributes)
     - [build_command](#build_command)
     - [preprocess](#preprocess)
-    - [requires](#requires)
     - [private_build_requires](#private_build_requires)
     - [requires_rez_version](#requires_rez_version)
 - [Release Time Package Attributes](#release-time-package-attributes)
@@ -591,6 +591,25 @@ pass; then, all *commands* are run in a second; and lastly, *post_commands* are 
 phase. It is sometimes useful to ensure that some of a package's commands are run before, or after
 all others, and using pre/post_commands is a way of doing that.
 
+### requires
+*List of string*
+
+    requires = [
+        "python-2",
+        "maya-2016",
+        "maya_utils-3.4+<4"
+    ]
+
+This is a list of other packages that this package depends on. A rez package should list all the
+packages it needs - someone should be able to use your package without needing to know about how it
+works internally - and this includes needing to know its dependencies.
+
+Rez has a syntax for these package requests. For example, "python-2.6" is a package request which
+covers the range of all python packages starting with 2.6 - for example, "python-2.6.0",
+"python-2.6.4" (it is not simply a prefix - "python-2.65" is not within the request). When you
+request a package, you are asking rez for any version within this request, although rez will aim to
+give you the latest possible version.
+
 ### tests
 *Dict*
 
@@ -691,25 +710,6 @@ variable.
 *Function*
 
 See [Package Preprocessing](#package-preprocessing)
-
-### requires
-*List of string*
-
-    requires = [
-        "python-2",
-        "maya-2016",
-        "maya_utils-3.4+<4"
-    ]
-
-This is a list of other packages that this package depends on. A rez package should list all the
-packages it needs - someone should be able to use your package without needing to know about how it
-works internally - and this includes needing to know its dependencies.
-
-Rez has a syntax for these package requests. For example, "python-2.6" is a package request which
-covers the range of all python packages starting with 2.6 - for example, "python-2.6.0",
-"python-2.6.4" (it is not simply a prefix - "python-2.65" is not within the request). When you
-request a package, you are asking rez for any version within this request, although rez will aim to
-give you the latest possible version.
 
 ### private_build_requires
 *List of string*
