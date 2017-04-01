@@ -690,12 +690,14 @@ The following package attributes only appear in packages to be built; they are s
 package once installed because they are only used at build time.
 
 ### build_command
-*String*
+*String or False*
 
     build_command = "bash {root}/build.sh {install}"
 
 Package build command. If present, this is used as the build command when *rez-build* is run,
-rather than detecting the build system from present build scripts (such as *CMakeLists.txt*).
+rather than detecting the build system from present build scripts (such as *CMakeLists.txt*). If
+*False*, this indicates that no build step is necessary (the package definition will still be
+installed, and this is enough to define the package).
 
 The *{root}* string expands to the root directory of the package (where the package.py is
 contained). Note that, like all builds, the working directory is set to the *build path*, which
