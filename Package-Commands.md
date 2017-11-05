@@ -244,7 +244,7 @@ Following is a list of the objects and functions available.
 ### alias
 *Function*
 
-    alias("nukex", "Nuke -x")
+    alias("nukex", "Nuke --nukex")
 
 Create a command alias.
 
