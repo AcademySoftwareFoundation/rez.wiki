@@ -7,3 +7,5 @@
 That's it. Repeat 3rd step to add as many contexts as you like. Add ./mysuite/bin to PATH and you've activated the suite.
 
 Note that the 'tools' attribute of your packages has to be correct - these are what get exposed in the suite. You can also do things like add prefix/suffix per context, to avoid tool name clashes etc (eg in one suite you could have maya and maya_beta, coming from 2 different contexts).
+
+(this is a test)

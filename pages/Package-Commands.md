@@ -401,7 +401,7 @@ any side effects that the script sourcing has is not visible to any packages. Fo
 
     stop("The value should be %s", expected_value)
 
-Raises an exception and stops a resolve from completing. You should use this when na unrecoverable
+Raises an exception and stops a resolve from completing. You should use this when an unrecoverable
 error is detected and it is not possible to configure a valid environment.
 
 ### system

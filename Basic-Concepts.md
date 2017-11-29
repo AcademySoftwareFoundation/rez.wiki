@@ -210,16 +210,15 @@ For example, here is a request (using the *rez-env* tool) to create an environme
 
 Here are some example package requests:
 
-package request | description                               | example versions within request
-----------------|-------------------------------------------|---------------------------------
-foo             | Any version of foo.                       | foo-1, foo-0.4, foo-5.0, foo-2.0.alpha
-foo-1           | Any version of foo-1[.x.x...x].           | foo-1, foo-1.0, foo-1.2.3
-foo-1+          | foo-1 or greater.                         | foo-1, foo-1.0, foo-1.2.3, foo-7.0.0
-foo-1.2+<2      | foo-1.2 or greater, but less than 2       | foo-1.2.0, foo-1.6.4, foo-1.99
-foo-1.2..2      | foo-1.2 or greater, up to 2 (but not 2.0) | foot-1.2.0, foo-1.99, foo-2
-foo<2           | Any version of foo less than 2            | foo-1, foo-1.0.4
-foo==2.0.0      | Only version 2.0.0 exactly                | foo-2.0.0
-foo-1.3\|5+     | OR'd requests                             | foo-1.3.0, foo-6.0.0
+package request | description                         | example versions within request
+----------------|-------------------------------------|--------------------------------
+foo             | Any version of foo.                 | foo-1, foo-0.4, foo-5.0, foo-2.0.alpha
+foo-1           | Any version of foo-1[.x.x...x].     | foo-1, foo-1.0, foo-1.2.3
+foo-1+          | foo-1 or greater.                   | foo-1, foo-1.0, foo-1.2.3, foo-7.0.0
+foo-1.2+<2      | foo-1.2 or greater, but less than 2 | foo-1.2.0, foo-1.6.4, foo-1.99
+foo<2           | Any version of foo less than 2      | foo-1, foo-1.0.4
+foo==2.0.0      | Only version 2.0.0 exactly          | foo-2.0.0
+foo-1.3\|5+     | OR'd requests                       | foo-1.3.0, foo-6.0.0
 
 ### The Conflict Operator
 
@@ -367,7 +366,7 @@ The following diagram shows what happens when the command *"rez-env mplugin-1.3.
 <img src="https://github.com/nerdvegas/rez/wiki/media/rez_env.png">
 </a></p>
 
-The diagram shows the following operations occurring:
+The digram shows the following operations occurring:
 
 * Rez takes the user's request, and runs it through the dependency solver. The solver reads packages
   from the package repositories in order to complete the solve;
