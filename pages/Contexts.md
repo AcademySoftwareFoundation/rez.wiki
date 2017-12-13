@@ -75,7 +75,7 @@ if your package added a path to *$PATH* which included a reference to *$USER*
 for example, this would work correctly even if Joe created the rxt file, and
 Jill read it - the commands are reinterpreted when Jill loads the context.
 
-## rez-context
+## The rez-context Tool
 
 The *rez-context* tool inspects context files. When you're within a resolved
 subshell, *rez-context* inspects the current context, unless one is specified
@@ -95,6 +95,3 @@ example, without actually being within it:
     eek-2.6   /packages/inhouse/eek/2.6
     foo-1.2   /packages/inhouse/foo/1.2
     bah-4     /packages/inhouse/bah/4
-
-    > ]$ █
-

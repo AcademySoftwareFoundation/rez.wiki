@@ -601,7 +601,7 @@ Command strings will expand any references to package attributes, such as *{root
     ]
 
 This is a list of tools that the package provides. This entry is important later on when we talk
-about suites.
+about [suites](Suites#suite-tools).
 
 ### uuid
 *String*
