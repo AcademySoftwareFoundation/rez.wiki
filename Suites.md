@@ -86,7 +86,7 @@ hide tools - see the *rez-suite* *--hide* option).
 > [[media/icons/warning.png]] Only packages listed in the context *requests*,
 > that are not weak or conflict requests, have their tools exposed - packages
 > pulled in as dependencies do not. If you need to control the version of a package
-> not in the request, just add it as a weak reference to the conflict request.
+> not in the request, just add it as a weak reference to the request list.
 
 ### Tool Aliasing
 
@@ -109,36 +109,38 @@ the suite, then add a suffix to all its tools:
 ### Control Arguments
 
 When using suite tools, any arguments passed to the wrappers are passed through
-to the underlying tool, as expected. However, there is an exception to the case
-- rez provides a set of *control* arguments, which are prefixed with `+`/`++`
+to the underlying tool, as expected. However, there is an exception to the case -
+rez provides a set of *control* arguments, which are prefixed with `+`/`++`
 rather than the typical `-`/`--`. These are suite-aware arguments that pass
 directly to rez. You can get a listing of them using `+h`/`++help`, like so:
 
-    ]$ maya ++help
-    usage: maya [+h] [+a] [+i] [+p [PKG [PKG ...]]] [++versions]
-                [++command COMMAND [ARG ...]] [++stdin] [++strict] [++nl]
-                [++peek] [++verbose] [++quiet] [++no-rez-args]
+```
+]$ maya ++help
+usage: maya [+h] [+a] [+i] [+p [PKG [PKG ...]]] [++versions]
+            [++command COMMAND [ARG ...]] [++stdin] [++strict] [++nl]
+            [++peek] [++verbose] [++quiet] [++no-rez-args]
 
-    optional arguments:
-      +h, ++help            show this help message and exit
-      +a, ++about           print information about the tool
-      +i, ++interactive     launch an interactive shell within the tool's
-                            configured environment
-      +p [PKG [PKG ...]], ++patch [PKG [PKG ...]]
-                            run the tool in a patched environment
-      ++versions            list versions of package providing this tool
-      ++command COMMAND [ARG ...]
-                            read commands from string, rather than executing the
-                            tool
-      ++stdin               read commands from standard input, rather than
-                            executing the tool
-      ++strict              strict patching. Ignored if ++patch is not present
-      ++nl, ++no-local      don't load local packages when patching
-      ++peek                diff against the tool's context and a re-resolved copy
-                            - this shows how 'stale' the context is
-      ++verbose             verbose mode, repeat for more verbosity
-      ++quiet               hide welcome message when entering interactive mode
-      ++no-rez-args         pass all args to the tool, even if they start with '+'
+optional arguments:
+  +h, ++help            show this help message and exit
+  +a, ++about           print information about the tool
+  +i, ++interactive     launch an interactive shell within the tool's
+                        configured environment
+  +p [PKG [PKG ...]], ++patch [PKG [PKG ...]]
+                        run the tool in a patched environment
+  ++versions            list versions of package providing this tool
+  ++command COMMAND [ARG ...]
+                        read commands from string, rather than executing the
+                        tool
+  ++stdin               read commands from standard input, rather than
+                        executing the tool
+  ++strict              strict patching. Ignored if ++patch is not present
+  ++nl, ++no-local      don't load local packages when patching
+  ++peek                diff against the tool's context and a re-resolved copy
+                        - this shows how 'stale' the context is
+  ++verbose             verbose mode, repeat for more verbosity
+  ++quiet               hide welcome message when entering interactive mode
+  ++no-rez-args         pass all args to the tool, even if they start with '+'
+```
 
 For example, to see information about the suite wrapper:
 
