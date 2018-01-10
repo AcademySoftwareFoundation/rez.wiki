@@ -86,7 +86,8 @@ hide tools - see the *rez-suite* *--hide* option).
 > [[media/icons/warning.png]] Only packages listed in the context *requests*,
 > that are not weak or conflict requests, have their tools exposed - packages
 > pulled in as dependencies do not. If you need to control the version of a package
-> not in the request, just add it as a weak reference to the request list.
+> not in the request, without adding its command line tools, just add it as a weak
+> reference to the request list.
 
 ### Tool Aliasing
 

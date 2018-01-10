@@ -12,8 +12,8 @@ Mylene Pepe<br>
 Benjamin Sergeant<br>
 Brendan Abel<br>
 Michael Morehouse<br>
-Fabio Piparo<br>
 Blazej Floch<br>
+Fabio Piparo<br>
 Christopher Martin<br>
 Federico Naum<br>
 Philip Hunter<br>

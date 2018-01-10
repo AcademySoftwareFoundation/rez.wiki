@@ -8,7 +8,8 @@ Settings are determined in the following way:
 
 - The setting is first read from the file *rezconfig.py* in the rez installation;
 - The setting is then overridden if it is present in another settings file pointed at by the
-  *REZ_CONFIG_FILE* environment variable;
+  *REZ_CONFIG_FILE* environment variable. This can also be a path-like variable, in which case
+  each file is read, and the results merged together;
 - The setting is further overriden if it is present in *$HOME/.rezconfig*;
 - The setting is overridden again if the environment variable *REZ_XXX* is present, where *XXX* is
   the uppercase version of the setting key. For example, "image_viewer" will be overriden by
@@ -46,10 +47,10 @@ You can use the *rez-config* command line tool to see what the current configure
 Called with no arguments, it prints all settings; if you specify an argument, it prints out just
 that setting:
 
-	]$ rez-config packages_path
-	- /home/sclaus/packages
-	- /home/sclaus/.rez/packages/int
-	- /home/sclaus/.rez/packages/ext
+    ]$ rez-config packages_path
+    - /home/sclaus/packages
+    - /home/sclaus/.rez/packages/int
+    - /home/sclaus/.rez/packages/ext
 
 Here is an example showing how to override settings using your own configuration file:
 
