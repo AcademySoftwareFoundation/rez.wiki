@@ -1,5 +1,6 @@
 - [Overview](#overview)
 - [String Expansions](#string-expansions)
+- [Package Overrides](#package-overrides)
 - [Commandline Tool](#commandline-tool)
 - [Configuration Settings](#configuration-settings)
     - [all_parent_variables](#all_parent_variables)
@@ -106,7 +107,7 @@ Settings are determined in the following way:
   *REZ_IMAGE_VIEWER*.
 - This is a special case applied only during a package build or release. In this case, if the
   package definition file contains a "config" section, settings in this section will override all
-  others.
+  others. See [here](#package-overrides).
 
 It is fairly typical to provide your site-specific rez settings in a file that the environment
 variable *REZ_CONFIG_FILE* is then set to for all your users. Note that you do not need to provide
@@ -130,6 +131,10 @@ The *system* object has the following attributes:
 * hostname: Host name, eg 'somesvr';
 * domain: Domain name, eg 'somestudio.com';
 * rez_version: Version of rez, eg '2.0.1'.
+
+## Package Overrides
+
+TODO
 
 ## Commandline Tool
 
