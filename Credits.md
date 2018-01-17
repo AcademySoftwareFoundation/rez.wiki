@@ -18,6 +18,7 @@ Christopher Martin<br>
 Federico Naum<br>
 Philip Hunter<br>
 Murali Anagani<br>
+Thorsten Kaufmann<br>
 Grégory Starck<br>
 Sebastian Elsner<br>
 Sebastian Kral<br>
