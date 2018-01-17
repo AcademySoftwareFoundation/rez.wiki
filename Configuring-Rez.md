@@ -1,6 +1,7 @@
 - [Overview](#overview)
-- [String Expansions](#string-expansions)
+- [Settings Merge Rules](#settings-merge-rules)
 - [Package Overrides](#package-overrides)
+- [String Expansions](#string-expansions)
 - [Commandline Tool](#commandline-tool)
 - [Configuration Settings](#configuration-settings)
     - [all_parent_variables](#all_parent_variables)
@@ -99,8 +100,8 @@ Settings are determined in the following way:
 
 - The setting is first read from the file *rezconfig.py* in the rez installation;
 - The setting is then overridden if it is present in another settings file pointed at by the
-  *REZ_CONFIG_FILE* environment variable. This can also be a path-like variable, in which case
-  each file is read, and the results merged together;
+  *REZ_CONFIG_FILE* environment variable. This can also be a path-like variable, to read from
+  multiple configuration files;
 - The setting is further overriden if it is present in *$HOME/.rezconfig*;
 - The setting is overridden again if the environment variable *REZ_XXX* is present, where *XXX* is
   the uppercase version of the setting key. For example, "image_viewer" will be overriden by
@@ -112,6 +113,43 @@ Settings are determined in the following way:
 It is fairly typical to provide your site-specific rez settings in a file that the environment
 variable *REZ_CONFIG_FILE* is then set to for all your users. Note that you do not need to provide
 a copy of all settings in this file - just provide those that are changed from the defaults.
+
+## Settings Merge Rules
+
+When multiple configuration sources are present, the settings are merged together -
+one config file does not replace the previous one, it overrides it. By default, the
+following rules apply:
+
+* Dicts are recursively merged together;
+* Non-dicts override the previous value.
+
+However, it is also possible to append and/or prepend list-based settings. For example, the
+following config entry will append to the `release_hooks` setting value defined by the
+previous configuration sources (you can also supply a *prepend* argument):
+
+    release_hooks = ModifyList(append=["custom_release_notify"])
+
+## Package Overrides
+
+Packages themselves can override configuration settings. To show how this is useful,
+consider the following example:
+
+    # in package.py
+    with scope("config") as c:
+        c.release_packages_path = "/svr/packages/internal"
+
+Here a package is overriding the default release path - perhaps you're releasing
+internally- and externally-developed packages to different locations, for example.
+
+These config overrides are only applicable during building and releasing of the package.
+As such, even though any setting can be overridden, it's only useful to do so for
+those that have any effect during the build/install process. These include:
+
+* Settings that determine where packages are found, such as *packages_path*,
+  *local_packages_path* and *release_packages_path*;
+* Settings in the *build_system*, *release_hook* and *release_vcs* plugin types;
+* *package_definition_python_path*;
+* *package_filter*.
 
 ## String Expansions
 
@@ -131,10 +169,6 @@ The *system* object has the following attributes:
 * hostname: Host name, eg 'somesvr';
 * domain: Domain name, eg 'somestudio.com';
 * rez_version: Version of rez, eg '2.0.1'.
-
-## Package Overrides
-
-TODO
 
 ## Commandline Tool
 

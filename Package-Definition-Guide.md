@@ -360,8 +360,8 @@ above.
 It is not uncommon to override config settings such as the release path in a package, like so:
 
     # in package.py
-    with scope("config"):
-        release_packages_path = "/software/packages/external"
+    with scope("config") as c:
+        c.release_packages_path = "/software/packages/external"
 
 Let's say we have a scenario where we want to install third party packages to a specific install
 path, and that we set the arbitrary attribute *external* to True for these packages. We could do
