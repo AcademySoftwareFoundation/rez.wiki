@@ -226,6 +226,162 @@ NFS location - for example, perhaps rez is used during a render and you'd like
 to store these tempfiles in the farm queuer's designated tempdir so they're
 cleaned up when the render completes.
 
+### context_tracking_amqp
+
+    context_tracking_amqp = {
+        "userid": '',
+        "password": '',
+        "connect_timeout": 10,
+        "exchange_name": '',
+        "exchange_routing_key": 'REZ.CONTEXT',
+        "message_delivery_mode": 1
+    }
+
+Send data to AMQP whenever a context is created or sourced.
+The payload is like so:
+
+    {
+        "action": "created",
+        "host": "some_fqdn",
+        "user": "${USER}",
+        "context": {
+            ...
+        }
+    }
+
+Action is one of ("created", "sourced"). Routing key is set to
+'{exchange_routing_key}.{action|upper}', eg 'REZ.CONTEXT.SOURCED'. "Created"
+is when a new context is constructed, which will either cause a resolve to
+occur, or fetches a resolve from the cache. "Sourced" is when an existing
+context is recreated (eg loading an rxt file).
+
+The "context" field contains the context itself (the same as what is present
+in an rxt file), filtered by the fields listed in 'context_tracking_context_fields'.
+
+Tracking is enabled if 'context_tracking_host' is non-empty. Set to "stdout"
+to just print the message to standard out instead, for testing purposes.
+Otherwise, '{host}[:{port}]' is expected.
+
+If any items are present in 'context_tracking_extra_fields', they are added
+to the payload. If any extra field contains references to unknown env-vars, or
+is set to an empty string (possibly due to var expansion), it is removed from
+the message payload.
+
+
+### context_tracking_context_fields
+
+    context_tracking_context_fields = [
+        "status",
+        "timestamp",
+        "solve_time",
+        "load_time",
+        "from_cache",
+        "package_requests",
+        "implicit_packages",
+        "resolved_packages"
+    ]
+
+Send data to AMQP whenever a context is created or sourced.
+The payload is like so:
+
+    {
+        "action": "created",
+        "host": "some_fqdn",
+        "user": "${USER}",
+        "context": {
+            ...
+        }
+    }
+
+Action is one of ("created", "sourced"). Routing key is set to
+'{exchange_routing_key}.{action|upper}', eg 'REZ.CONTEXT.SOURCED'. "Created"
+is when a new context is constructed, which will either cause a resolve to
+occur, or fetches a resolve from the cache. "Sourced" is when an existing
+context is recreated (eg loading an rxt file).
+
+The "context" field contains the context itself (the same as what is present
+in an rxt file), filtered by the fields listed in 'context_tracking_context_fields'.
+
+Tracking is enabled if 'context_tracking_host' is non-empty. Set to "stdout"
+to just print the message to standard out instead, for testing purposes.
+Otherwise, '{host}[:{port}]' is expected.
+
+If any items are present in 'context_tracking_extra_fields', they are added
+to the payload. If any extra field contains references to unknown env-vars, or
+is set to an empty string (possibly due to var expansion), it is removed from
+the message payload.
+
+
+### context_tracking_extra_fields
+
+    context_tracking_extra_fields = {}
+
+Send data to AMQP whenever a context is created or sourced.
+The payload is like so:
+
+    {
+        "action": "created",
+        "host": "some_fqdn",
+        "user": "${USER}",
+        "context": {
+            ...
+        }
+    }
+
+Action is one of ("created", "sourced"). Routing key is set to
+'{exchange_routing_key}.{action|upper}', eg 'REZ.CONTEXT.SOURCED'. "Created"
+is when a new context is constructed, which will either cause a resolve to
+occur, or fetches a resolve from the cache. "Sourced" is when an existing
+context is recreated (eg loading an rxt file).
+
+The "context" field contains the context itself (the same as what is present
+in an rxt file), filtered by the fields listed in 'context_tracking_context_fields'.
+
+Tracking is enabled if 'context_tracking_host' is non-empty. Set to "stdout"
+to just print the message to standard out instead, for testing purposes.
+Otherwise, '{host}[:{port}]' is expected.
+
+If any items are present in 'context_tracking_extra_fields', they are added
+to the payload. If any extra field contains references to unknown env-vars, or
+is set to an empty string (possibly due to var expansion), it is removed from
+the message payload.
+
+
+### context_tracking_host
+
+    context_tracking_host = ''
+
+Send data to AMQP whenever a context is created or sourced.
+The payload is like so:
+
+    {
+        "action": "created",
+        "host": "some_fqdn",
+        "user": "${USER}",
+        "context": {
+            ...
+        }
+    }
+
+Action is one of ("created", "sourced"). Routing key is set to
+'{exchange_routing_key}.{action|upper}', eg 'REZ.CONTEXT.SOURCED'. "Created"
+is when a new context is constructed, which will either cause a resolve to
+occur, or fetches a resolve from the cache. "Sourced" is when an existing
+context is recreated (eg loading an rxt file).
+
+The "context" field contains the context itself (the same as what is present
+in an rxt file), filtered by the fields listed in 'context_tracking_context_fields'.
+
+Tracking is enabled if 'context_tracking_host' is non-empty. Set to "stdout"
+to just print the message to standard out instead, for testing purposes.
+Otherwise, '{host}[:{port}]' is expected.
+
+If any items are present in 'context_tracking_extra_fields', they are added
+to the payload. If any extra field contains references to unknown env-vars, or
+is set to an empty string (possibly due to var expansion), it is removed from
+the message payload.
+
+
 ### debug_all
 
     debug_all = False
@@ -243,7 +399,7 @@ the bind_utils.log() function - it is controlled with this setting
 
     debug_file_loads = False
 
-Print info whenever a file is loaded from disk.
+Print info whenever a file is loaded from disk, or saved to disk.
 
 ### debug_memcache
 
@@ -295,7 +451,14 @@ Print debugging info related to use of memcached during a resolve
 
     debug_resources = False
 
-Print debugging info when searching and loading resources.
+Print debugging info when searching, loading and copying resources.
+
+### default_relocatable
+
+    default_relocatable = True
+
+Whether a package is relocatable or not, if it does not explicitly state with
+the 'relocatable' attribute in its package definition file.
 
 ### default_shell
 
@@ -368,36 +531,11 @@ style commands. Once you have fully deprecated Rez-1, you should stop using
 "commands2".
 TODO DEPRECATE
 
-### error_nonstring_version
-
-    error_nonstring_version = False
-
-Warn or disallow when a package is found to contain a non-string version. This
-was possible in Rez-1 but was an oversight - versions could be integer or
-float, as well as string. When this occurs, the directory version number is
-used in preference.
-
 ### error_old_commands
 
     error_old_commands = False
 
 Warn or disallow when a package is found to contain old rez-1-style commands.
-
-### error_package_name_mismatch
-
-    error_package_name_mismatch = False
-
-Warn or disallow when a package contains a package name that does not match
-the name specified in the directory structure. When this occurs, the
-directory package name is used in preference.
-
-### error_version_mismatch
-
-    error_version_mismatch = False
-
-Warn or disallow when a package contains a version number that does not match
-the version specified in the directory structure. When this occurs, the
-directory version number is used in preference.
 
 ### image_viewer
 
@@ -830,6 +968,15 @@ shell commands when they fail. If 0, then the output is not truncated
 
 Show progress bars where applicable
 
+### standard_system_paths
+
+    standard_system_paths = []
+
+Defines paths to initially set $PATH to, if a resolve appends/prepends $PATH.
+If this is an empty list, then this initial value is determined automatically
+depending on the shell (for example, *nix shells create a temp clean shell and
+get $PATH from there; Windows inspects its registry).
+
 ### suite_alias_prefix_char
 
     suite_alias_prefix_char = "+"
@@ -924,31 +1071,12 @@ TODO DEPRECATE
 
 Turn off all warnings. This overrides warn_all.
 
-### warn_nonstring_version
-
-    warn_nonstring_version = True
-    error_nonstring_version = False
-
-Warn or disallow when a package is found to contain a non-string version. This
-was possible in Rez-1 but was an oversight - versions could be integer or
-float, as well as string. When this occurs, the directory version number is
-used in preference.
-
 ### warn_old_commands
 
     warn_old_commands = True
     error_old_commands = False
 
 Warn or disallow when a package is found to contain old rez-1-style commands.
-
-### warn_package_name_mismatch
-
-    warn_package_name_mismatch = True
-    error_package_name_mismatch = False
-
-Warn or disallow when a package contains a package name that does not match
-the name specified in the directory structure. When this occurs, the
-directory package name is used in preference.
 
 ### warn_shell_startup
 
@@ -964,13 +1092,4 @@ does not support rcfile.
     warn_untimestamped = False
 
 If true, print a warning when an untimestamped package is found.
-
-### warn_version_mismatch
-
-    warn_version_mismatch = True
-    error_version_mismatch = False
-
-Warn or disallow when a package contains a version number that does not match
-the version specified in the directory structure. When this occurs, the
-directory version number is used in preference.
 
