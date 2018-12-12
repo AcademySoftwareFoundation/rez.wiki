@@ -4,6 +4,7 @@
     - [Early Binding Functions](#early-binding-functions)
     - [Late Binding Functions](#late-binding-functions)
         - [The *in_context* Function](#the-in_context-function)
+        - [Available Objects](#available-objects)
 - [Sharing Code Across Package Definition Files](#sharing-code-across-package-definition-files)
     - [Sharing Code During A Build](#sharing-code-during-a-build)
     - [Sharing Code Across Installed Packages](#sharing-code-across-installed-packages)
@@ -240,23 +241,33 @@ late binding *tool* attribute below:
 Here the *request* object is being checked to see if the *maya* package was requested in the
 current env; if it was, a maya-specific tool *maya-edit* is added to the tool list.
 
+> [[media/icons/warning.png]] Always ensure your late binding function returns a sensible
+> value regardless of whether *in_context* is True or False. Otherwise, simply trying to
+> query the package attributes (using *rez-search* for example) may cause errors.
+
+#### Available Objects
+
 Following is the list of objects that are available during late evaluation, if *in_context*
 is true:
 
-* **context** - the *ResolvedContext* instance this package belongs to;
-* **system** - see [system](Package-Commands#system);
-* **building** - see [building](Package-Commands#building);
-* **request** - see [request](Package-Commands#request);
-* **implicits** - see [implicits](Package-Commands#implicits).
+* *context* - the *ResolvedContext* instance this package belongs to;
+* *system* - see [system](Package-Commands#system);
+* *building* - see [building](Package-Commands#building);
+* *request* - see [request](Package-Commands#request);
+* *implicits* - see [implicits](Package-Commands#implicits).
 
 The following objects are available in *all* cases:
 
-* **this** - the current package;
+* **this** - the current package/variant (see note below);
 * **in_context** - the *in_context* function itself.
 
-> [[media/icons/warning.png]] Always ensure your late binding function returns a sensible
-> value regardless of whether *in_context* is true or false. Otherwise, simply trying to
-> query the package attributes (using *rez-search* for example) may cause errors.
+> [[media/icons/warning.png]] The *this* object may be either a package or a variant,
+> depending on the situation. For example, if *in_context* is True, then *this* is a
+> variant, because variants are the objects present in a resolved context. On the other
+> hand, if a package is accessed via API (for example, by using the *rez-search* tool),
+> then *this* may be a package. The difference matters, because variants have some
+> attributes that packages don't - notably, *root* and *index*. Use the properties
+> `this.is_package` and `this.is_variant` to distinguish the case if needed.
 
 ## Sharing Code Across Package Definition Files
 
