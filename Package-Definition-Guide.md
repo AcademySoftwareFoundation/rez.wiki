@@ -2,6 +2,7 @@
 - [Package Attributes](#package-attributes)
 - [Package Attributes As Functions](#package-attributes-as-functions)
     - [Early Binding Functions](#early-binding-functions)
+        - [Available Objects](#available-objects)
     - [Late Binding Functions](#late-binding-functions)
         - [The *in_context* Function](#the-in_context-function)
         - [Available Objects](#available-objects)
@@ -155,6 +156,22 @@ define an arbitrary function earlier in the python source. You can always use a 
 two as well - an early binding function can call an arbitrary function defined at the bottom of
 your definition file.
 
+#### Available Objects
+
+Following is the list of objects that are available during early evaluation.
+
+* *building* - see [building](Package-Commands#building);
+* *build_variant_index* - the index of the variant currently being built.
+* *build_variant_requires* - the subset of package requirements specific to the variant
+  currently being built. This is a list of `PackageRequest` objects.
+* *this* - the current package, as described perviously.
+
+> [[media/icons/warning.png]] Be aware that early-bound functions are actually evaluated multiple
+> times during a build - once pre-build, and once per variant during the build. This is necessary in
+> order for the function to change its return value based on variables like `build_variant_index`.
+> Note that the *pre-build* evaluated value is the one set into the installed package, and in this
+> case, `building` is False.
+
 ### Late Binding Functions
 
 Late binding functions stay as functions in the installed package definition, and are only evaluated
@@ -248,7 +265,7 @@ current env; if it was, a maya-specific tool *maya-edit* is added to the tool li
 #### Available Objects
 
 Following is the list of objects that are available during late evaluation, if *in_context*
-is true:
+is *True*:
 
 * *context* - the *ResolvedContext* instance this package belongs to;
 * *system* - see [system](Package-Commands#system);
@@ -258,8 +275,8 @@ is true:
 
 The following objects are available in *all* cases:
 
-* **this** - the current package/variant (see note below);
-* **in_context** - the *in_context* function itself.
+* *this* - the current package/variant (see note below);
+* *in_context* - the *in_context* function itself.
 
 > [[media/icons/warning.png]] The *this* object may be either a package or a variant,
 > depending on the situation. For example, if *in_context* is True, then *this* is a
