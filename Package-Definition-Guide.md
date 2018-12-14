@@ -800,7 +800,7 @@ variable.
     build_system = "cmake"
 
 Specify the build system used to build this package. If not set, it is detected automatically when
-a build occurs (or the user specifies it using the `--build-command` option).
+a build occurs (or the user specifies it using the `--build-system` option).
 
 ### preprocess
 *Function*
