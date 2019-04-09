@@ -9,8 +9,8 @@ Mark Streatfield<br>
 Paul Molodowitch<br>
 Morné Chamberlain<br>
 Mylene Pepe<br>
-Benjamin Sergeant<br>
 Brendan Abel<br>
+Benjamin Sergeant<br>
 Michael Morehouse<br>
 Blazej Floch<br>
 Fabio Piparo<br>
@@ -19,12 +19,15 @@ Christopher Martin<br>
 Federico Naum<br>
 Philip Hunter<br>
 Adrian Krupa<br>
+Joseph Yu<br>
 Murali Anagani<br>
 Thorsten Kaufmann<br>
 Grégory Starck<br>
+Lucille Caillaud<br>
 skral<br>
-Sebastian Elsner<br>
 Robert Minsk<br>
+Sebastian Elsner<br>
+Jean-Christophe Morin<br>
 nvontagen<br>
 Renaud Lessard Larouche<br>
 Lars van der Bijl<br>
@@ -35,7 +38,6 @@ Zach Lewis<br>
 maxnbk<br>
 Fredrik Brännbacka FL<br>
 Alexy Long<br>
-Joseph Yu<br>
 Dugan Chen<br></i>
 </p>
 

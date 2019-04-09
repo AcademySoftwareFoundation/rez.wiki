@@ -44,6 +44,7 @@
     - [image_viewer](#image_viewer)
     - [implicit_packages](#implicit_packages)
     - [local_packages_path](#local_packages_path)
+    - [make_package_temporarily_writable](#make_package_temporarily_writable)
     - [max_package_changelog_chars](#max_package_changelog_chars)
     - [max_package_changelog_revisions](#max_package_changelog_revisions)
     - [memcached_context_file_min_compress_len](#memcached_context_file_min_compress_len)
@@ -82,7 +83,9 @@
     - [suite_visibility](#suite_visibility)
     - [terminal_emulator_command](#terminal_emulator_command)
     - [tmpdir](#tmpdir)
+    - [use_variant_shortlinks](#use_variant_shortlinks)
     - [variant_select_mode](#variant_select_mode)
+    - [variant_shortlinks_dirname](#variant_shortlinks_dirname)
     - [warn_all](#warn_all)
     - [warn_commands2](#warn_commands2)
     - [warn_none](#warn_none)
@@ -653,6 +656,17 @@ Packages that are implicitly added to all package resolves, unless the
 
 The path that Rez will locally install packages to when rez-build is used
 
+### make_package_temporarily_writable
+
+    make_package_temporarily_writable = True
+
+Sometimes a studio will run a post-release process to set a package and its
+payload to read-only. If you set this option to True, processes that mutate an
+existing package (such as releasing a variant into an existing package, or
+copying a package) will, if possible, temporarily make a package writable
+during these processes. The mode will be set back to original afterwards.
+
+
 ### max_package_changelog_chars
 
     max_package_changelog_chars = 65536
@@ -1103,6 +1117,15 @@ Where temporary files go. Defaults to appropriate path depending on your
 system - for example, *nix distributions will probably set this to "/tmp". It
 is highly recommended that this be set to local storage, such as /tmp.
 
+### use_variant_shortlinks
+
+    use_variant_shortlinks = True
+
+Whether or not to use variant shortlinks when resolving variant root paths.
+You might want to disable this for testing purposes, but typically you would
+leave this True.
+
+
 ### variant_select_mode
 
     variant_select_mode = "version_priority"
@@ -1137,6 +1160,15 @@ requirement (bar). However, if we instead do:
 However, intersection_priority mode will pick the second variant,
 ["bar-2.8", "burgle-1.0"], because it contains more packages that were in the
 original request (burgle).
+
+### variant_shortlinks_dirname
+
+    variant_shortlinks_dirname = "_v"
+
+The subdirectory where hashed variant symlinks (known as variant shortlinks)
+are created. This is only relevant for packages whose 'hashed_variants' is
+set to True. To disable variant shortlinks, set this to None.
+
 
 ### warn_all
 
