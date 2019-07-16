@@ -1,4 +1,5 @@
 * [[Home]]
+* [[Installation]]
 * [[Getting Started]]
 * [[Basic Concepts]]
 * [[Configuring Rez]]
