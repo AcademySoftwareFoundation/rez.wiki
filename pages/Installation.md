@@ -1,6 +1,6 @@
-# Installation
+## Installation Script
 
-First, install Rez. Download the source, and, from the source directory, run:
+To install rez, download the source. Then from the root directory, run:
 
 ```
 ]$ python ./install.py
@@ -19,12 +19,12 @@ You may also want to source the completion script (for bash):
 source /opt/rez/completion/complete.sh
 ```
 
-Do _not_ move the installation - re-install to a new location if you want to
-change the install path. If you want to install rez for multiple operating
-systems, perform separate installs for each of those systems.
+> [[media/icons/warning.png]] Do _not_ move the installation - re-install to a new
+> location if you want to change the install path. If you want to install rez for
+> multiple operating systems, perform separate installs for each of those systems.
 
 
-# Installation Via Pip
+## Installation Via Pip
 
 It is possible to install rez with pip, like so:
 
@@ -38,10 +38,18 @@ command). The reasons are given in the next section.
 
 Pip installation is adequate however, if all you require is the rez API, or you
 don't require its command line tools to be available within a resolved environment.
-Note that running pip-installed rez command line tools will print a warning.
+
+Note that running pip-installed rez command line tools will print a warning like so:
+
+```
+Pip-based rez installation detected. Please be aware that rez command line tools
+are not guaranteed to function correctly in this case. See
+https://github.com/nerdvegas/rez/wiki/Installation#why-not-pip-for-production
+for futher details.
+```
 
 
-# Why Not Pip For Production?
+## Why Not Pip For Production?
 
 Rez is not a normal python package. Although it can successfully be installed
 using standard mechanisms such as pip, this comes with a number of caveats.
