@@ -290,7 +290,7 @@ version, and so on.
 Consider the following example (the arrows indicate dependencies):
 
 <p align="center">
-<a href="https://github.com/nerdvegas/rez/wiki/media/rez_deps_simple_eg.png">
+<a href="media/rez_deps_simple_eg.png">
 <img src="https://github.com/nerdvegas/rez/wiki/media/rez_deps_simple_eg.png">
 </a></p>
 
