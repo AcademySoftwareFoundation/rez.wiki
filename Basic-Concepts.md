@@ -291,7 +291,7 @@ Consider the following example (the arrows indicate dependencies):
 
 <p align="center">
 <a href="media/rez_deps_simple_eg.png">
-<img src="https://github.com/nerdvegas/rez/wiki/media/rez_deps_simple_eg.png">
+<img src="media/rez_deps_simple_eg.png">
 </a></p>
 
 Here we have three packages - 'foo', 'bah' and 'eek', where both foo and bah have dependencies on
