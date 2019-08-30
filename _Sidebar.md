@@ -20,5 +20,4 @@
 * [[Advanced Topics]]
 * [[Command Line Tools]]
 * [[Glossary]]
-* [[Notes]]
 * [[Credits]]
