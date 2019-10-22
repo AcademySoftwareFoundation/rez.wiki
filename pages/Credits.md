@@ -7,14 +7,16 @@
 Chad Dombrova<br>
 Mark Streatfield<br>
 Paul Molodowitch<br>
+Stephen Mackenzie<br>
 lambdaclan<br>
+Blazej Floch<br>
+Jean-Christophe Morin<br>
 Brendan Abel<br>
 Morné Chamberlain<br>
 Mylene Pepe<br>
 Sebastian Kral<br>
 marcus<br>
 Benjamin Sergeant<br>
-Blazej Floch<br>
 Michael Morehouse<br>
 Fabio Piparo<br>
 Christopher Martin<br>
@@ -22,11 +24,9 @@ Federico Naum<br>
 Thorsten Kaufmann<br>
 Philip Hunter<br>
 Adrian Krupa<br>
-Jean-Christophe Morin<br>
 Piotr Barejko<br>
 Joseph Yu<br>
 Murali Anagani<br>
-Stephen Mackenzie<br>
 Marcus Ottosson<br>
 Grégory Starck<br>
 daniel.asztalos<br>

@@ -20,6 +20,7 @@
     - [context_tracking_context_fields](#context_tracking_context_fields)
     - [context_tracking_extra_fields](#context_tracking_extra_fields)
     - [context_tracking_host](#context_tracking_host)
+    - [create_executable_script_mode](#create_executable_script_mode)
     - [debug_all](#debug_all)
     - [debug_bind_modules](#debug_bind_modules)
     - [debug_file_loads](#debug_file_loads)
@@ -477,6 +478,27 @@ to the payload. If any extra field contains references to unknown env-vars, or
 is set to an empty string (possibly due to var expansion), it is removed from
 the message payload.
 
+
+### create_executable_script_mode
+
+    create_executable_script_mode = "single"
+
+Default option on how to create scripts with util.create_executable_script.
+In order to support both windows and other OS it is recommended to set this
+to 'both'.
+
+Possible modes:
+- single:
+      Creates the requested script only.
+- py:
+      Create .py script that will allow launching scripts on windows,
+      if the shell adds .py to PATHEXT. Make sure to use PEP-397 py.exe
+      as default application for .py files.
+- platform_specific:
+      Will create py script on windows and requested on other platforms
+- both:
+      Creates the requested file and a .py script so that scripts can be
+      launched without extension from windows and other systems.
 
 ### debug_all
 
