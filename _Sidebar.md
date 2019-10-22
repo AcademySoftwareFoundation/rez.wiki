@@ -8,6 +8,7 @@
 * [[Variants]]
 * [[Contexts]]
 * [[Suites]]
+* [[Pip]]
 * [[Building Packages]]
 * [[Environment Variables]]
 * [[The Resolve Graph]]
