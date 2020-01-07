@@ -300,17 +300,11 @@ are left uncaught, which can be useful for debugging purposes.
 
     color_enabled = (os.name == "posix")
 
-Enables/disables colorization globally.
-
-> [[media/icons/warning.png]] Note: Turned off for Windows currently as there seems
-> to be a problem with the Colorama module.
-
-May also set to the string "force", which will make rez output color styling
-information, even if the the output streams are not ttys. Useful if you are
-piping the output of rez, but will eventually be printing to a tty later.
-When force is used, will generally be set through an environment variable, eg:
-
-    echo $(REZ_COLOR_ENABLED=force python -c "from rez.utils.colorize import Printer, local; Printer()('foo', local)")
+TODO: Colorama is documented to work on Windows and trivial test case
+proves this to be the case, but it doesn't work in Rez (with cmd.exe).
+If the initialise is called in sec/rez/__init__.py then it does work,
+however this is not always desirable.
+As it does with with some Windows shells it can be enabled in rezconfig
 
 ### context_tmpdir
 

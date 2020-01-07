@@ -10,6 +10,7 @@ Paul Molodowitch<br>
 Stephen Mackenzie<br>
 lambdaclan<br>
 Blazej Floch<br>
+Will Pittman<br>
 Jean-Christophe Morin<br>
 Brendan Abel<br>
 Morné Chamberlain<br>
@@ -19,10 +20,11 @@ marcus<br>
 Benjamin Sergeant<br>
 Michael Morehouse<br>
 Fabio Piparo<br>
+Thorsten Kaufmann<br>
 Christopher Martin<br>
 Federico Naum<br>
-Thorsten Kaufmann<br>
 Philip Hunter<br>
+Sylvain Maziere<br>
 Adrian Krupa<br>
 Piotr Barejko<br>
 Joseph Yu<br>
@@ -32,8 +34,8 @@ Grégory Starck<br>
 daniel.asztalos<br>
 Lucille Caillaud<br>
 skral<br>
-Sylvain Maziere<br>
-Robert Minsk<br>
+Joe Yu<br>
+Douglas Lassance<br>
 Alexy Long<br>
 maxnbk<br>
 Sebastian Elsner<br>
@@ -41,8 +43,8 @@ krel<br>
 Renaud Lessard Larouche<br>
 Lars van der Bijl<br>
 Andrew Nicholas<br>
+Robert Minsk<br>
 Fabien Castan<br>
-Will Pittman<br>
 Zach Lewis<br>
 nvontagen<br>
 Fredrik Brännbacka FL<br>
