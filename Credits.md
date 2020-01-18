@@ -23,11 +23,11 @@ Fabio Piparo<br>
 Thorsten Kaufmann<br>
 Christopher Martin<br>
 Federico Naum<br>
+Joseph Yu<br>
 Philip Hunter<br>
 Sylvain Maziere<br>
 Adrian Krupa<br>
 Piotr Barejko<br>
-Joseph Yu<br>
 Murali Anagani<br>
 Marcus Ottosson<br>
 Grégory Starck<br>
