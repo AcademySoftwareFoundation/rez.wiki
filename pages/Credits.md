@@ -28,18 +28,19 @@ Philip Hunter<br>
 Sylvain Maziere<br>
 Adrian Krupa<br>
 Piotr Barejko<br>
+Thomas Mansencal<br>
 Murali Anagani<br>
 Marcus Ottosson<br>
 Grégory Starck<br>
 daniel.asztalos<br>
 Lucille Caillaud<br>
 skral<br>
-Joe Yu<br>
 Douglas Lassance<br>
 Alexy Long<br>
 maxnbk<br>
 Sebastian Elsner<br>
 krel<br>
+Joe Yu<br>
 Renaud Lessard Larouche<br>
 Lars van der Bijl<br>
 Andrew Nicholas<br>
@@ -48,7 +49,8 @@ Fabien Castan<br>
 Zach Lewis<br>
 nvontagen<br>
 Fredrik Brännbacka FL<br>
-Dugan Chen<br></i>
+Dugan Chen<br>
+Joe Higham<br></i>
 </p>
 
 ## Other

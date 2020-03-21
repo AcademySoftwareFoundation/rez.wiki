@@ -62,6 +62,7 @@
     - [package_preprocess_mode](#package_preprocess_mode)
     - [packages_path](#packages_path)
     - [parent_variables](#parent_variables)
+    - [pip_extra_args](#pip_extra_args)
     - [platform_map](#platform_map)
     - [plugin_path](#plugin_path)
     - [prefix_prompt](#prefix_prompt)
@@ -255,8 +256,9 @@ On osx, set this to "open -a <your-app>" if you want to use a specific app.
 
     build_directory = "build"
 
-The default working directory for a package build, relative to the package
-source directory (this is typically where temporary build files are written).
+The default working directory for a package build, either absolute path or
+relative to the package source directory (this is typically where temporary
+build files are written).
 
 ### build_thread_count
 
@@ -938,6 +940,18 @@ all variables are considered parent variables, and the value of "parent_variable
 is ignored. Be aware that if you make variables such as PATH, PYTHONPATH or
 app plugin paths parent variables, you are exposing yourself to potentially
 incorrect behaviour within a resolved environment.
+
+### pip_extra_args
+
+    pip_extra_args = []
+
+Configurable pip extra arguments passed to the rez-pip install command.
+Since the rez-pip install command already includes some pre-configured
+arguments (target, use-pep517) this setting can potentially override the
+default configuration in a way which can cause package installation issues.
+It is recommended to refrain from overriding the default arguments and only
+use this setting for additional arguments that might be needed.
+https://pip.pypa.io/en/stable/reference/pip_install/#options
 
 ### platform_map
 
