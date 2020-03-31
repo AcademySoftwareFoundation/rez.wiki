@@ -232,36 +232,7 @@ cleaned up when the render completes.
         "message_delivery_mode": 1
     }
 
-Send data to AMQP whenever a context is created or sourced.
-The payload is like so:
-
-    {
-        "action": "created",
-        "host": "some_fqdn",
-        "user": "${USER}",
-        "context": {
-            ...
-        }
-    }
-
-Action is one of ("created", "sourced"). Routing key is set to
-'{exchange_routing_key}.{action|upper}', eg 'REZ.CONTEXT.SOURCED'. "Created"
-is when a new context is constructed, which will either cause a resolve to
-occur, or fetches a resolve from the cache. "Sourced" is when an existing
-context is recreated (eg loading an rxt file).
-
-The "context" field contains the context itself (the same as what is present
-in an rxt file), filtered by the fields listed in 'context_tracking_context_fields'.
-
-Tracking is enabled if 'context_tracking_host' is non-empty. Set to "stdout"
-to just print the message to standard out instead, for testing purposes.
-Otherwise, '{host}[:{port}]' is expected.
-
-If any items are present in 'context_tracking_extra_fields', they are added
-to the payload. If any extra field contains references to unknown env-vars, or
-is set to an empty string (possibly due to var expansion), it is removed from
-the message payload.
-
+See [context_tracking_host](#context_tracking_host)
 
 ### context_tracking_context_fields
 
@@ -276,71 +247,13 @@ the message payload.
         "resolved_packages"
     ]
 
-Send data to AMQP whenever a context is created or sourced.
-The payload is like so:
-
-    {
-        "action": "created",
-        "host": "some_fqdn",
-        "user": "${USER}",
-        "context": {
-            ...
-        }
-    }
-
-Action is one of ("created", "sourced"). Routing key is set to
-'{exchange_routing_key}.{action|upper}', eg 'REZ.CONTEXT.SOURCED'. "Created"
-is when a new context is constructed, which will either cause a resolve to
-occur, or fetches a resolve from the cache. "Sourced" is when an existing
-context is recreated (eg loading an rxt file).
-
-The "context" field contains the context itself (the same as what is present
-in an rxt file), filtered by the fields listed in 'context_tracking_context_fields'.
-
-Tracking is enabled if 'context_tracking_host' is non-empty. Set to "stdout"
-to just print the message to standard out instead, for testing purposes.
-Otherwise, '{host}[:{port}]' is expected.
-
-If any items are present in 'context_tracking_extra_fields', they are added
-to the payload. If any extra field contains references to unknown env-vars, or
-is set to an empty string (possibly due to var expansion), it is removed from
-the message payload.
-
+See [context_tracking_host](#context_tracking_host)
 
 ### context_tracking_extra_fields
 
     context_tracking_extra_fields = {}
 
-Send data to AMQP whenever a context is created or sourced.
-The payload is like so:
-
-    {
-        "action": "created",
-        "host": "some_fqdn",
-        "user": "${USER}",
-        "context": {
-            ...
-        }
-    }
-
-Action is one of ("created", "sourced"). Routing key is set to
-'{exchange_routing_key}.{action|upper}', eg 'REZ.CONTEXT.SOURCED'. "Created"
-is when a new context is constructed, which will either cause a resolve to
-occur, or fetches a resolve from the cache. "Sourced" is when an existing
-context is recreated (eg loading an rxt file).
-
-The "context" field contains the context itself (the same as what is present
-in an rxt file), filtered by the fields listed in 'context_tracking_context_fields'.
-
-Tracking is enabled if 'context_tracking_host' is non-empty. Set to "stdout"
-to just print the message to standard out instead, for testing purposes.
-Otherwise, '{host}[:{port}]' is expected.
-
-If any items are present in 'context_tracking_extra_fields', they are added
-to the payload. If any extra field contains references to unknown env-vars, or
-is set to an empty string (possibly due to var expansion), it is removed from
-the message payload.
-
+See [context_tracking_host](#context_tracking_host)
 
 ### context_tracking_host
 
@@ -854,6 +767,51 @@ default configuration in a way which can cause package installation issues.
 It is recommended to refrain from overriding the default arguments and only
 use this setting for additional arguments that might be needed.
 https://pip.pypa.io/en/stable/reference/pip_install/#options
+
+### pip_install_remaps
+
+    pip_install_remaps = [
+        # # Typical bin copy behaviour
+        # Path in record          | pip installed to    | copy to rez destination
+        # ------------------------|---------------------|--------------------------
+        # ../../bin/*             | bin/*               | bin/*
+        {
+            "record_path": r"^{p}{s}{p}{s}(bin{s}.*)",
+            "pip_install": r"\1",
+            "rez_install": r"\1",
+        },
+
+Substitutions for re.sub when unknown parent paths are encountered in the
+pip package distribution record: *.dist-info/RECORD
+
+Rez reads the distribution record to figure out where pip installed files
+to, then copies them to their final sub-path in the rez package. Ie, python
+source files are hard coded to be moved under the "python" sub-folder inside
+the rez package, which then gets added to PYTHONPATH upon rez-env.
+
+When it can't find the file listed in the record AND the path starts
+with a reference to the parent directory "..", the following remaps are
+used to:
+1. Match a path listed in the record to perform the filepath remapping;
+2. re.sub expression from step 1 to make the relative path of where pip
+   actually installed the file to;
+3. re.sub expression from step 1 to make the destination filepath, relative
+   to the rez variant root.
+
+Use these tokens to avoid regular expression and OS-specific path issues:
+- "{pardir}" or "{p}" for parent directory: os.pardir, i.e. ".." on Linux/Mac
+- "{sep}" or "{s}" for folder separators: os.sep, i.e. "/" on Linux/Mac
+
+For example, here is the remapping rule for '../../bin/*' files (as defined
+in the dist RECORD file). In this case, the file is found in the pip install
+in './bin/*', and in the rexz package it goes to the same relative directory:
+
+    pip_install_remaps = [{
+        "record_path": r"^{p}{s}{p}{s}(bin{s}.*)",
+        "pip_install": r"\1",
+        "rez_install": r"\1",
+    }]
+
 
 ### platform_map
 

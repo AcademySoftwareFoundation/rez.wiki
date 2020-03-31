@@ -14,6 +14,7 @@ Will Pittman<br>
 Jean-Christophe Morin<br>
 Brendan Abel<br>
 Morné Chamberlain<br>
+Joseph Yu<br>
 Mylene Pepe<br>
 Sebastian Kral<br>
 marcus<br>
@@ -23,7 +24,6 @@ Fabio Piparo<br>
 Thorsten Kaufmann<br>
 Christopher Martin<br>
 Federico Naum<br>
-Joseph Yu<br>
 Philip Hunter<br>
 Sylvain Maziere<br>
 Adrian Krupa<br>
