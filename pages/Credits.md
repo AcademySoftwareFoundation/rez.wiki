@@ -12,9 +12,9 @@ lambdaclan<br>
 Blazej Floch<br>
 Will Pittman<br>
 Jean-Christophe Morin<br>
+Joseph Yu<br>
 Brendan Abel<br>
 Morné Chamberlain<br>
-Joseph Yu<br>
 Mylene Pepe<br>
 Sebastian Kral<br>
 marcus<br>
@@ -32,7 +32,9 @@ Thomas Mansencal<br>
 Murali Anagani<br>
 Marcus Ottosson<br>
 Grégory Starck<br>
+Renaud Lessard Larouche<br>
 daniel.asztalos<br>
+Aleksei Rusev<br>
 Lucille Caillaud<br>
 skral<br>
 Douglas Lassance<br>
@@ -41,7 +43,6 @@ maxnbk<br>
 Sebastian Elsner<br>
 krel<br>
 Joe Yu<br>
-Renaud Lessard Larouche<br>
 Lars van der Bijl<br>
 Andrew Nicholas<br>
 Robert Minsk<br>
