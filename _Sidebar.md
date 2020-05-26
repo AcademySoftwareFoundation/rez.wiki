@@ -8,6 +8,7 @@
 * [[Variants]]
 * [[Contexts]]
 * [[Suites]]
+* [[Package Caching]]
 * [[Pip]]
 * [[Building Packages]]
 * [[Environment Variables]]
