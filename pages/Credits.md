@@ -10,9 +10,9 @@ Paul Molodowitch<br>
 Stephen Mackenzie<br>
 lambdaclan<br>
 Blazej Floch<br>
+Joseph Yu<br>
 Will Pittman<br>
 Jean-Christophe Morin<br>
-Joseph Yu<br>
 Brendan Abel<br>
 Morné Chamberlain<br>
 Mylene Pepe<br>
@@ -31,10 +31,12 @@ Piotr Barejko<br>
 Thomas Mansencal<br>
 Murali Anagani<br>
 Marcus Ottosson<br>
+Joe Yu<br>
 Grégory Starck<br>
 Renaud Lessard Larouche<br>
 daniel.asztalos<br>
 Aleksei Rusev<br>
+robert fletcher<br>
 Lucille Caillaud<br>
 skral<br>
 Douglas Lassance<br>
@@ -42,7 +44,6 @@ Alexy Long<br>
 maxnbk<br>
 Sebastian Elsner<br>
 krel<br>
-Joe Yu<br>
 Lars van der Bijl<br>
 Andrew Nicholas<br>
 Robert Minsk<br>

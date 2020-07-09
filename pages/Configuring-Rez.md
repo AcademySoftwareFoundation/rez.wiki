@@ -191,6 +191,13 @@ Cache package file reads to memcached, if enabled. Updated package files will
 still be read correctly (ie, the cache invalidates when the filesystem
 changes).
 
+### cache_packages_path
+
+    cache_packages_path = None
+
+The path where rez locally caches variants. If this is None, then package
+caching is disabled.
+
 ### catch_rex_errors
 
     catch_rex_errors = True
@@ -382,12 +389,77 @@ Print debugging info related to use of memcached during a resolve
 
 Print debugging info when searching, loading and copying resources.
 
+### default_cachable
+
+    default_cachable = False
+
+Whether a package is cachable or not, if it does not explicitly state with
+the 'cachable' attribute in its package definition file. If None, defaults
+to packages' relocatability (ie cachable will == relocatable).
+
+### default_cachable_per_package
+
+    default_cachable_per_package = None
+
+Set cachable on a per-package basis. This is here for migration purposes -
+it's better for packages themselves to set their cachable attribute. Overrides
+'default_cachable' if a package matches.
+
+Example:
+
+    default_cachable_per_package = {
+        "nuke": False,
+        "maya": True
+    }
+
+### default_cachable_per_repository
+
+    default_cachable_per_repository = None
+
+Set cachable on a per-package-repository basis. Overrides
+'default_cachable_per_package' and 'default_cachable' for any repos listed here.
+
+Example:
+
+    default_cachable_per_repostitory = {
+        '/svr/packages': False
+    }
+
 ### default_relocatable
 
     default_relocatable = True
 
 Whether a package is relocatable or not, if it does not explicitly state with
 the 'relocatable' attribute in its package definition file.
+
+### default_relocatable_per_package
+
+    default_relocatable_per_package = None
+
+Set relocatable on a per-package basis. This is here for migration purposes -
+it's better for packages themselves to set their relocatable attribute.
+Overrides 'default_relocatable' if a package matches.
+
+Example:
+
+    default_relocatable_per_package = {
+        "nuke": False,
+        "maya": True
+    }
+
+### default_relocatable_per_repository
+
+    default_relocatable_per_repository = None
+
+Set relocatable on a per-package-repository basis. Overrides
+'default_relocatable_per_package' and 'default_relocatable' for any repos
+listed here.
+
+Example:
+
+    default_relocatable_per_repostitory = {
+        '/svr/packages': False
+    }
 
 ### default_shell
 
@@ -558,6 +630,43 @@ its default port. Must be either null, or a list of strings.
 subprocess.Popen arguments to use in order to execute a shell in a new process
 group (see ResolvedContext.execute_shell, 'start_new_session'). Dict of
 (Popen argument, value).
+
+### package_cache_clean_limit
+
+    package_cache_clean_limit = 0.5
+
+If > 0, spend up to this many seconds cleaning the cache every time the cache
+is updated. This is a way to keep the cache size under control without having
+to periodically run 'rez-pkg-cache --clean'. Set to -1 to disable.
+
+### package_cache_local
+
+    package_cache_local = False
+
+Allow caching of local packages. You would only want to set this True for
+testing purposes.
+
+### package_cache_log_days
+
+    package_cache_log_days = 7
+
+Number of days of package cache logs to keep.
+Logs are written to {pkg-cache-root}/.sys/log/*.log
+
+### package_cache_max_variant_days
+
+    package_cache_max_variant_days = 30
+
+Delete variants that haven't been used in N days (see `rez-pkg-cache --clean`).
+To disable, set to zero.
+
+### package_cache_same_device
+
+    package_cache_same_device = False
+
+Allow package caching if the source package is on the same physical disk
+as the package cache itself. You would only want to set this True for testing
+purposes.
 
 ### package_commands_sourced_first
 
@@ -937,6 +1046,13 @@ failure.
 Suppress all extraneous output - warnings, debug messages, progress indicators
 and so on. Overrides all warn_xxx and debug_xxx settings.
 
+### read_package_cache
+
+    read_package_cache = True
+
+If True, variants in a resolve will use locally cached payloads if they are
+present in the cache.
+
 ### release_hooks
 
     release_hooks = []
@@ -1200,4 +1316,10 @@ does not support rcfile.
     warn_untimestamped = False
 
 If true, print a warning when an untimestamped package is found.
+
+### write_package_cache
+
+    write_package_cache = True
+
+If True, creating or sourcing a context will cause variants to be cached.
 
