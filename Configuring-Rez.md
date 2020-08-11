@@ -2,6 +2,7 @@
 - [Settings Merge Rules](#settings-merge-rules)
 - [Package Overrides](#package-overrides)
 - [String Expansions](#string-expansions)
+- [Delay Load](#delay-load)
 - [Commandline Tool](#commandline-tool)
 - [Configuration Settings](#configuration-settings)
     - [all_parent_variables](#all_parent_variables)
@@ -61,6 +62,7 @@
     - [memcached_uri](#memcached_uri)
     - [new_session_popen_args](#new_session_popen_args)
     - [package_cache_clean_limit](#package_cache_clean_limit)
+    - [package_cache_during_build](#package_cache_during_build)
     - [package_cache_local](#package_cache_local)
     - [package_cache_log_days](#package_cache_log_days)
     - [package_cache_max_variant_days](#package_cache_max_variant_days)
@@ -190,6 +192,16 @@ The *system* object has the following attributes:
 * hostname: Host name, eg 'somesvr';
 * domain: Domain name, eg 'somestudio.com';
 * rez_version: Version of rez, eg '2.0.1'.
+
+## Delay Load
+
+It is possible to store a config setting in a separate file, which will be loaded
+only when that setting is referenced. This can be useful if you have a large value
+(such as a dict) that you don't want to pollute the main config with. YAML and
+JSON formats are supported:
+
+    # in rezconfig
+    default_relocatable_per_package = DelayLoad('/svr/configs/rez_relocs.yaml')
 
 ## Commandline Tool
 
@@ -751,6 +763,12 @@ group (see ResolvedContext.execute_shell, 'start_new_session'). Dict of
 If > 0, spend up to this many seconds cleaning the cache every time the cache
 is updated. This is a way to keep the cache size under control without having
 to periodically run 'rez-pkg-cache --clean'. Set to -1 to disable.
+
+### package_cache_during_build
+
+    package_cache_during_build = False
+
+Enable package caching during a package build.
 
 ### package_cache_local
 

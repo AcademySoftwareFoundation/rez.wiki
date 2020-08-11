@@ -34,6 +34,7 @@ Marcus Ottosson<br>
 Joe Yu<br>
 Grégory Starck<br>
 Renaud Lessard Larouche<br>
+David Lai<br>
 daniel.asztalos<br>
 Aleksei Rusev<br>
 robert fletcher<br>
@@ -41,13 +42,14 @@ Lucille Caillaud<br>
 skral<br>
 Douglas Lassance<br>
 Alexy Long<br>
-maxnbk<br>
+dbr<br>
 Sebastian Elsner<br>
 krel<br>
 Lars van der Bijl<br>
 Andrew Nicholas<br>
 Robert Minsk<br>
 Fabien Castan<br>
+maxnbk<br>
 Zach Lewis<br>
 Ben Dickson<br>
 nvontagen<br>
