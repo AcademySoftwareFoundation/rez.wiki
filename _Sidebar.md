@@ -25,7 +25,6 @@
 - [[Building Packages]]
 - [[Environment Variables]]
 - [[Command Line Tools]]
-- [Python API](https://nerdvegas.github.io/rez/) :link:
 
 :information_source: Others:
 
