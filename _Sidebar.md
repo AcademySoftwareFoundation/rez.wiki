@@ -28,6 +28,7 @@
 
 :information_source: Others:
 
+- [API Reference](https://nerdvegas.github.io/rez/)
 - [[Glossary]]
 - [[FAQ]]
 - [[Notes]]
