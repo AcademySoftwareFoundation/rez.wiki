@@ -15,10 +15,10 @@ Will Pittman<br>
 Jean-Christophe Morin<br>
 Brendan Abel<br>
 Morné Chamberlain<br>
-Mylene Pepe<br>
 Sebastian Kral<br>
-marcus<br>
 Benjamin Sergeant<br>
+Mylene Pepe<br>
+marcus<br>
 Michael Morehouse<br>
 Fabio Piparo<br>
 Thorsten Kaufmann<br>
@@ -30,32 +30,31 @@ Adrian Krupa<br>
 Piotr Barejko<br>
 Thomas Mansencal<br>
 Murali Anagani<br>
-Marcus Ottosson<br>
-Joe Yu<br>
-Grégory Starck<br>
-Renaud Lessard Larouche<br>
 David Lai<br>
 daniel.asztalos<br>
-Aleksei Rusev<br>
-robert fletcher<br>
-Lucille Caillaud<br>
-skral<br>
-Douglas Lassance<br>
-Alexy Long<br>
-dbr<br>
-Sebastian Elsner<br>
-krel<br>
-Lars van der Bijl<br>
-Andrew Nicholas<br>
+Renaud Lessard Larouche<br>
+Grégory Starck<br>
+Marcus Ottosson<br>
 Robert Minsk<br>
-Fabien Castan<br>
 maxnbk<br>
+robert fletcher<br>
+Andrew Nicholas<br>
+Alexy Long<br>
+Sebastian Elsner<br>
+Fredrik Brännbacka FL<br>
+Aleksei Rusev<br>
+Lars van der Bijl<br>
+Fabien Castan<br>
+Dugan Chen<br>
+Joe Higham<br>
+Douglas Lassance<br>
+nvontagen<br>
 Zach Lewis<br>
 Ben Dickson<br>
-nvontagen<br>
-Fredrik Brännbacka FL<br>
-Dugan Chen<br>
-Joe Higham<br></i>
+dbr<br>
+krel<br>
+skral<br>
+Lucille Caillaud<br></i>
 </p>
 
 ## Other
