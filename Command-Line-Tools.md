@@ -18,7 +18,7 @@ rez [-h] [-i] [-V] [-v] COMMAND ...
 [suite](#rez-suite)        | Manage a suite or print information about an existing suite.
 [config](#rez-config)       | Print current rez settings.
 [status](#rez-status)       | Report current status of the environment, or a tool or package etc.
-        pkg-cache    Manipulate a package cache.
+[pkg-cache](#rez-pkg-cache)    | Manipulate a package cache.
 [python](#rez-python)       | Start a python interpreter or execute a python script within Rez's own execution context.
 [selftest](#rez-selftest)     | Run unit tests.
 [test](#rez-test)         | Run tests listed in a package's definition file.

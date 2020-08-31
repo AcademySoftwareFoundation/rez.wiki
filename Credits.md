@@ -25,14 +25,15 @@ Thorsten Kaufmann<br>
 Christopher Martin<br>
 Federico Naum<br>
 Philip Hunter<br>
+Piotr Barejko<br>
 Sylvain Maziere<br>
 Adrian Krupa<br>
-Piotr Barejko<br>
+David Lai<br>
 Thomas Mansencal<br>
 Murali Anagani<br>
-David Lai<br>
 daniel.asztalos<br>
 Renaud Lessard Larouche<br>
+davidlatwe<br>
 Grégory Starck<br>
 Marcus Ottosson<br>
 Robert Minsk<br>
