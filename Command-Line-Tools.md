@@ -1,4 +1,4 @@
-Auto-generated from [`wiki/update-wiki.py:make_cli_markdown()`](https://github.com/nerdvegas/rez/blob/2.67.1/wiki/update-wiki.py#L567-L597)
+Auto-generated from [`wiki/update-wiki.py:make_cli_markdown()`](https://github.com/nerdvegas/rez/blob/2.68.0/wiki/update-wiki.py#L567-L597)
 
 # rez
 ```

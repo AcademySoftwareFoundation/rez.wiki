@@ -1,4 +1,4 @@
-**Release:** [refs/tags/2.67.1][release]
+**Release:** [refs/tags/2.68.0][release]
 
 - [[Home]]
 
@@ -48,7 +48,7 @@
 
 [![][wiki-badge]][wiki-actions]
 
-[release]: https://github.com/nerdvegas/rez/releases/tag/refs/tags/2.67.1
-[wiki-badge]: https://github.com/nerdvegas/rez/workflows/Wiki/badge.svg?branch=2.67.1
-[wiki-actions]: https://github.com/nerdvegas/rez/actions?query=workflow%3AWiki+branch%3A2.67.1
+[release]: https://github.com/nerdvegas/rez/releases/tag/refs/tags/2.68.0
+[wiki-badge]: https://github.com/nerdvegas/rez/workflows/Wiki/badge.svg?branch=2.68.0
+[wiki-actions]: https://github.com/nerdvegas/rez/actions?query=workflow%3AWiki+branch%3A2.68.0
 
