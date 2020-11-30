@@ -1,4 +1,4 @@
-**Release:** [refs/heads/remove-bez][release]
+**Release:** [remove-bez][release]
 
 - [[Home]]
 
@@ -48,7 +48,7 @@
 
 [![][wiki-badge]][wiki-actions]
 
-[release]: https://github.com/nerdvegas/rez/releases/tag/refs/heads/remove-bez
+[release]: https://github.com/nerdvegas/rez/releases/tag/remove-bez
 [wiki-badge]: https://github.com/nerdvegas/rez/workflows/Wiki/badge.svg?branch=remove-bez
 [wiki-actions]: https://github.com/nerdvegas/rez/actions?query=workflow%3AWiki+branch%3Aremove-bez
 
