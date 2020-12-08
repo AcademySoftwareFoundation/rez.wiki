@@ -1,4 +1,4 @@
-Auto-generated from [`wiki/update-wiki.py:make_cli_markdown()`](https://github.com/nerdvegas/rez/blob/remove-bez/wiki/update-wiki.py#L567-L597)
+Auto-generated from [`wiki/update-wiki.py:make_cli_markdown()`](https://github.com/nerdvegas/rez/blob/ephemeral-packages/wiki/update-wiki.py#L567-L597)
 
 # rez
 ```
@@ -147,7 +147,7 @@ Print current rez settings.
 # rez context
 ```
 rez context [-h] [--req] [--res] [--so] [--su] [-t]
-            [--which CMD] [-g] [--pg] [--wg FILE]
+            [--which CMD] [-g] [-d] [--pg] [--wg FILE]
             [--pp PKG] [-i]
             [-f {bash,csh,pwsh,sh,tcsh,zsh,dict,table,json}]
             [-s {file,eval}] [--no-env] [--diff RXT]
@@ -181,6 +181,9 @@ Print information about the current rez context, or a given context
                         context (default: False)
       --which CMD       locate a program within the context (default: None)
       -g, --graph       display the resolve graph as an image (default: False)
+      -d, --dependency-graph
+                        display the (simpler) dependency graph. Works in
+                        combination with other graph options (default: False)
       --pg, --print-graph
                         print the resolve graph as a string (default: False)
       --wg FILE, --write-graph FILE
