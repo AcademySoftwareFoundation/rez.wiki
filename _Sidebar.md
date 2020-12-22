@@ -1,4 +1,4 @@
-**Release:** [ephemeral-packages][release]
+**Release:** [refs/heads/ephemeral-packages][release]
 
 - [[Home]]
 
@@ -49,7 +49,7 @@
 
 [![][wiki-badge]][wiki-actions]
 
-[release]: https://github.com/nerdvegas/rez/releases/tag/ephemeral-packages
+[release]: https://github.com/nerdvegas/rez/releases/tag/refs/heads/ephemeral-packages
 [wiki-badge]: https://github.com/nerdvegas/rez/workflows/Wiki/badge.svg?branch=ephemeral-packages
 [wiki-actions]: https://github.com/nerdvegas/rez/actions?query=workflow%3AWiki+branch%3Aephemeral-packages
 
