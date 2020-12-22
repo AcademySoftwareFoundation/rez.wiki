@@ -1,4 +1,4 @@
-**Release:** [refs/heads/master][release]
+**Release:** [2.69.6][release]
 
 - [[Home]]
 
@@ -48,7 +48,7 @@
 
 [![][wiki-badge]][wiki-actions]
 
-[release]: https://github.com/nerdvegas/rez/releases/tag/refs/heads/master
+[release]: https://github.com/nerdvegas/rez/releases/tag/2.69.6
 [wiki-badge]: https://github.com/nerdvegas/rez/workflows/Wiki/badge.svg?branch=master
 [wiki-actions]: https://github.com/nerdvegas/rez/actions?query=workflow%3AWiki+branch%3Amaster
 
