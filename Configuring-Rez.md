@@ -849,7 +849,7 @@ Considering a package "foo" with the following versions:
 - "3.0.0" was released at 2019-09-12
 
 example             | timestamp  | rank | result
---------------------|------------|---------------------------------------
+--------------------|------------|------|--------------------------------
 rez-env foo         | 2019-09-09 | 0    | foo-2.0.0
 rez-env foo         | 2019-09-09 | 3    | foo-2.0.1
 rez-env foo         | 2019-09-09 | 2    | foo-2.1.0
