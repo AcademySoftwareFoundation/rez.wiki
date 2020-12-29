@@ -1,4 +1,4 @@
-**Release:** [2.70.1][release]
+**Release:** [2.71.0][release]
 
 - [[Home]]
 
@@ -14,6 +14,7 @@
 - [[Package Commands]]
 - [[Package Definition Guide]]
 - [[Variants]]
+- [[Ephemeral Packages]]
 
 :rocket: rez:
 
@@ -48,7 +49,7 @@
 
 [![][wiki-badge]][wiki-actions]
 
-[release]: https://github.com/nerdvegas/rez/releases/tag/2.70.1
+[release]: https://github.com/nerdvegas/rez/releases/tag/2.71.0
 [wiki-badge]: https://github.com/nerdvegas/rez/workflows/Wiki/badge.svg?branch=master
 [wiki-actions]: https://github.com/nerdvegas/rez/actions?query=workflow%3AWiki+branch%3Amaster
 
