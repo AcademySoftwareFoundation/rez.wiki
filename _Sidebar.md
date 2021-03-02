@@ -1,4 +1,4 @@
-**Release:** [2.73.2][release]
+**Release:** [][release]
 
 - [[Home]]
 
@@ -51,7 +51,7 @@
 
 [![][wiki-badge]][wiki-actions]
 
-[release]: https://github.com/nerdvegas/rez/releases/tag/2.73.2
-[wiki-badge]: https://github.com/nerdvegas/rez/workflows/wiki-build/badge.svg?branch=master
-[wiki-actions]: https://github.com/nerdvegas/rez/actions?query=workflow%3Awiki-build+branch%3Amaster
+[release]: https://github.com/nerdvegas/rez/releases/tag/
+[wiki-badge]: https://github.com/nerdvegas/rez/workflows/wiki-publish/badge.svg?branch=master
+[wiki-actions]: https://github.com/nerdvegas/rez/actions?query=workflow%3Awiki-publish+branch%3Amaster
 
