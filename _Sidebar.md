@@ -1,4 +1,4 @@
-**Release:** [2.71.0][release]
+**Release:** [2.73.0][release]
 
 - [[Home]]
 
@@ -19,8 +19,10 @@
 :rocket: rez:
 
 - [[Contexts]]
+- [[Bundles]]
 - [[Suites]]
 - [[Building Packages]]
+- [[Copying Packages]]
 - [[Package Caching]]
 - [[Environment Variables]]
 - [[Command Line Tools]]
@@ -49,7 +51,7 @@
 
 [![][wiki-badge]][wiki-actions]
 
-[release]: https://github.com/nerdvegas/rez/releases/tag/2.71.0
+[release]: https://github.com/nerdvegas/rez/releases/tag/2.73.0
 [wiki-badge]: https://github.com/nerdvegas/rez/workflows/Wiki/badge.svg?branch=master
 [wiki-actions]: https://github.com/nerdvegas/rez/actions?query=workflow%3AWiki+branch%3Amaster
 
