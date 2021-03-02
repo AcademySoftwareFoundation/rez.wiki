@@ -3,7 +3,64 @@
 ## Contributors
 
 <p align="center">
-<i>Allan Johns<br></i>
+<i>Allan Johns<br>
+Chad Dombrova<br>
+Mark Streatfield<br>
+Paul Molodowitch<br>
+Joseph Yu<br>
+Stephen Mackenzie<br>
+lambdaclan<br>
+Blazej Floch<br>
+David Lai<br>
+Will Pittman<br>
+Brendan Abel<br>
+Jean-Christophe Morin<br>
+Morné Chamberlain<br>
+Benjamin Sergeant<br>
+Sebastian Kral<br>
+marcus<br>
+Mylene Pepe<br>
+Michael Morehouse<br>
+Fabio Piparo<br>
+Christopher Martin<br>
+Thorsten Kaufmann<br>
+Federico Naum<br>
+davidlatwe<br>
+Piotr Barejko<br>
+Philip Hunter<br>
+Adrian Krupa<br>
+Sylvain Maziere<br>
+Thomas Mansencal<br>
+Murali Anagani<br>
+Grégory Starck<br>
+Marcus Ottosson<br>
+Renaud Lessard Larouche<br>
+Zach Lewis<br>
+daniel.asztalos<br>
+longhao<br>
+predat<br>
+Aleksei Rusev<br>
+Alexandra Lefeve<br>
+Alexy Long<br>
+Andrew Nicholas<br>
+Ben Dickson<br>
+Changlong.Zang<br>
+Douglas Lassance<br>
+Dugan Chen<br>
+Fabien Castan<br>
+Fredrik Brännbacka FL<br>
+Joe Higham<br>
+Lars van der Bijl<br>
+Lucille Caillaud<br>
+Robert Minsk<br>
+Sebastian Elsner<br>
+Sehwi Park<br>
+dbr<br>
+krel<br>
+maxnbk<br>
+nvontagen<br>
+robert fletcher<br>
+skral<br></i>
 </p>
 
 ## Other
@@ -12,5 +69,6 @@
 [[media/icons/info.png]]
 [[media/icons/warning.png]]
 [[media/icons/under_construction.png]]
+[[media/icons/new.png]] [pixel buddha](https://www.flaticon.com/authors/pixel-buddha)
 Icons made by <a href="http://www.flaticon.com" target="_blank">Freepik</a>.
 </p>
