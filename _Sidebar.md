@@ -52,6 +52,6 @@
 [![][wiki-badge]][wiki-actions]
 
 [release]: https://github.com/nerdvegas/rez/releases/tag/
-[wiki-badge]: https://github.com/nerdvegas/rez/workflows/wiki-publish/badge.svg?branch=master
-[wiki-actions]: https://github.com/nerdvegas/rez/actions?query=workflow%3Awiki-publish+branch%3Amaster
+[wiki-badge]: https://github.com/nerdvegas/rez/workflows/wiki/badge.svg?branch=master
+[wiki-actions]: https://github.com/nerdvegas/rez/actions?query=workflow%3Awiki+branch%3Amaster
 
