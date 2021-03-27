@@ -32,6 +32,7 @@ rez [-h] [-i] [-V] [-v] COMMAND ...
 [view](#rez-view)         | View the contents of a package.
 [yaml2py](#rez-yaml2py)      | Print a package.yaml file in package.py format.
 [bundle](#rez-bundle)       | Bundle a context and its packages into a relocatable dir.
+[benchmark](#rez-benchmark)    | Run a benchmarking suite for runtime resolves.
 
 **Flags**
 
@@ -998,4 +999,32 @@ Bundle a context and its packages into a relocatable dir.
                         than raise an error (default: False)
       -f, --force       bundle package even if it isn't relocatable (use at
                         your own risk) (default: False)
+      -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
+
+
+
+# rez benchmark
+```
+rez benchmark [-h] [--out RESULTS_DIR]
+              [--iterations N] [--histogram]
+              [--compare RESULTS_DIR] [-v]
+```
+Run a benchmarking suite for runtime resolves.
+
+**Arguments**
+
+**Flags**
+
+      -h, --help        show this help message and exit
+      --out RESULTS_DIR
+                        Output dir (default: out)
+      --iterations N    Run every resolve N times and take the average
+                        (default: 1)
+      --histogram       Show an ASCII histogram of resolve times (from results
+                        in --out) (default: False)
+      --compare RESULTS_DIR
+                        Compare RESULTS_DIR to results specified via --out.
+                        Ie, if 'mean_delta' is negative, then RESULTS_DIR
+                        resolves are faster on average than those in --out dir
+                        (default: None)
       -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
