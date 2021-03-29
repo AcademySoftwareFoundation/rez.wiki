@@ -12,8 +12,8 @@ Stephen Mackenzie<br>
 lambdaclan<br>
 Blazej Floch<br>
 David Lai<br>
-Will Pittman<br>
 github.com/nerdvegas<br>
+Will Pittman<br>
 Brendan Abel<br>
 Jean-Christophe Morin<br>
 Morné Chamberlain<br>
