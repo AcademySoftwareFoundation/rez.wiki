@@ -50,6 +50,7 @@ Douglas Lassance<br>
 Dugan Chen<br>
 Fabien Castan<br>
 Fredrik Brännbacka FL<br>
+Jasper van Nieuwenhuizen<br>
 Joe Higham<br>
 Lars van der Bijl<br>
 Lucille Caillaud<br>
