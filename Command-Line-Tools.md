@@ -33,6 +33,7 @@ rez [-h] [-i] [-V] [-v] COMMAND ...
 [yaml2py](#rez-yaml2py)      | Print a package.yaml file in package.py format.
 [bundle](#rez-bundle)       | Bundle a context and its packages into a relocatable dir.
 [benchmark](#rez-benchmark)    | Run a benchmarking suite for runtime resolves.
+[pkg-ignore](#rez-pkg-ignore)   | Disable a package so it is hidden from resolves.
 
 **Flags**
 
@@ -1028,3 +1029,24 @@ Run a benchmarking suite for runtime resolves.
                         resolves are faster on average than those in --out dir
                         (default: None)
       -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
+
+
+
+# rez pkg-ignore
+```
+rez pkg-ignore [-h] [-u] [-v] PKG [PATH]
+```
+Disable a package so it is hidden from resolves.
+
+**Arguments**
+
+      PKG             The exact package to (un)ignore (eg 'foo-1.2.3').
+      PATH            The repository containing the package. If not specified,
+                      this command will present you with a list to select
+                      from. (default: None)
+
+**Flags**
+
+      -h, --help      show this help message and exit
+      -u, --unignore  Unignore a package. (default: False)
+      -v, --verbose   verbose mode, repeat for more verbosity (default: 0)
