@@ -34,6 +34,7 @@ rez [-h] [-i] [-V] [-v] COMMAND ...
 [bundle](#rez-bundle)       | Bundle a context and its packages into a relocatable dir.
 [benchmark](#rez-benchmark)    | Run a benchmarking suite for runtime resolves.
 [pkg-ignore](#rez-pkg-ignore)   | Disable a package so it is hidden from resolves.
+[mv](#rez-mv)           | Move a package from one repository to another.
 
 **Flags**
 
@@ -370,7 +371,8 @@ Open a rez-configured shell, possibly interactive.
                         False)
       --nl, --no-local  don't load local packages (default: False)
       -b, --build       create a build environment (default: False)
-      --paths PATHS     set package search path (default: None)
+      --paths PATHS     set package search path (use ':' separator) (default:
+                        None)
       -t TIME, --time TIME
                         ignore packages released after the given time.
                         Supported formats are: epoch time (eg 1393014494), or
@@ -1034,19 +1036,47 @@ Run a benchmarking suite for runtime resolves.
 
 # rez pkg-ignore
 ```
-rez pkg-ignore [-h] [-u] [-v] PKG [PATH]
+rez pkg-ignore [-h] [-u] [-a] [-v] PKG [PATH]
 ```
 Disable a package so it is hidden from resolves.
 
 **Arguments**
 
-      PKG             The exact package to (un)ignore (eg 'foo-1.2.3').
-      PATH            The repository containing the package. If not specified,
-                      this command will present you with a list to select
-                      from. (default: None)
+      PKG               The exact package to (un)ignore (eg 'foo-1.2.3').
+      PATH              The repository containing the package. If not
+                        specified, this command will present you with a list
+                        to select from. (default: None)
 
 **Flags**
 
-      -h, --help      show this help message and exit
-      -u, --unignore  Unignore a package. (default: False)
-      -v, --verbose   verbose mode, repeat for more verbosity (default: 0)
+      -h, --help        show this help message and exit
+      -u, --unignore    Unignore a package. (default: False)
+      -a, --allow-missing
+                        Allow ignoring of packages that don't exist. (default:
+                        False)
+      -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
+
+
+
+# rez mv
+```
+rez mv [-h] --dest-path PATH [-k] [-f] [-v] PKG [PATH]
+```
+Move a package from one repository to another.
+
+**Arguments**
+
+      PKG               package to move
+      PATH              The repository containing the package. If not
+                        specified, this command will present you with a list
+                        to select from. (default: None)
+
+**Flags**
+
+      -h, --help        show this help message and exit
+      --dest-path PATH  package repository to move PKG to. (default: None)
+      -k, --keep-timestamp
+                        keep timestamp of source package. (default: False)
+      -f, --force       move package even if it isn't relocatable (use at your
+                        own risk) (default: False)
+      -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
