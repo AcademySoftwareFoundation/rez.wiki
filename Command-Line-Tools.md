@@ -35,6 +35,7 @@ rez [-h] [-i] [-V] [-v] COMMAND ...
 [benchmark](#rez-benchmark)    | Run a benchmarking suite for runtime resolves.
 [pkg-ignore](#rez-pkg-ignore)   | Disable a package so it is hidden from resolves.
 [mv](#rez-mv)           | Move a package from one repository to another.
+[rm](#rez-rm)           | Remove package(s) from a repository.
 
 **Flags**
 
@@ -1060,13 +1061,13 @@ Disable a package so it is hidden from resolves.
 
 # rez mv
 ```
-rez mv [-h] --dest-path PATH [-k] [-f] [-v] PKG [PATH]
+rez mv [-h] -d PATH [-k] [-f] [-v] PKG [PATH]
 ```
 Move a package from one repository to another.
 
 **Arguments**
 
-      PKG               package to move
+      PKG               package to move (eg 'foo-1.2.3')
       PATH              The repository containing the package. If not
                         specified, this command will present you with a list
                         to select from. (default: None)
@@ -1074,9 +1075,36 @@ Move a package from one repository to another.
 **Flags**
 
       -h, --help        show this help message and exit
-      --dest-path PATH  package repository to move PKG to. (default: None)
+      -d PATH, --dest-path PATH
+                        package repository to move PKG to. (default: None)
       -k, --keep-timestamp
                         keep timestamp of source package. (default: False)
       -f, --force       move package even if it isn't relocatable (use at your
                         own risk) (default: False)
+      -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
+
+
+
+# rez rm
+```
+rez rm [-h] [-p PACKAGE | -i DAYS] [--dry-run] [-v] [PATH]
+```
+Remove package(s) from a repository.
+
+**Arguments**
+
+      PATH              the repository containing the package(s) to remove.
+                        (default: None)
+
+**Flags**
+
+      -h, --help        show this help message and exit
+      -p PACKAGE, --package PACKAGE
+                        remove the specified package (eg 'foo-1.2.3'). This
+                        will work even if the package is currently ignored.
+                        (default: None)
+      -i DAYS, --ignored-since DAYS
+                        remove all packages that have been ignored for >= DAYS
+                        (default: None)
+      --dry-run         dry run mode (default: False)
       -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
