@@ -9,8 +9,8 @@ Mark Streatfield<br>
 Paul Molodowitch<br>
 Joseph Yu<br>
 Stephen Mackenzie<br>
-lambdaclan<br>
 David Lai<br>
+lambdaclan<br>
 Blazej Floch<br>
 github.com/nerdvegas<br>
 Will Pittman<br>

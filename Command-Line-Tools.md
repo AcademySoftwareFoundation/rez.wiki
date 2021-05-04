@@ -25,7 +25,7 @@ rez [-h] [-i] [-V] [-v] COMMAND ...
 [python](#rez-python)       | Start a python interpreter or execute a python script within Rez's own execution context.
 [release](#rez-release)      | Build a package from source and deploy it.
 [search](#rez-search)       | Search for packages
-[selftest](#rez-selftest)     | Run unit tests.
+[selftest](#rez-selftest)     | Run unit tests. Use pytest if available.
 [status](#rez-status)       | Report current status of the environment, or a tool or package etc.
 [suite](#rez-suite)        | Manage a suite or print information about an existing suite.
 [test](#rez-test)         | Run tests listed in a package's definition file.
@@ -771,7 +771,7 @@ rez selftest [-h] [-s SHELL] [--build] [--commands]
              [--suites] [--utils] [--version] [-v]
              [NAMED_TEST [NAMED_TEST ...]]
 ```
-Run unit tests.
+Run unit tests. Use pytest if available.
 
 **Arguments**
 
@@ -784,8 +784,11 @@ Run unit tests.
 
       -h, --help        show this help message and exit
       -s SHELL, --only-shell SHELL
-                        limit shell-dependent tests to the specified shell
-                        (default: None)
+                        limit shell-dependent tests to the specified shell.
+                        Note: This flag shadowed pytest '–capture=no'
+                        shorthand '-s', so the long name must be used for
+                        disabling stdout/err capturing in pytest. (default:
+                        None)
       --build           test the build system (default: [])
       --commands        test package commands (default: [])
       --completion      test completions (default: [])
