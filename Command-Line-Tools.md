@@ -131,7 +131,8 @@ Build a package from source.
 
 # rez config
 ```
-rez config [-h] [--search-list] [--source-list] [-v]
+rez config [-h] [--json] [--search-list] [--source-list]
+           [-v]
            [FIELD]
 ```
 Print current rez settings.
@@ -143,6 +144,9 @@ Print current rez settings.
 **Flags**
 
       -h, --help     show this help message and exit
+      --json         Output dict/list field values as JSON. Useful for setting
+                     REZ_*_JSON environment variables. Ignored if FIELD not
+                     given (default: False)
       --search-list  list the config files searched (default: False)
       --source-list  list the config files sourced (default: False)
       -v, --verbose  verbose mode, repeat for more verbosity (default: 0)
