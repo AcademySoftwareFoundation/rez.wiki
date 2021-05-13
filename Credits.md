@@ -11,8 +11,8 @@ Joseph Yu<br>
 Stephen Mackenzie<br>
 David Lai<br>
 lambdaclan<br>
-Blazej Floch<br>
 github.com/nerdvegas<br>
+Blazej Floch<br>
 Will Pittman<br>
 Brendan Abel<br>
 Jean-Christophe Morin<br>

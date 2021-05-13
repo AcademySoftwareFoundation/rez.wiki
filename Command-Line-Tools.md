@@ -993,7 +993,7 @@ Print a package.yaml file in package.py format.
 
 # rez bundle
 ```
-rez bundle [-h] [-s | -f] [-v] RXT DEST_DIR
+rez bundle [-h] [-s | -f | -n] [-v] RXT DEST_DIR
 ```
 Bundle a context and its packages into a relocatable dir.
 
@@ -1010,6 +1010,9 @@ Bundle a context and its packages into a relocatable dir.
                         than raise an error (default: False)
       -f, --force       bundle package even if it isn't relocatable (use at
                         your own risk) (default: False)
+      -n, --no-lib-patch
+                        don't apply library patching within the bundle
+                        (default: False)
       -v, --verbose     verbose mode, repeat for more verbosity (default: 0)
 
 
