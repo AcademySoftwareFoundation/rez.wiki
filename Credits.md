@@ -10,8 +10,8 @@ Paul Molodowitch<br>
 Joseph Yu<br>
 Stephen Mackenzie<br>
 David Lai<br>
-lambdaclan<br>
 github.com/nerdvegas<br>
+lambdaclan<br>
 Blazej Floch<br>
 Will Pittman<br>
 Brendan Abel<br>
