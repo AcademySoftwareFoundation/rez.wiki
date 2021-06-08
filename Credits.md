@@ -6,11 +6,11 @@
 <i>Allan Johns<br>
 Chad Dombrova<br>
 Mark Streatfield<br>
+David Lai<br>
 Paul Molodowitch<br>
 Joseph Yu<br>
-David Lai<br>
-Stephen Mackenzie<br>
 github.com/nerdvegas<br>
+Stephen Mackenzie<br>
 lambdaclan<br>
 Blazej Floch<br>
 Will Pittman<br>

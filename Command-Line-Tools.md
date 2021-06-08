@@ -770,9 +770,10 @@ rez selftest [-h] [-s SHELL] [--build] [--commands]
              [--copy_package] [--formatter] [--imports]
              [--package_cache] [--packages]
              [--packages_order] [--pip_utils]
-             [--release] [--resources_] [--rex]
-             [--schema] [--shells] [--solver]
-             [--suites] [--utils] [--version] [-v]
+             [--plugin_manager] [--release]
+             [--resources_] [--rex] [--schema]
+             [--shells] [--solver] [--suites] [--utils]
+             [--version] [-v]
              [NAMED_TEST [NAMED_TEST ...]]
 ```
 Run unit tests. Use pytest if available.
@@ -807,6 +808,7 @@ Run unit tests. Use pytest if available.
       --packages_order  Test cases for package_order.py (package ordering)
                         (default: [])
       --pip_utils       test the pip utilities (default: [])
+      --plugin_manager  test rezplugins manager behaviors (default: [])
       --release         test the release system (default: [])
       --resources_      test core resource system (default: [])
       --rex             test the rex command generator API (default: [])
