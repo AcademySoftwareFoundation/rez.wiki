@@ -764,10 +764,10 @@ Search for packages
 
 # rez selftest
 ```
-rez selftest [-h] [-s SHELL] [--build] [--commands]
-             [--completion] [--config] [--context]
-             [--copy_package] [--formatter] [--imports]
-             [--package_cache] [--packages]
+rez selftest [-h] [-s SHELL] [--build] [--cli]
+             [--commands] [--completion] [--config]
+             [--context] [--copy_package] [--formatter]
+             [--imports] [--package_cache] [--packages]
              [--packages_order] [--pip_utils]
              [--plugin_manager] [--release]
              [--resources_] [--rex] [--schema]
@@ -794,6 +794,8 @@ Run unit tests. Use pytest if available.
                         disabling stdout/err capturing in pytest. (default:
                         None)
       --build           test the build system (default: [])
+      --cli             test running of all commandline tools (just -h on
+                        each) (default: [])
       --commands        test package commands (default: [])
       --completion      test completions (default: [])
       --config          test configuration settings (default: [])
