@@ -14,8 +14,8 @@ Stephen Mackenzie<br>
 lambdaclan<br>
 Blazej Floch<br>
 Will Pittman<br>
-Brendan Abel<br>
 Jean-Christophe Morin<br>
+Brendan Abel<br>
 Morné Chamberlain<br>
 Benjamin Sergeant<br>
 Sebastian Kral<br>

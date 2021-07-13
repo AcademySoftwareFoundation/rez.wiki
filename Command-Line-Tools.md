@@ -545,8 +545,8 @@ Manage and query memcache server(s).
 # rez pip
 ```
 rez pip [-h] [--python-version VERSION]
-        [--pip-version VERSION] [-i] [-s] [-r] [-p PATH]
-        [-e ...] [-v]
+        [--pip-version VERSION] [-i] [-r] [-p PATH] [-e ...]
+        [-v]
         PACKAGE
 ```
 Install a pip-compatible python package, and its dependencies, as rez
@@ -569,7 +569,6 @@ Install a pip-compatible python package, and its dependencies, as rez
                         This option is deprecated and will be removed in the
                         future. (default: None)
       -i, --install     install the package (default: False)
-      -s, --search      search for the package on PyPi (default: False)
       -r, --release     install as released package; if not set, package is
                         installed locally only (default: False)
       -p PATH, --prefix PATH
