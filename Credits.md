@@ -8,8 +8,8 @@ Chad Dombrova<br>
 Mark Streatfield<br>
 David Lai<br>
 Paul Molodowitch<br>
-Joseph Yu<br>
 github.com/nerdvegas<br>
+Joseph Yu<br>
 Stephen Mackenzie<br>
 lambdaclan<br>
 Blazej Floch<br>
