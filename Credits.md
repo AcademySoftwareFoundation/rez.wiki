@@ -45,6 +45,7 @@ Aleksei Rusev<br>
 Alexandra Lefeve<br>
 Alexy Long<br>
 Andrew Nicholas<br>
+Anthony Guiot<br>
 Ben Dickson<br>
 Changlong.Zang<br>
 Douglas Lassance<br>
