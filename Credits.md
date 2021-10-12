@@ -17,9 +17,9 @@ Will Pittman<br>
 Jean-Christophe Morin<br>
 Brendan Abel<br>
 Morné Chamberlain<br>
+davidlatwe<br>
 Benjamin Sergeant<br>
 Sebastian Kral<br>
-davidlatwe<br>
 marcus<br>
 Mylene Pepe<br>
 Michael Morehouse<br>
