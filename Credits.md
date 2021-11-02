@@ -7,8 +7,8 @@
 Chad Dombrova<br>
 Mark Streatfield<br>
 David Lai<br>
-Paul Molodowitch<br>
 github.com/nerdvegas<br>
+Paul Molodowitch<br>
 Joseph Yu<br>
 Stephen Mackenzie<br>
 lambdaclan<br>
@@ -16,8 +16,8 @@ Blazej Floch<br>
 Will Pittman<br>
 Jean-Christophe Morin<br>
 Brendan Abel<br>
-Morné Chamberlain<br>
 davidlatwe<br>
+Morné Chamberlain<br>
 Benjamin Sergeant<br>
 Sebastian Kral<br>
 marcus<br>
@@ -54,6 +54,7 @@ Fabien Castan<br>
 Fredrik Brännbacka FL<br>
 Jasper van Nieuwenhuizen<br>
 Joe Higham<br>
+Josh<br>
 Lars van der Bijl<br>
 Lucille Caillaud<br>
 Robert Minsk<br>

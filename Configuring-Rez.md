@@ -341,6 +341,12 @@ Turn on all debugging messages
 Print debugging info in binding modules. Binding modules should print using
 the bind_utils.log() function - it is controlled with this setting
 
+### debug_context_tracking
+
+    debug_context_tracking = False
+
+Print debugging info when AMPQ is used in context tracking
+
 ### debug_file_loads
 
     debug_file_loads = False
