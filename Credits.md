@@ -6,8 +6,8 @@
 <i>Allan Johns<br>
 Chad Dombrova<br>
 Mark Streatfield<br>
-David Lai<br>
 github.com/nerdvegas<br>
+David Lai<br>
 Paul Molodowitch<br>
 Joseph Yu<br>
 Stephen Mackenzie<br>
