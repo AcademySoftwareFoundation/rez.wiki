@@ -33,6 +33,7 @@ Adrian Krupa<br>
 Sylvain Maziere<br>
 Thomas Mansencal<br>
 Murali Anagani<br>
+Dan Hutchinson<br>
 Felix David<br>
 Grégory Starck<br>
 Marcus Ottosson<br>
