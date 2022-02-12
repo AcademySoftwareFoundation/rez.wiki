@@ -1,4 +1,4 @@
-**Release:** [unknown-release][release]
+**Release:** [][release]
 
 - [[Home]]
 
@@ -50,7 +50,7 @@
 
 [![][wiki-badge]][wiki-actions]
 
-[release]: https://github.com/nerdvegas/rez/releases/tag/unknown-release
+[release]: https://github.com/nerdvegas/rez/releases/tag/
 [wiki-badge]: https://github.com/nerdvegas/rez/workflows/Wiki/badge.svg?branch=master
 [wiki-actions]: https://github.com/nerdvegas/rez/actions?query=workflow%3AWiki+branch%3Amaster
 
