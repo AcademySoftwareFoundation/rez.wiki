@@ -916,7 +916,7 @@ of these attributes have been added.
     changelog = \
         """
         commit 22abe31541ceebced8d4e209e3f6c44d8d0bea1c
-        Author: allan johns <nerdvegas at gee mail dot com>
+        Author: allan johns <>
         Date:   Sun May 15 15:39:10 2016 -0700
 
             first commit
@@ -955,8 +955,8 @@ setting 'TODO_ADD_THIS'). A package may not have a release message.
     revision = \
         {'branch': 'master',
          'commit': '22abe31541ceebced8d4e209e3f6c44d8d0bea1c',
-         'fetch_url': 'git@github.com:nerdvegas/dummy.git',
-         'push_url': 'git@github.com:nerdvegas/dummy.git',
+         'fetch_url': 'git@github.com:foo/dummy.git',
+         'push_url': 'git@github.com:foo/dummy.git',
          'tracking_branch': 'origin/master'}
 
 Information about the source control revision containing the source code that was released. The
