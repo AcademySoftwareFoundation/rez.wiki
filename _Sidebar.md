@@ -1,5 +1,3 @@
-**Release: **
-
 - [[Home]]
 
 :beginner: Introduction:
