@@ -24,19 +24,21 @@ Sebastian Kral<br>
 marcus<br>
 Mylene Pepe<br>
 Michael Morehouse<br>
+Thorsten Kaufmann<br>
 Fabio Piparo<br>
 Christopher Martin<br>
-Thorsten Kaufmann<br>
 Federico Naum<br>
 Piotr Barejko<br>
 Philip Hunter<br>
 Adrian Krupa<br>
 Sylvain Maziere<br>
 Thomas Mansencal<br>
+Antoine Boellinger<br>
 Murali Anagani<br>
 Dan Hutchinson<br>
 Felix David<br>
 Grégory Starck<br>
+Julien Haudegond<br>
 Marcus Ottosson<br>
 Renaud Lessard Larouche<br>
 Zach Lewis<br>

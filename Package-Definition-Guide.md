@@ -415,14 +415,14 @@ preprocessing function, see the
 
 Consider the following preprocessing function, defined in a *package.py*:
 
-    def preprocess(package, data):
+    def preprocess(this, data):
         from rez.package_py_utils import InvalidPackageError
         import re
 
-        if not re.match("[a-z]+$", package.name):
+        if not re.match("[a-z]+$", this.name):
             raise InvalidPackageError("Invalid name, only lowercase letters allowed")
 
-        if not package.authors:
+        if not this.authors:
             from preprocess_utils import get_git_committers
             data["authors"] = get_git_committers()
 
@@ -449,7 +449,7 @@ Let's say we have a scenario where we want to install third party packages to a 
 path, and that we set the arbitrary attribute *external* to True for these packages. We could do
 this with a global preprocessing function like this:
 
-    def preprocess(package, data):
+    def preprocess(this, data):
         if not data.get("external"):
             return
 
@@ -459,7 +459,7 @@ this with a global preprocessing function like this:
         except KeyError:
             pass
 
-        data["config"] = data["config"] or {}
+        data["config"] = data.get("config", {})
         data["config"]["release_packages_path"] = "/software/packages/external"
 
 The *"with scope(...)"* statement is just a fancy way of defining a dict, so you can do the same
