@@ -17,6 +17,7 @@ Blazej Floch<br>
 Will Pittman<br>
 Jean-Christophe Morin<br>
 Brendan Abel<br>
+Thorsten Kaufmann<br>
 davidlatwe<br>
 Morné Chamberlain<br>
 Benjamin Sergeant<br>
@@ -24,10 +25,10 @@ Sebastian Kral<br>
 marcus<br>
 Mylene Pepe<br>
 Michael Morehouse<br>
-Thorsten Kaufmann<br>
 Fabio Piparo<br>
 Christopher Martin<br>
 Federico Naum<br>
+Thorten Kaufmann<br>
 Piotr Barejko<br>
 Philip Hunter<br>
 Adrian Krupa<br>
