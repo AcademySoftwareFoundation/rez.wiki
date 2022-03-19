@@ -798,7 +798,8 @@ Search for packages
 rez selftest [-h] [-s SHELL] [--build] [--cli]
              [--commands] [--completion] [--config]
              [--context] [--copy_package] [--formatter]
-             [--imports] [--package_cache] [--packages]
+             [--imports] [--package_cache]
+             [--package_filter] [--packages]
              [--packages_order] [--pip_utils]
              [--plugin_manager] [--release]
              [--resources_] [--rex] [--schema]
@@ -835,6 +836,8 @@ Run unit tests. Use pytest if available.
       --formatter       test rex string formatting (default: [])
       --imports         test importing of all source (default: [])
       --package_cache   Test package caching (default: [])
+      --package_filter  Test cases for package_filter.py (package filtering)
+                        (default: [])
       --packages        test package iteration, serialization etc (default:
                         [])
       --packages_order  Test cases for package_order.py (package ordering)
