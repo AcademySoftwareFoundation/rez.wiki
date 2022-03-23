@@ -1134,14 +1134,17 @@ Move a package from one repository to another.
 
 # rez rm
 ```
-rez rm [-h] [-p PACKAGE | -i DAYS] [--dry-run] [-v] [PATH]
+rez rm [-h]
+       [-p PACKAGE | -f FAMILY | --force-family | -i DAYS]
+       [--dry-run] [-v]
+       [PATH]
 ```
 Remove package(s) from a repository.
 
 **Arguments**
 
-      PATH              the repository containing the package(s) to remove.
-                        (default: None)
+      PATH              the repository containing the package(s) or package
+                        family to remove. (default: None)
 
 **Flags**
 
@@ -1150,6 +1153,12 @@ Remove package(s) from a repository.
                         remove the specified package (eg 'foo-1.2.3'). This
                         will work even if the package is currently ignored.
                         (default: None)
+      -f FAMILY, --family FAMILY
+                        remove the specified package family (eg 'python').
+                        This is only supported if the family is empty
+                        (default: None)
+      --force-family    like -f, but delete package family even if not empty
+                        (default: False)
       -i DAYS, --ignored-since DAYS
                         remove all packages that have been ignored for >= DAYS
                         (default: None)
