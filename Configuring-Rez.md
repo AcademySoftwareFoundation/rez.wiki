@@ -78,6 +78,7 @@
     - [package_preprocess_mode](#package_preprocess_mode)
     - [packages_path](#packages_path)
     - [parent_variables](#parent_variables)
+    - [pathed_env_vars](#pathed_env_vars)
     - [pip_extra_args](#pip_extra_args)
     - [pip_install_remaps](#pip_install_remaps)
     - [platform_map](#platform_map)
@@ -1104,6 +1105,18 @@ all variables are considered parent variables, and the value of "parent_variable
 is ignored. Be aware that if you make variables such as PATH, PYTHONPATH or
 app plugin paths parent variables, you are exposing yourself to potentially
 incorrect behaviour within a resolved environment.
+
+### pathed_env_vars
+
+    pathed_env_vars = [
+        "*PATH"
+    ]
+
+This setting identifies path-like environment variables. This is required
+because some shells need to apply path normalization. For example, the command
+`env.PATH.append("{root}/bin")` will be normalized to (eg) `C:\...\bin` in a
+`cmd` shell on Windows. Note that wildcards are supported. If this setting is
+not correctly configured, then your shell may not work correctly.
 
 ### pip_extra_args
 
