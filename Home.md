@@ -13,15 +13,15 @@ are lightweight, and very fast to create, often taking just a few seconds to con
 despite containing hundreds of packages.
 
 <p align="center">
-<a href="https://github.com/nerdvegas/rez/wiki/media/other_pkg_mgr.png">
-<img src="https://github.com/nerdvegas/rez/wiki/media/other_pkg_mgr.png"></a>
+<a href="https://github.com/AcademySoftwareFoundation/rez/wiki/media/other_pkg_mgr.png">
+<img src="https://github.com/AcademySoftwareFoundation/rez/wiki/media/other_pkg_mgr.png"></a>
 <br><i>Typical package managers install packages into an environment</i>
 </p>
 
 <br>
 <p align="center">
-<a href="https://github.com/nerdvegas/rez/wiki/media/rez_pkg_mgr.png">
-<img src="https://github.com/nerdvegas/rez/wiki/media/rez_pkg_mgr.png"></a>
+<a href="https://github.com/AcademySoftwareFoundation/rez/wiki/media/rez_pkg_mgr.png">
+<img src="https://github.com/AcademySoftwareFoundation/rez/wiki/media/rez_pkg_mgr.png"></a>
 <br><i>Rez installs packages once, and configures environments dynamically</i>
 </p>
 

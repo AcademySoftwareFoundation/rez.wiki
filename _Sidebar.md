@@ -26,7 +26,7 @@
 
 :information_source: Others:
 
-- [API Reference](https://nerdvegas.github.io/rez/)
+- [API Reference](https://AcademySoftwareFoundation.github.io/rez/)
 - [[Glossary]]
 - [[FAQ]]
 - [[Notes]]

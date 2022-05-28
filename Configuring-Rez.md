@@ -120,7 +120,7 @@
 
 Rez has a good number of configurable settings. The default settings, and
 documentation for every setting, can be found
-[here](https://github.com/nerdvegas/rez/blob/master/src/rez/rezconfig.py).
+[here](https://github.com/AcademySoftwareFoundation/rez/blob/master/src/rez/rezconfig.py).
 
 Settings are determined in the following way:
 
@@ -230,7 +230,7 @@ Here is an example showing how to override settings using your own configuration
 Following is an alphabetical list of rez settings.
 
 > [[media/icons/info.png]] Note that this list has been generated automatically
-> from the [rez-config.py](https://github.com/nerdvegas/rez/blob/master/src/rez/rezconfig.py)
+> from the [rez-config.py](https://github.com/AcademySoftwareFoundation/rez/blob/master/src/rez/rezconfig.py)
 > file in the rez source, so you can also refer to that file for the same information.
 
 ### all_parent_variables
@@ -1142,7 +1142,7 @@ https://pip.pypa.io/en/stable/reference/pip_install/#options
             "pip_install": r"\1",
             "rez_install": r"\1",
         },
-        # Fix for https://github.com/nerdvegas/rez/issues/821
+        # Fix for #821
         # Path in record          | pip installed to    | copy to rez destination
         # ------------------------|---------------------|--------------------------
         # ../../lib/python/*      | *                   | python/*

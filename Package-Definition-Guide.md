@@ -651,7 +651,7 @@ requirements, or with requirements that do not translate well to directories on 
 ### help
 *String or List of String*
 
-    help = "https://github.com/nerdvegas/rez/wiki"
+    help = "https://github.com/AcademySoftwareFoundation/rez/wiki"
 
 URL for package webpage, or, if a string containing spaces, a command to run. You can show the help
 for a package using the *rez-help* command line tool. If this value is a list, then this represents
