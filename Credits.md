@@ -14,10 +14,10 @@ Joseph Yu<br>
 Stephen Mackenzie<br>
 lambdaclan<br>
 Blazej Floch<br>
+Thorsten Kaufmann<br>
 Will Pittman<br>
 Jean-Christophe Morin<br>
 Brendan Abel<br>
-Thorsten Kaufmann<br>
 davidlatwe<br>
 Morné Chamberlain<br>
 Benjamin Sergeant<br>
