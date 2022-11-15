@@ -15,8 +15,8 @@ Stephen Mackenzie<br>
 lambdaclan<br>
 Blazej Floch<br>
 Thorsten Kaufmann<br>
-Will Pittman<br>
 Jean-Christophe Morin<br>
+Will Pittman<br>
 Brendan Abel<br>
 davidlatwe<br>
 Morné Chamberlain<br>
@@ -29,6 +29,7 @@ Fabio Piparo<br>
 Christopher Martin<br>
 Federico Naum<br>
 Thorten Kaufmann<br>
+maxnbk<br>
 Piotr Barejko<br>
 Philip Hunter<br>
 Adrian Krupa<br>
@@ -40,11 +41,14 @@ Murali Anagani<br>
 Dan Hutchinson<br>
 Felix David<br>
 Grégory Starck<br>
+Jason Scott<br>
+Josh<br>
 Julien Haudegond<br>
 Marcus Ottosson<br>
 Renaud Lessard Larouche<br>
 Zach Lewis<br>
 daniel.asztalos<br>
+github-actions[bot]<br>
 longhao<br>
 predat<br>
 Aleksandar Kocic<br>
@@ -58,11 +62,12 @@ Ben Dickson<br>
 Changlong.Zang<br>
 Douglas Lassance<br>
 Dugan Chen<br>
+Erwan Leroy<br>
 Fabien Castan<br>
 Fredrik Brännbacka FL<br>
+Hal<br>
 Jasper van Nieuwenhuizen<br>
 Joe Higham<br>
-Josh<br>
 Lars van der Bijl<br>
 Luc Touraille<br>
 Lucille Caillaud<br>
@@ -72,7 +77,6 @@ Sehwi Park<br>
 Yanshi Luo<br>
 dbr<br>
 krel<br>
-maxnbk<br>
 nvontagen<br>
 robert fletcher<br>
 skral<br></i>
